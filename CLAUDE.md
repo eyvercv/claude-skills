@@ -9,6 +9,7 @@
 
 - Cada vez que se cree o cambie una skill o una configuración global de Claude (este archivo, agentes, comandos), súbela a `github.com/eyvercv/claude-skills` sin volver a preguntar: copia a `tu copia del repositorio`, actualiza su fila en `README.md` y `README-ES.md`, commit y push como `eyvercv`.
 - Antes de subir, revisa la copia: sin claves, tokens, correos, nombre real ni rutas personales; sin `synced/` ni los textos de Apple (`diseno-apple/references/hig/`). De `settings.json` sube solo lo que no tenga secretos.
+- `~/.claude` se respalda solo en el repositorio **privado** `eyvercv/.claude`: los hooks `Stop` y `SessionEnd` ejecutan `hooks/sincronizar.sh`. Todo cambio en `.claude` llega ahí sin hacer nada; si el hook avisa de un fallo, arréglalo. Lo que no deba subir se deja fuera en su `.gitignore`.
 - El repositorio es público. El material ajeno se sube solo si su licencia lo permite, con su licencia y crédito; si no, se queda fuera y se avisa.
 
 # Control de versiones

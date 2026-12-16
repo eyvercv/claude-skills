@@ -1,6 +1,6 @@
 ---
 name: videos
-description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de veinticuatro estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar también para el banner animado del inicio de un README (PNG animado por idioma). Usar con "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, para un loop de interfaz (menú, cambio de tema, carrusel de pantallas), para "haz un video como este", para rehacer uno tras un cambio de marca, y para animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música de un video, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
+description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de veintiséis estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar también para el banner animado del inicio de un README (PNG animado por idioma). Usar con "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, para un loop de interfaz (menú, cambio de tema, carrusel de pantallas), para "haz un video como este", para rehacer uno tras un cambio de marca, y para animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música de un video, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
 ---
 
 # Videos
@@ -26,7 +26,7 @@ render da los mismos cuadros. Solo necesita Node 22+, Chrome y ffmpeg.
 
 | Archivo | Para qué |
 |---|---|
-| `plantilla.html` + `base.js` | Punto de partida y piezas: `escena`, `palabras`, `aparece`, `traza`, `camara`, `cursor`, `ruta`, `revela`, `carrusel`, `curva`, `muelle`, `trozos` + `reparte`, `dicta`, `veloz`, `borra`, `cuenta`, `teclea`, `pon`, `tinte`, `tine`, `ranura`, `orbita` |
+| `plantilla.html` + `base.js` | Punto de partida y piezas: `escena`, `palabras`, `aparece`, `traza`, `camara`, `cursor`, `ruta`, `revela`, `carrusel`, `curva`, `muelle`, `trozos` + `reparte`, `dicta`, `veloz`, `borra`, `cuenta`, `teclea`, `pon`, `tinte`, `tine`, `ranura`, `orbita`, `enfoca` |
 | `render.mjs` | HTML → MP4, póster, hoja de contactos o un cuadro |
 | `analizar.mjs` | Mide un video de referencia: duración, cortes, paleta, hojas de contactos |
 | `navegador.mjs` | Chrome sin ventana; sirve también para capturar la app |
@@ -64,6 +64,8 @@ Anuncios para redes, de 10 a 60 s, con su ejemplo:
 | [verso](estilos/verso.md) | Cada palabra se mueve como lo que significa | Manifiesto, voz, evento, cultura |
 | [pulso](estilos/pulso.md) | Alterna oscuro y claro, y un círculo se vuelve cada cosa | Explicar un servicio por pasos, 15-40 s |
 | [crónica](estilos/cronica.md) | Un mundo por frase (madera, papel, neón) y un «NO» que apaga el color | Contar un hecho real, historia de una marca |
+| [aura](estilos/aura.md) | Fondo casi blanco, palabras que se enfocan una a una y la interfaz con un halo de color que gira | Función de IA o SaaS, lanzamiento con tono de keynote, video de README |
+| [pedestal](estilos/pedestal.md) | Cada forma se vuelve la siguiente y el producto acaba en un pedestal negro, una cualidad por ángulo | Hardware o producto de gama alta con cifras cortas |
 
 Piezas cortas, en bucle y sin guion, para redes, portfolio o cabecera:
 
@@ -76,8 +78,29 @@ Piezas cortas, en bucle y sin guion, para redes, portfolio o cabecera:
 
 Para estos diecinueve, copia su archivo de `ejemplos/` en lugar de la plantilla y cambia contenido, colores e imágenes.
 
-**Si el usuario no elige**, escoge tú y dilo en una línea, sin preguntar: primero el objetivo (tutorial → pasos, explicar → relato,
-función nueva → estela, anuncio de servicio → bloque o cápsula, lanzamiento → foco o eclipse, producto físico → vitrina, enseñar una app → macro, servicio por pasos → pulso, antes y después → ánimo, historia o cultura → collage o crónica, manifiesto → verso), después la marca que ya tiene.
+### Por contexto
+
+| Contexto | Primero | También | Formato | Voz |
+|---|---|---|---|---|
+| Anuncio pagado en redes, que enganche en 1 s | cápsula | bloque, estela | 9:16 o 4:5, 10-20 s | Sin voz o una frase |
+| Lanzamiento de una app | eclipse | aura, foco | 16:9 y 9:16, 15-30 s | Sin voz |
+| Función nueva de IA o SaaS | aura | estela, macro | 16:9 y 9:16, 15-30 s | Sin voz |
+| Demo de SaaS o panel | monolito | macro, aura | 16:9, 25-40 s | Opcional |
+| Video de README o portfolio | el estilo de la marca (aura en claro, monolito en oscuro, tira con objeto) | muestra | 16:9, 20-30 s | Sin voz |
+| Bucle de cabecera o portfolio | monitor | galería, órbita, muestra | 5-10 s en bucle | Sin voz |
+| Intro de marca, logo animado | órbita | obsidiana, foco | 3-8 s | Sin voz |
+| Explicar una idea | relato | pulso, brisa | 30-60 s | Voz en off |
+| Servicio local o pyme | bloque | cápsula, pulso | 9:16, 10-20 s | Opcional |
+| Producto físico cotidiano | vitrina | tira | 9:16, 15-25 s | Música |
+| Hardware o producto de gama alta | pedestal | foco, vitrina | 16:9 y 9:16, 20-30 s | Música |
+| Tutorial o guía | pasos | macro | 20-60 s | Voz en off |
+| Historia, manifiesto, cultura | crónica, verso | collage | 30-60 s | Voz en off |
+| Antes y después, hábitos, bienestar | ánimo | brisa | 15-30 s | Opcional |
+| Acceso, seguridad, lujo | obsidiana | pedestal | 16:9, 20-30 s | Sin voz |
+| Utilidad, extensión, código abierto | editorial | muestra | 16:9, 15-30 s | Sin voz |
+| Conocimiento, lectura | abisal | relato | 16:9, 20-40 s | Opcional |
+
+**Si el usuario no elige**, escoge tú con esta tabla y dilo en una línea, sin preguntar; después ajusta a la marca que ya tiene.
 Los colores, la letra y el objeto son siempre los del proyecto; del estilo se toman el ritmo y los gestos. Con solo un tema,
 sin proyecto, busca qué tiene de propio ese mundo y saca de ahí el objeto, la paleta y las palabras.
 
@@ -119,7 +142,7 @@ con `PYTHONUTF8=1`. Si falta algo, dilo antes de empezar.
 6. **Mira antes de codificar**: `node render.mjs video.html hoja.jpg --hoja`, `--cuadro 12.5` para un instante y
    `--hoja 3.1,3.2,3.3,3.4` para cada transición. Busca formas mal hechas, izquierda y derecha cambiadas, piezas que se atraviesan.
 7. **Render**: `node render.mjs video.html out.mp4 --lang es --poster out.webp --at 2`. Tarda unas 3 veces la duración.
-   Otro formato: `--size 1080x1350 --fps 60`. 4K: `--escala 2`, máximo dos a la vez. Fondo transparente: `salida.mov --alfa`.
+   Otro formato: `--size 1080x1350 --fps 60` (cambia el lienzo, no escala: la página debe adaptarse; para una copia más pequeña del mismo video, reduce el MP4 con ffmpeg). 4K: `--escala 2`, máximo dos a la vez. Fondo transparente: `salida.mov --alfa`.
 8. **Revisa el MP4 final** con `analizar.mjs`, que muestra lo que de verdad quedó. Di qué comprobaste: los cuadros no son la reproducción.
 9. **Sonido, con la imagen ya aprobada.** La página expone `window.EVENTS` (`[{ name, t }]`) hecho con los mismos tiempos;
    `node render.mjs video.html eventos.json --eventos` lo saca y `mix.py` coloca cada efecto en su momento. Con voz o música, la mezcla final es de `edicion/mezclar.mjs`, que comprueba niveles. No puedes oírla: dilo.
@@ -139,7 +162,10 @@ Para el inicio de un README (una app nueva o un banner por idioma), usa `banner-
    da cuánto cambia cada cuadro. Donde sube y baja está la duración; el pico dice qué tan asimétrica es la curva. Haz lo mismo con tu render y compara.
 4. Anota: ritmo (segundos por escena), tipo de corte, cómo entra el texto, qué hace la cámara, fondo, tipografía,
    color de acento y el gesto que lo hace reconocible.
-5. Guárdalo con [estilos/_PLANTILLA.md](estilos/_PLANTILLA.md) y suma su fila a la tabla de arriba. Nombre de una palabra.
+5. Compara el gesto con los estilos de arriba. Si coincide el gesto principal (no solo el color), **adapta** ese estilo: suma
+   la variante en su archivo, con su referencia y lo que cambia. Si no coincide ninguno, **crea** uno con
+   [estilos/_PLANTILLA.md](estilos/_PLANTILLA.md), nombre de una palabra, y suma su fila a la tabla de estilos y a la de
+   contexto. Hazlo siempre, aunque el usuario solo pida el video: la referencia queda para la próxima vez.
 6. Haz una escena de 5 s, compárala con la referencia lado a lado y corrige el archivo del estilo.
 
 Se copia el **lenguaje** (ritmo, curvas, encuadre), no el contenido: ni logos, ni música, ni planos, ni personajes ajenos.

@@ -56,7 +56,7 @@ The twelve styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a gu
 
 | Skill | What it does |
 |---|---|
-| [`videos`](videos/SKILL.md) | Product videos in MP4 from an HTML page that draws every second, in twenty-four [styles](videos/estilos). Each one documents its timings, values, how to build it and mistakes to avoid. It also [edits](videos/edicion/montaje.md) recorded or AI shots, picks the [music](videos/edicion/musica.md) and [mixes](videos/edicion/entrega.md) It also makes the [animated README banner](videos/banner-readme/LEEME.md), one PNG per language that reads in light and dark mode. |
+| [`videos`](videos/SKILL.md) | Product videos in MP4 from an HTML page that draws every second, in twenty-six [styles](videos/estilos). Each one documents its timings, values, how to build it and mistakes to avoid. It also [edits](videos/edicion/montaje.md) recorded or AI shots, picks the [music](videos/edicion/musica.md) and [mixes](videos/edicion/entrega.md) It also makes the [animated README banner](videos/banner-readme/LEEME.md), one PNG per language that reads in light and dark mode. |
 | [`voces`](voces/SKILL.md) | Voiceover or dialogue with ElevenLabs from a single script file: checks timings, generates takes, confirms they say what was written and delivers the track with subtitles. Spends no credits without `--gasta` |
 | [`reanimate`](reanimate/SKILL.md) | Measures and rebuilds animations from a website or a video of any length, then compares the clone frame by frame. Reads the code with REA and writes down what it [learns](reanimate/aprendido.md) |
 | [`real-sfx`](real-sfx/SKILL.md) | Places real recorded sound effects on the exact frame of a video (HyperFrames, screen recordings, any MP4), mixes them and scores the result |
@@ -89,6 +89,8 @@ The twelve styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a gu
 | [verso](videos/estilos/verso.md) | Every word moves like its meaning | Manifesto, voice, event | [MP4](videos/ejemplos/verso.mp4) · [HTML](videos/ejemplos/verso.html) |
 | [pulso](videos/estilos/pulso.md) | Dark and light take turns while one circle becomes everything | Explaining a service step by step | [MP4](videos/ejemplos/pulso.mp4) · [HTML](videos/ejemplos/pulso.html) |
 | [cronica](videos/estilos/cronica.md) | One world per line (wood, paper, neon) and a «NO» that drains the color | Telling a true story | [MP4](videos/ejemplos/cronica.mp4) · [HTML](videos/ejemplos/cronica.html) |
+| [aura](videos/estilos/aura.md) | Near-white backdrop, words that come into focus one by one, the interface with a slowly turning color halo | AI or SaaS feature, keynote-style launch, README film | — |
+| [pedestal](videos/estilos/pedestal.md) | Each shape becomes the next; the product ends on a black pedestal, one quality per angle | High-end hardware or product with short figures | — |
 
 <p align="center">
   <a href="videos/ejemplos/monitor.mp4"><img src="./videos/ejemplos/monitor.webp" alt="Monitor: a menu switches the screen from light to dark" height="380"></a>

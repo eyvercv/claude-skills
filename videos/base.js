@@ -183,3 +183,14 @@ function orbita(sel, giro, radio, x, y, escala = () => 1) {
     el.style.transform = `translate(-50%, -50%) translate(${x + Math.cos(a) * r}px, ${y + Math.sin(a) * r}px) scale(${escala(i)})`;
   });
 }
+
+// Palabras que se enfocan una a una desde el desenfoque, con un leve deslizamiento (estilo aura).
+// El contenido va en trozos(texto, ' '). hasta: cuándo se desenfocan para salir.
+function enfoca(sel, lt, inicio, { paso = .09, dur = .6, x = 22, blur = 14, hasta = Infinity, fuera = .35 } = {}) {
+  reparte(sel, lt, inicio, paso, dur, (el, k, i) => {
+    const s = entra(P(lt, hasta + i * paso * .5, fuera));
+    el.style.opacity = P(k, 0, .6) * (1 - s);
+    el.style.transform = `translateX(${(1 - k - s) * x}px)`;
+    el.style.filter = k < 1 || s > 0 ? `blur(${(1 - k + s) * blur}px)` : 'none';
+  });
+}

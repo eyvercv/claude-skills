@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Ejemplo del estilo Arcos. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Arcos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Hanken+Grotesk:wght@400;700&display=swap">
+<style>
+:root { --bosque: #0f4a3c; --rosa: #f2a7b5; --libreta: #f1f4f3; --tinta: #111f1b; --venir: #c5d3ce; --gris: #4a5954; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; background: var(--libreta); color: var(--tinta); font: 400 17px/1.5 'Hanken Grotesk', sans-serif; }
+.d { font-family: Bitter, serif; font-weight: 700; letter-spacing: -.02em; line-height: 1.08; }
+.ancho { width: min(1120px, 100% - 48px); margin: 0 auto; }
+.portada { background: var(--bosque); color: #fff; } header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 26px; }
+.hero { display: flex; justify-content: space-between; align-items: end; gap: 32px; } .hero div { padding: 24px 0 48px; } .hero svg { width: min(34%, 320px); flex: none; display: block; }
+h1 { font-size: clamp(40px, 5.4vw, 66px); max-width: 13ch; margin-bottom: 16px; }
+.dia { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; padding: 40px 0 48px; } @media (max-width: 760px) { .dia { grid-template-columns: 1fr; } }
+h2 { font-size: 32px; margin-bottom: 24px; }
+.suelo { display: flex; align-items: end; gap: 10px; height: 190px; border-bottom: 2px solid var(--tinta); }
+.arco { flex: 1; min-width: 0; display: flex; align-items: end; justify-content: center; padding: 0 0 10px; border: 0; border-radius: 999px 999px 0 0; background: var(--venir); color: var(--tinta); font: 700 15px 'Hanken Grotesk'; cursor: pointer; transform-origin: bottom; animation: crece 420ms cubic-bezier(.22, 1, .36, 1) both; }
+.lleno { background: var(--bosque); color: #fff; } .arco[aria-pressed=true] { background: var(--rosa); }
+@keyframes crece { from { transform: scaleY(.2); } }
+.nota { background: var(--rosa); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 10px; } .nota b { font-size: 46px; }
+.principal { min-height: 56px; margin-top: auto; border: 0; border-radius: 14px; background: var(--bosque); color: #fff; font: 700 18px 'Hanken Grotesk'; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .arco { animation: none; } }
+</style></head><body>
+<div class="portada"><div class="ancho"><header><span class="logo d"><svg width="34" height="34" viewBox="0 0 100 100" fill="#F2A7B5" aria-hidden="true"><path d="M3 88V62A23 23 0 0 1 49 62V88H35V62A9 9 0 0 0 17 62V88Z"/><path d="M35 88V43A31 31 0 0 1 97 43V88H83V43A17 17 0 0 0 49 43V88Z"/></svg>Cancha</span><span>Sábado 14</span></header>
+<div class="hero"><div><h1 class="d">La tarde se llena. Aparta tu hora.</h1><p>Tres canchas, de cinco a once de la noche.</p></div><svg viewBox="0 10 100 78" fill="#F2A7B5" aria-hidden="true"><path d="M3 88V62A23 23 0 0 1 49 62V88H35V62A9 9 0 0 0 17 62V88Z"/><path d="M35 88V43A31 31 0 0 1 97 43V88H83V43A17 17 0 0 0 49 43V88Z"/></svg></div></div></div>
+<main class="dia ancho"><section><h2 class="d">Reservas por hora</h2><div class="suelo"><button class="arco lleno" style="height: 52%">17</button><button class="arco lleno" style="height: 70%">18</button><button class="arco lleno" style="height: 100%">19</button><button class="arco" aria-pressed="true" style="height: 84%">20</button><button class="arco" style="height: 60%">21</button><button class="arco" style="height: 38%">22</button></div></section>
+<aside class="nota"><span>Cancha 2, queda una</span><b class="d">20:00</b><span>Los Tigres salen a las ocho en punto. Llega diez minutos antes.</span><button class="principal">Reservar por $80.000</button></aside></main>
+</body></html>

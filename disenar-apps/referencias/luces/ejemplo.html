@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Ejemplo del estilo Luces. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Luces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;700&display=swap">
+<style>
+:root { --tarima: #110f0a; --blanca: #fff3d1; --roja: #f0402f; --papel: #f4f3f1; --tinta: #1e1c15; --gris: #c9c6c0; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--tarima); color: var(--papel); font: 400 17px/1.45 'Sofia Sans', sans-serif; }
+.d { font-family: 'Sofia Sans Extra Condensed', sans-serif; font-weight: 800; line-height: .9; }
+.ancho { width: min(1120px, 100% - 48px); margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; color: var(--gris); }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 32px; color: var(--papel); }
+.sala { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; padding: 24px 0 40px; }
+h1 { font-size: clamp(72px, 13vw, 168px); letter-spacing: -.01em; }
+.luces { display: flex; gap: 20px; } .luces div { width: 104px; text-align: center; color: var(--gris); font-size: 15px; }
+.luz { display: block; aspect-ratio: 1; border-radius: 50%; margin-bottom: 12px; background: var(--blanca); box-shadow: 0 0 48px rgba(255, 243, 209, .35); animation: enciende 180ms both; }
+.luces div:nth-child(2) .luz { animation-delay: 90ms; } .luces div:nth-child(3) .luz { animation-delay: 180ms; background: var(--roja); box-shadow: none; }
+@keyframes enciende { from { opacity: .15; } }
+.banda { flex: 1; background: var(--papel); color: var(--tinta); padding: 36px 0 48px; }
+.cab { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 24px; } h2 { font-size: 52px; }
+.horas { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; }
+.hora { min-height: 96px; border: 1.5px solid #8d8a83; border-radius: 22px; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; } .hora b { display: block; font-size: 40px; }
+.hora[aria-pressed=true] { background: var(--blanca); border-color: var(--tinta); } .hora:disabled { background: #c9281b; border-color: #c9281b; color: #fff; cursor: default; }
+.principal { min-height: 56px; padding: 0 32px; border: 0; border-radius: 28px; background: var(--tinta); color: var(--blanca); font: 700 18px 'Sofia Sans'; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--roja); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .luz { animation: none; } }
+</style></head><body>
+<header class="ancho"><span class="logo d"><svg width="34" height="34" viewBox="0 0 100 100" fill="#FFF3D1" aria-hidden="true"><rect x="9" y="14" width="23" height="72" rx="11.5"/><circle cx="50" cy="25.5" r="11.5"/><rect x="68" y="14" width="23" height="72" rx="11.5"/></svg>Cancha</span><span>Sábado 14</span></header>
+<section class="sala ancho"><h1 class="d">Dos libres<br>a las ocho</h1>
+<div class="luces"><div><i class="luz"></i>Cancha 1<br>Libre</div><div><i class="luz"></i>Cancha 2<br>Libre</div><div><i class="luz"></i>Cancha 3<br>Ocupada</div></div></section>
+<section class="banda"><div class="ancho"><div class="cab"><h2 class="d">Elige tu hora</h2><button class="principal">Reservar a las 20:00</button></div>
+<div class="horas"><button class="hora" aria-pressed="false"><b class="d">17:00</b>Libre</button><button class="hora" disabled><b class="d">18:00</b>Ocupada</button><button class="hora" aria-pressed="false"><b class="d">19:00</b>Libre</button><button class="hora" aria-pressed="true"><b class="d">20:00</b>Elegida</button><button class="hora" aria-pressed="false"><b class="d">21:00</b>Libre</button><button class="hora" disabled><b class="d">22:00</b>Ocupada</button></div></div></section>
+</body></html>

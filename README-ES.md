@@ -29,13 +29,13 @@ Una skill es una carpeta con un `SKILL.md`: instrucciones que Claude lee solo cu
 
 | Skill | Qué hace |
 |---|---|
-| [`disenar-apps`](disenar-apps/SKILL.md) | Crea y rediseña apps y webs: direcciones limpias, espacio, movimiento, portada, acceso, lista de entrega y ocho estilos |
+| [`disenar-apps`](disenar-apps/SKILL.md) | Crea y rediseña apps y webs: direcciones limpias, espacio, movimiento, portada, acceso, lista de entrega y doce estilos |
 | [`diseno-apple`](diseno-apple/SKILL.md) | Revisa y crea interfaces con las Human Interface Guidelines de Apple. Le sumé [`web-motion.md`](diseno-apple/references/web-motion.md): espacio, curvas y escenas para la web |
 | [`marca`](marca/SKILL.md) | Logo, tipografía y paleta juntos y medidos, con manual de marca. Le sumé [campañas](marca/references/creative-direction.md) y [percepción y dirección de arte](marca/references/perception.md), [fuentes](marca/references/fuentes.md) y el [orden de un proyecto completo](marca/references/proyecto-completo.md). También resuelve partes sueltas: [nombre](marca/references/naming.md), [voz](marca/references/voice.md), [moodboard](marca/references/moodboard.md), [iconos](marca/references/icons.md) con auditoría, [jerarquía visual](marca/references/hierarchy.md) y el brief para un diseñador externo. Para una app sin marca, estudia la competencia en internet, pregunta cuántas versiones mostrar, las presenta en un artifact y guarda cada una como estilo. |
 
 ### Estilos
 
-Los ocho estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
+Los doce estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
 
 | Estilo | Se reconoce por | Para | Referencia | Ejemplo |
 |---|---|---|---|---|
@@ -47,6 +47,10 @@ Los ocho estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tien
 | [suizo](disenar-apps/referencias/suizo/guia.md) | Blanco, mono pequeña, un solo rojo | Portfolios, estudios | eyvercv | [HTML](disenar-apps/referencias/suizo/ejemplo.html) |
 | [grabo](disenar-apps/referencias/grabo/guia.md) | Blanco, un punto naranja con ranura, Bricolage en minúsculas | Herramientas de consumo, descargas | Grabo (antes Media Downloader) | [HTML](disenar-apps/referencias/grabo/ejemplo.html) |
 | [toma](disenar-apps/referencias/toma/guia.md) | Sala oscura, lima, Unbounded ancha, esquinas rectas | Vídeo, cine, medios | Media Downloader (propuesta de marca B) | [HTML](disenar-apps/referencias/toma/ejemplo.html) |
+| [luces](disenar-apps/referencias/luces/guia.md) | Tarima oscura, tres luces de juez, condensada enorme | Deporte, eventos, estados en vivo | Monad (propuesta de marca A) | [HTML](disenar-apps/referencias/luces/ejemplo.html) |
+| [discos](disenar-apps/referencias/discos/guia.md) | Rojo, azul y amarillo con valor fijo, Archivo ancha, una barra | Cantidades, gimnasio, inventario | Monad (propuesta de marca B) | [HTML](disenar-apps/referencias/discos/ejemplo.html) |
+| [arcos](disenar-apps/referencias/arcos/guia.md) | Verde bosque, rosa, Bitter, arcos que crecen del suelo | Progreso, salud, hábitos | Monad (propuesta de marca C) | [HTML](disenar-apps/referencias/arcos/ejemplo.html) |
+| [barra](disenar-apps/referencias/barra/guia.md) | Borgoña y coral, letra ancha cortada por una barra que se dobla | Marcas sin símbolo, deporte, carteles | Monad (propuesta de marca D) | [HTML](disenar-apps/referencias/barra/ejemplo.html) |
 
 ### Video
 

@@ -29,13 +29,13 @@ A skill is a folder with a `SKILL.md`: instructions Claude reads only when the t
 
 | Skill | What it does |
 |---|---|
-| [`disenar-apps`](disenar-apps/SKILL.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist and eight styles |
+| [`disenar-apps`](disenar-apps/SKILL.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist and twelve styles |
 | [`diseno-apple`](diseno-apple/SKILL.md) | Reviews and builds interfaces with Apple's Human Interface Guidelines. I added [`web-motion.md`](diseno-apple/references/web-motion.md): spacing, curves and scenes for the web |
 | [`marca`](marca/SKILL.md) | Logo, type and palette built together and measured, with a brand manual. I added [campaigns](marca/references/creative-direction.md) and [perception and art direction](marca/references/perception.md), [sources](marca/references/fuentes.md) and the [order of a full project](marca/references/proyecto-completo.md). It also handles single parts: [name](marca/references/naming.md), [voice](marca/references/voice.md), [moodboard](marca/references/moodboard.md), [icons](marca/references/icons.md) with an audit, [visual hierarchy](marca/references/hierarchy.md) and the brief for an outside designer. For an app with no brand, it studies competitors online, asks how many versions to show, presents them in an artifact and saves each one as a style. |
 
 ### Styles
 
-The eight styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
+The twelve styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
 
 | Style | You know it by | For | Reference | Example |
 |---|---|---|---|---|
@@ -47,6 +47,10 @@ The eight styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a gui
 | [suizo](disenar-apps/referencias/suizo/guia.md) | White, small mono type, a single red | Portfolios, studios | eyvercv | [HTML](disenar-apps/referencias/suizo/ejemplo.html) |
 | [grabo](disenar-apps/referencias/grabo/guia.md) | White, one orange slotted dot, lowercase Bricolage | Consumer tools, downloads | Grabo (formerly Media Downloader) | [HTML](disenar-apps/referencias/grabo/ejemplo.html) |
 | [toma](disenar-apps/referencias/toma/guia.md) | Dark cinema, lime, wide Unbounded, square corners | Video, film, media | Media Downloader (brand proposal B) | [HTML](disenar-apps/referencias/toma/ejemplo.html) |
+| [luces](disenar-apps/referencias/luces/guia.md) | Dark platform, three judging lights, huge condensed type | Sport, events, live status | Monad (brand proposal A) | [HTML](disenar-apps/referencias/luces/ejemplo.html) |
+| [discos](disenar-apps/referencias/discos/guia.md) | Red, blue and yellow with a fixed value, wide Archivo, one bar | Quantities, gyms, stock | Monad (brand proposal B) | [HTML](disenar-apps/referencias/discos/ejemplo.html) |
+| [arcos](disenar-apps/referencias/arcos/guia.md) | Forest green, pink, Bitter, arches that grow from the ground | Progress, health, habits | Monad (brand proposal C) | [HTML](disenar-apps/referencias/arcos/ejemplo.html) |
+| [barra](disenar-apps/referencias/barra/guia.md) | Burgundy and coral, wide letters cut by a bending bar | Wordmark brands, sport, posters | Monad (brand proposal D) | [HTML](disenar-apps/referencias/barra/ejemplo.html) |
 
 ### Video
 

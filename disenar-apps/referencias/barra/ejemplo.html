@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Ejemplo del estilo Barra. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Barra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,900&family=Instrument+Sans:wght@400;700&display=swap">
+<style>
+:root { --cinturon: #6b1023; --coral: #ff7a66; --hierro: #251818; --noche: #170c0d; --tiza: #f5f2f2; --gris: #605151; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--tiza); color: var(--hierro); font: 400 17px/1.45 'Instrument Sans', sans-serif; }
+.d { font-family: Anybody, sans-serif; font-weight: 900; font-stretch: 150%; line-height: 1; }
+.portada { background: var(--cinturon); color: #fff; padding: 20px 40px 32px; } .alto { display: flex; justify-content: space-between; }
+.nombre { display: block; width: 100%; height: auto; margin: 16px 0 24px; }
+.linea { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 48px; } h1 { font-size: clamp(24px, 3vw, 38px); }
+label { flex: 0 1 320px; } input { display: block; width: 100%; height: 32px; accent-color: var(--coral); }
+main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; } @media (max-width: 760px) { main { grid-template-columns: 1fr; } .portada { padding: 16px 20px 24px; } }
+.filas { display: grid; gap: 4px; } .fila { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 40px; border: 0; background: var(--hierro); color: var(--tiza); font-size: clamp(22px, 2.6vw, 34px); cursor: pointer; transition: background-color 120ms; }
+.fila span { font: 400 16px 'Instrument Sans'; } .fila[aria-pressed=true] { background: var(--coral); color: var(--noche); }
+.detalle { padding: 32px 40px; display: flex; flex-direction: column; gap: 16px; } .detalle b { font-size: 56px; } .detalle p { color: var(--gris); }
+.principal { min-height: 64px; margin-top: auto; border: 0; background: var(--cinturon); color: #fff; font: 700 18px 'Instrument Sans'; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; } .fila:focus-visible { outline-color: #fff; outline-offset: -6px; }
+@media (prefers-reduced-motion: reduce) { .fila { transition: none; } }
+</style></head><body>
+<section class="portada"><div class="alto"><b>Sábado 14</b><span>Tres canchas</span></div>
+<svg class="nombre" viewBox="0 0 1000 104" role="img" aria-label="Cancha"><text class="d" x="0" y="102" textLength="1000" lengthAdjust="spacingAndGlyphs" font-size="142" fill="#fff">CANCHA</text><path id="corte" fill="#6B1023"/></svg>
+<div class="linea"><h1 class="d">La noche pesa más.</h1><label>Ocupación de la noche: <b id="dato"></b><input id="peso" type="range" min="0" max="100" value="80"></label></div></section>
+<main><div class="filas"><button class="fila d" aria-pressed="false">Tarde <span>17:00, libre</span></button><button class="fila d" aria-pressed="true">Noche <span>20:00, queda una</span></button><button class="fila d" aria-pressed="false">Tardísimo <span>22:00, libre</span></button></div>
+<div class="detalle"><b class="d">20:00</b><p>Cancha 2, una hora. Los Tigres salen a las ocho en punto.</p><button class="principal">Reservar por $80.000</button></div></main>
+<script>
+const pinta = () => { const k = peso.value / 100; corte.setAttribute('d', `M-10 66Q500 ${66 - 48 * k} 1010 66V75Q500 ${75 - 48 * k} -10 75Z`); dato.textContent = peso.value + ' %'; };
+peso.oninput = pinta; pinta();
+</script>
+</body></html>

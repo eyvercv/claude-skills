@@ -1,6 +1,6 @@
 ---
 name: disenar-apps
-description: Crea y rediseña apps y webs con acabado premium (espaciado, jerarquía, movimiento, portada comercial, acceso) en uno de ocho estilos - tira (claro tipo Apple), monolito (negro y cobalto, como Monad), obsidiana (negro y dorado, como Jano), editorial (mayúsculas y turquesa, como Media Downloader), abisal (azul, serif y vidrio, como YouTube2MD), suizo (blanco, mono y rojo, como el portfolio), grabo (blanco y punto naranja, como Grabo) y toma (oscuro y lima, de cine). Usar SIEMPRE que se cree una app, web, panel o landing nueva, se pida que algo se vea más premium, profesional, comercial o animado, el usuario nombre un estilo o diga "como Monad", "como Jano" o "como mi portfolio", y para guardar un estilo nuevo.
+description: Crea y rediseña apps y webs con acabado premium (espaciado, jerarquía, movimiento, portada comercial, acceso) en uno de doce estilos - tira (claro tipo Apple), monolito (negro y cobalto, como Monad), obsidiana (negro y dorado, como Jano), editorial (mayúsculas y turquesa, como Media Downloader), abisal (azul, serif y vidrio, como YouTube2MD), suizo (blanco, mono y rojo, como el portfolio), grabo (blanco y punto naranja, como Grabo), toma (oscuro y lima, de cine), luces (tarima oscura y tres luces), discos (rojo, azul y amarillo con valor fijo), arcos (verde bosque, rosa y serif) y barra (borgoña, letra ancha cortada). Usar SIEMPRE que se cree una app, web, panel o landing nueva, se pida que algo se vea más premium, profesional, comercial o animado, el usuario nombre un estilo o diga "como Monad", "como Jano" o "como mi portfolio", y para guardar un estilo nuevo.
 ---
 
 # Diseñar apps
@@ -29,6 +29,10 @@ Elige **uno**. Si el usuario lo nombró, es ese; si no, decide por el producto y
 | suizo | Blanco, mono pequeña, un único rojo `#FF2400` | Portfolios, archivos, estudios | [guía](referencias/suizo/guia.md) · [HTML](referencias/suizo/ejemplo.html) |
 | grabo | Blanco, un punto naranja `#F94A16` con ranura, Bricolage Grotesque en minúsculas | Herramientas de consumo, descargas, grabación | [guía](referencias/grabo/guia.md) · [HTML](referencias/grabo/ejemplo.html) |
 | toma | Sala oscura `#0E1015`, lima `#C8F03C`, Unbounded ancha, esquinas rectas | Vídeo, cine, medios | [guía](referencias/toma/guia.md) · [HTML](referencias/toma/ejemplo.html) |
+| luces | Tarima `#110F0A`, luz `#FFF3D1`, rojo solo para lo nulo, condensada enorme | Deporte, eventos, estados en vivo | [guía](referencias/luces/guia.md) · [HTML](referencias/luces/ejemplo.html) |
+| discos | Rojo, azul y amarillo con un valor fijo, Archivo ancha, barra horizontal | Cantidades, gimnasio, inventario | [guía](referencias/discos/guia.md) · [HTML](referencias/discos/ejemplo.html) |
+| arcos | Bosque `#0F4A3C`, rosa `#F2A7B5`, Bitter, arcos desde el suelo | Progreso, salud, hábitos | [guía](referencias/arcos/guia.md) · [HTML](referencias/arcos/ejemplo.html) |
+| barra | Borgoña `#6B1023`, coral `#FF7A66`, Anybody ancha cortada por una curva | Marcas sin símbolo, deporte, carteles | [guía](referencias/barra/guia.md) · [HTML](referencias/barra/ejemplo.html) |
 
 1. Lee `referencias/<estilo>/guia.md` entera: colores, letra, composición, movimiento y lo que no se hace.
 2. Parte de `referencias/<estilo>/ejemplo.html`: copia sus variables y sus piezas, no su contenido.

@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Ejemplo del estilo Discos. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Discos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root { --rojo: #d3202a; --azul: #1c55c4; --amarillo: #f4b800; --hierro: #251816; --magnesia: #f5f2f2; --gris: #605150; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: #fff; color: var(--hierro); font: 400 17px/1.45 Archivo, sans-serif; }
+.d { font-weight: 800; font-stretch: 125%; letter-spacing: -.025em; line-height: 1; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; color: var(--gris); }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 24px; color: var(--hierro); }
+.centro { text-align: center; padding: 20px 24px 28px; } h1 { font-size: clamp(38px, 5.6vw, 68px); max-width: 16ch; margin: 0 auto 14px; text-wrap: balance; } .centro p { color: var(--gris); }
+.barra { display: flex; align-items: center; justify-content: center; gap: 3px; height: 220px; background: linear-gradient(var(--hierro), var(--hierro)) center / 100% 8px no-repeat; }
+.disco { width: 34px; border-radius: 4px; animation: entra 160ms cubic-bezier(.22, 1, .36, 1) both; } .hueco { width: clamp(80px, 18vw, 220px); }
+.r { height: 210px; background: var(--rojo); } .a { height: 170px; background: var(--azul); } .y { height: 130px; background: var(--amarillo); }
+@keyframes entra { from { transform: scaleY(.6); opacity: 0; } }
+.pie { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 32px; padding: 24px; } .pie b { font-size: 44px; }
+.principal { min-height: 56px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--rojo); color: #fff; font: 700 18px Archivo; cursor: pointer; }
+.bloques { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 3px; } .bloques section { padding: 24px 32px; color: #fff; } h2 { font-size: 26px; margin-bottom: 6px; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .disco { animation: none; } }
+</style></head><body>
+<header><span class="logo d"><svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><g fill="#D3202A"><rect x="6" y="10" width="16" height="80" rx="3"/><rect x="78" y="10" width="16" height="80" rx="3"/></g><g fill="#1C55C4"><rect x="24" y="30" width="16" height="60" rx="3"/><rect x="60" y="30" width="16" height="60" rx="3"/></g><rect x="42" y="50" width="16" height="40" rx="3" fill="#F4B800"/></svg>Cancha</span><span>Sábado 14</span></header>
+<div class="centro"><h1 class="d">Arma tu partido por turnos</h1><p>Cada equipo pone lo mismo. El color dice cuánto dura el turno.</p></div>
+<div class="barra" role="img" aria-label="Por equipo: 90, 60 y 30 minutos"><i class="disco y"></i><i class="disco a"></i><i class="disco r"></i><i class="hueco"></i><i class="disco r"></i><i class="disco a"></i><i class="disco y"></i></div>
+<div class="pie"><b class="d">6 horas</b><span>Por equipo: 90 + 60 + 30 minutos</span><button class="principal">Reservar cancha 2</button></div>
+<div class="bloques"><section style="background: var(--rojo)"><h2 class="d">90 minutos</h2>Partido completo, $120.000</section><section style="background: var(--azul)"><h2 class="d">60 minutos</h2>Partido corto, $80.000</section><section style="background: var(--amarillo); color: var(--hierro)"><h2 class="d">30 minutos</h2>Calentamiento, $40.000</section></div>
+</body></html>

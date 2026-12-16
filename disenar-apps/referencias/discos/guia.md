@@ -1,6 +1,6 @@
 # Discos
 
-**Referencia:** propuesta de marca B para Monad (diciembre de 2026). Pendiente: el usuario aún no ha elegido.
+**Referencia:** propuesta de marca B para Monad (diciembre de 2026). No elegida: ganó Progresión (`arcos`).
 
 **Idea:** los discos de una barra vistos de canto. Cada color es una cantidad, siempre la misma, y la interfaz se lee como una barra cargada.
 

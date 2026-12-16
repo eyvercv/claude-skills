@@ -11,6 +11,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 from colorlib import contrast_ratio  # noqa: E402
@@ -136,10 +137,12 @@ class Brand:
         h = min(36.0, 300 / self.ww * 100)
         w = self.ww * h / 100
         for suf, ground, ink in (("", self.dark, "#ffffff"), ("-negativo", self.paper, self.ink)):
-            body = (f'<circle cx="200" cy="200" r="198" fill="{ground}"/><circle cx="200" cy="200" r="182" fill="none" stroke="{self.accent}" stroke-width="4"/>'
-                    + self.sym(128, 72, 144, ground=ground, ink=ink)
+            # an accent under 3:1 on the badge ground is drawn in the dark colour instead
+            acc = self.accent if contrast_ratio(self.accent, ground) >= 3 else self.dark
+            body = (f'<circle cx="200" cy="200" r="198" fill="{ground}"/><circle cx="200" cy="200" r="182" fill="none" stroke="{acc}" stroke-width="4"/>'
+                    + self.sym(128, 72, 144, ground=ground, ink=ink, accent=acc)
                     + self.wordmark(200 - w / 2, 250, h, ink)
-                    + f'<path d="M140 320H260" stroke="{self.accent}" stroke-width="6" stroke-linecap="round"/>')
+                    + f'<path d="M140 320H260" stroke="{acc}" stroke-width="6" stroke-linecap="round"/>')
             out["isologo" + suf] = self.svg(400, 400, body)
         return out
 
@@ -200,11 +203,15 @@ def shoot(html, out, w, h, pdf=False):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         src = Path(tmp) / "p.html"
         src.write_text(html, encoding="utf-8")
-        flag = [f"--print-to-pdf={out}", "--no-pdf-header-footer"] if pdf else [f"--screenshot={out}", f"--window-size={w},{h}", "--hide-scrollbars",
+        flag = [f"--print-to-pdf={out}", "--no-pdf-header-footer"] if pdf else [f"--screenshot={out}", f"--window-size={w},{h + 200}", "--hide-scrollbars",
                                                                                 "--default-background-color=00000000"]
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", f"--user-data-dir={tmp}/u", "--allow-file-access-from-files",
                         "--virtual-time-budget=4000", *flag, src.as_uri()], check=True, capture_output=True, timeout=180)
     assert Path(out).stat().st_size > 1000, out
+    if not pdf:  # headless Chrome paints less than the window height: shoot taller, then crop
+        with Image.open(out) as im:
+            cut = im.crop((0, 0, w, h))
+        cut.save(out, optimize=True)
 
 
 def faces(b):
@@ -317,7 +324,7 @@ def build(cfg_path, out):
         svg = (out / "logo" / f"{n}.svg").read_text(encoding="utf-8")
         w, h = (int(svg.split(f'{k}="')[1].split('"')[0]) for k in ("width", "height"))
         scale = 4
-        shoot(f'<style>body{{margin:0}}</style>' + svg.replace(f'width="{w}" height="{h}"', f'width="{w * scale}" height="{h * scale}"'),
+        shoot(f'<style>body{{margin:0}}</style>' + svg.replace(f'width="{w}" height="{h}"', f'width="{w * scale}" height="{h * scale}"', 1),
               out / "logo" / f"{n}.png", w * scale, h * scale)
     for lang in LANGS:
         for n, svg in b.applications(lang).items():

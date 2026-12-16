@@ -1,6 +1,6 @@
 # Arcos
 
-**Referencia:** propuesta de marca C («Progresión») para Monad (diciembre de 2026). Pendiente: el usuario aún no ha elegido.
+**Referencia:** propuesta de marca C («Progresión») para Monad (diciembre de 2026). **Elegida** el 2026-12-16 y puesta en Monad 3.2.0: solo símbolo, colores y piezas de marca; la app conserva Geist y los componentes de monolito.
 
 **Idea:** el segundo arco supera al primero. Todo lo que avanza se dibuja como un arco que crece desde el suelo: una m que sube, un día, una semana.
 

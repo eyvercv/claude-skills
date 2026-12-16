@@ -3,7 +3,7 @@
 Use when the user wants the whole documentation, not only logo, type and palette: logotipo, isotipo, imagotipo,
 isologo, colour, type, iconography, illustrations, patterns, photography style, applications and the manual (es/en/zh).
 
-    python scripts/manual.py brand.json OUTDIR      # needs fontTools and Chrome
+    python scripts/manual.py brand.json OUTDIR      # needs fontTools, Pillow and Chrome
 
 `brand.json`: `name`, `wordmark`, `wordmark_weight`, `tracking`, `url`, `symbol` (SVG on a 128 grid with `{ink}`
 `{accent}` `{ground}` placeholders), `colors` (`name`, `hex`, `role`: dark, ink, accent, accent2, paper), `fonts`

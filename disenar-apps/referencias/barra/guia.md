@@ -1,6 +1,6 @@
 # Barra
 
-**Referencia:** propuesta de marca D («La barra») para Monad (diciembre de 2026). Pendiente: el usuario aún no ha elegido.
+**Referencia:** propuesta de marca D («La barra») para Monad (diciembre de 2026). No elegida: ganó Progresión (`arcos`).
 
 **Idea:** el nombre es el logo y una barra lo atraviesa. Cuanto más peso, más se dobla el corte: la letra enseña el dato.
 

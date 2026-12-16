@@ -1,6 +1,8 @@
 {
  "monad": {
   "estilo": "monolito",
+  "escena": "progresion",
+  "colores": { "acento": "#f2a7b5", "brillo": "#14604d" },
   "logo": "monad/marca/logo/imagotipo-negativo.svg",
   "textos": {
    "en": [

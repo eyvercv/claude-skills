@@ -4,7 +4,8 @@ PNG animado (APNG) de 1280×400 que abre cada README, uno por idioma. Es una tar
 
 1. Añade el proyecto a `proyectos.json`:
    - `estilo`: monolito, obsidiana, editorial, abisal, suizo, tira, noche o grabo (este pide también `fotos`, rutas dentro de RAIZ).
-   - `escena` (opcional): para usar otro decorado, por ejemplo `ondas`.
+   - `escena` (opcional): para usar otro decorado, por ejemplo `ondas` o `progresion` (Monad).
+   - `colores` (opcional): `acento`, `brillo`, `fondo`… de la marca, por encima de los del estilo.
    - `logo`: ruta dentro de RAIZ. Si no hay logo, pon `marca` con el nombre en texto.
    - `textos`: por idioma, `[lema, subtítulo]`.
 2. `python gen.py RAIZ TRABAJO` escribe un `<repo>.html` por proyecto. RAIZ es la carpeta que contiene los repos.

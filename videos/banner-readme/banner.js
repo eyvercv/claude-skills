@@ -20,6 +20,7 @@ const E = {
   suizo: { fondo: '#ffffff', tinta: '#2e2e30', gris: '#6e6e73', acento: '#ff2400', letra: 'chivo', titulo: 'chivo', borde: 1 },
   tira: { fondo: '#f5f5f7', tinta: '#1d1d1f', gris: '#6e6e73', acento: '#2997ff', letra: 'inter', titulo: 'inter', borde: 1 },
 }[CFG.estilo];
+Object.assign(E, CFG.colores); // colores de marca sobre los del estilo
 
 const css = `
 ${Object.entries(fuentes).map(([n, u]) => `@font-face{font-family:${n};src:url(${u})}`).join('')}
@@ -83,6 +84,24 @@ const escenas = {
       lineas.forEach((l, i) => { const k = sale(p(t, .1 + i * .04, .8)); l.setAttribute('y2', H * k); l.style.opacity = o; });
       brillo.style.opacity = sale(p(t, .3, 1.4)) * o;
       aros.forEach((a, i) => { const k = io(p(t, .4 + i * .18, 1.3)); a.setAttribute('stroke-dashoffset', 2 * Math.PI * a.getAttribute('r') * (1 - k)); a.style.opacity = o; });
+      luces.forEach((l, i) => { const k = p(t, 2.2 + i * .22, .15); l.setAttribute('fill', k > .5 ? '#ffffff' : '#1b1e24'); l.style.filter = k > .5 ? `drop-shadow(0 0 ${8 * k}px #fff)` : ''; l.style.opacity = o; });
+      entrarTexto(t, .45);
+    };
+  },
+  progresion() { // Monad: rejilla fría, los dos arcos de la marca que suben y las tres luces de los jueces
+    const g = el('svg:svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, decor);
+    g.insertAdjacentHTML('afterbegin', `<defs><radialGradient id="b"><stop offset="0" stop-color="${E.brillo}" stop-opacity=".6"/><stop offset="1" stop-color="${E.brillo}" stop-opacity="0"/></radialGradient></defs>`);
+    const lineas = [...Array(16)].map((_, i) => el('svg:line', { x1: 640 + i * 44, y1: 0, x2: 640 + i * 44, y2: H, stroke: '#23262c' }, g));
+    const brillo = el('svg:circle', { cx: 1010, cy: 200, r: 260, fill: 'url(#b)' }, g);
+    // línea media del símbolo (caja de 40, trazo 5,6): los mismos arcos que marca/fuente/generar.py
+    const m = el('svg:g', { transform: 'translate(890 50) scale(6)', fill: 'none', stroke: E.acento, 'stroke-width': 5.6 }, g);
+    const arcos = ['M4 35.2V24.8A6.4 6.4 0 0 1 16.8 24.8V35.2', 'M16.8 35.2V17.2A9.6 9.6 0 0 1 36 17.2V35.2'].map((d) => el('svg:path', { d, pathLength: 1, 'stroke-dasharray': 1 }, m));
+    const luces = [-46, 0, 46].map((dx) => el('svg:circle', { cx: 1010 + dx, cy: 318, r: 11, fill: '#1b1e24' }, g));
+    return (t) => {
+      const o = fuera(t);
+      lineas.forEach((l, i) => { const k = sale(p(t, .1 + i * .04, .8)); l.setAttribute('y2', H * k); l.style.opacity = o; });
+      brillo.style.opacity = sale(p(t, .3, 1.4)) * o;
+      arcos.forEach((a, i) => { const k = io(p(t, .4 + i * .95, 1.1)); a.setAttribute('stroke-dashoffset', 1 - k); a.style.opacity = k > 0 ? o : 0; });
       luces.forEach((l, i) => { const k = p(t, 2.2 + i * .22, .15); l.setAttribute('fill', k > .5 ? '#ffffff' : '#1b1e24'); l.style.filter = k > .5 ? `drop-shadow(0 0 ${8 * k}px #fff)` : ''; l.style.opacity = o; });
       entrarTexto(t, .45);
     };

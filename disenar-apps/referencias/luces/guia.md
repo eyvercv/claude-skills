@@ -1,6 +1,6 @@
 # Luces
 
-**Referencia:** propuesta de marca A para Monad (diciembre de 2026). Pendiente: el usuario aún no ha elegido.
+**Referencia:** propuesta de marca A para Monad (diciembre de 2026). No elegida: ganó Progresión (`arcos`).
 
 **Idea:** tres jueces encienden tres luces y el intento vale. La pantalla es una tarima a oscuras; la luz blanca es lo que cuenta y la roja, lo que no.
 

@@ -17,7 +17,7 @@
 - Antes: `git fetch` (si el remoto avanzó, rebase sin pisar lo ajeno), pruebas del proyecto en verde y revisión de lo que se sube. Solo los archivos de la tarea: lo que otra sesión dejó a medias no se toca.
 - Un commit por tarea, con un mensaje que diga qué cambió. Si el proyecto lleva versión, súbela, crea la etiqueta `vX.Y.Z` y publica la Release con sus archivos y novedades.
 - Proyecto propio sin repositorio: créalo **privado** en `eyvercv`.
-- Si el remoto de un proyecto todavía es de la cuenta anterior (`eyversd`), no subas allí: crea el repositorio privado en `eyvercv` y súbelo a ese. El anterior no se toca ni se borra.
+- Si el remoto de un proyecto es de otra cuenta, no subas allí: crea el repositorio privado en `eyvercv` y súbelo a ese. El anterior no se toca ni se borra.
 - Si algo falla o no se puede subir (pruebas en rojo, secretos, material ajeno sin licencia que lo permita), déjalo fuera, sube el resto y dilo al final, sin detenerte a preguntar.
 - Pregunta solo antes de lo que no se deshace o expone: `push --force`, borrar historial, ramas o repositorios, y hacer público uno privado.
 

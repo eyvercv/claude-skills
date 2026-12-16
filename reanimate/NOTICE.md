@@ -2,12 +2,12 @@
 
 Obra original: [reanimate](https://github.com/NiazMorshed2007/reanimate), de **Niaz Morshed**, licencia MIT ([LICENSE](LICENSE)), tomada en la versión `3f7a55a`.
 
-Adaptación: **eyversd**, 2026, también MIT.
+Adaptación: **eyvercv**, 2026, también MIT.
 
 | De | Archivos |
 |---|---|
-| eyversd | `SKILL.md`, `aprendido.md`, `references/video.md`, `references/rea.md`, `scripts/video.ts`, `scripts/video.test.ts` |
-| Niaz Morshed, con cambios de eyversd | `scripts/{lib,capture,frames,sheet,compare,easing,gl}.ts`, `scripts/package.json`, `references/{capture,analysis,webgl,verify}.md` |
+| eyvercv | `SKILL.md`, `aprendido.md`, `references/video.md`, `references/rea.md`, `scripts/video.ts`, `scripts/video.test.ts` |
+| Niaz Morshed, con cambios de eyvercv | `scripts/{lib,capture,frames,sheet,compare,easing,gl}.ts`, `scripts/package.json`, `references/{capture,analysis,webgl,verify}.md` |
 | Niaz Morshed, sin cambios | `references/implementation.md`, `scripts/inpage/` |
 
 Cambios en los scripts originales:

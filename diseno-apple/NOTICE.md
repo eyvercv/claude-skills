@@ -2,7 +2,7 @@
 
 ## In this repository
 
-Apple's guideline pages (`references/hig/`) and `references/hig-lookup.md` are left out: the MIT License does not cover Apple's text. Run `node apple-design/scripts/pull-hig.mjs` to download them for your own use. `references/web-motion.md` was added by eyversd.
+Apple's guideline pages (`references/hig/`) and `references/hig-lookup.md` are left out: the MIT License does not cover Apple's text. Run `node apple-design/scripts/pull-hig.mjs` to download them for your own use. `references/web-motion.md` was added by eyvercv.
 
 ## Origin
 

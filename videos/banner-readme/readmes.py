@@ -7,7 +7,7 @@ RAIZ, D = sys.argv[1], sys.argv[2]
 SOLO = sys.argv[3] if len(sys.argv) > 3 else None
 NOMBRES = {  # nombre visible (alt) de cada repo; si falta, se usa el del repo
  'monad': 'Monad', 'rostra-pro': 'Rostra Pro', 'media-downloader': 'Grabo', 'YouTube2MD': 'YouTube2MD',
-           'eyversd.github.io': 'eyver.my', 'eyversd': 'eyversd', 'apple-rebuilt': 'Apple Rebuilt', 'skills': 'claude-skills',
+           'eyvercv.github.io': 'eyver.my', 'eyvercv': 'eyvercv', 'apple-rebuilt': 'Apple Rebuilt', 'skills': 'claude-skills',
            'sonidos-privados': 'Sonidos privados'}
 ARCHIVO = {'en': 'README.md', 'es': 'README-ES.md', 'zh': 'README-ZH.md', 'fr': 'README-FR.md'}
 # Lo que el banner reemplaza: el párrafo del logo (con su h1 si sigue), un h1 centrado o un título markdown.

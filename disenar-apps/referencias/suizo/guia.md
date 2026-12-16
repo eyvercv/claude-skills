@@ -1,6 +1,6 @@
 # Suizo
 
-**Referencia:** portfolio (`marca-personal\eyversd.github.io\index.html`).
+**Referencia:** portfolio (`eyvercv.github.io\index.html`).
 
 **Idea:** un índice. La página es una lista y todo el contenido vive dentro de sus filas.
 
@@ -42,6 +42,6 @@ Cubo: seis caras de 84 px, cada una con `rotateX/Y(n) translateZ(42px)`, dentro 
 |---|---|
 | [ejemplo.html](ejemplo.html) | Pantalla completa con estos valores. Ábrela, cópiala y cambia el contenido |
 | ![Ejemplo](ejemplo.webp) | El mismo encargo que los demás estilos: una app para reservar canchas |
-| ![Proyecto](proyecto.webp) | El portfolio de eyversd, de donde sale |
+| ![Proyecto](proyecto.webp) | El portfolio de eyvercv, de donde sale |
 
 El video de este estilo está en la skill `videos`: no tiene uno propio; parte de `editorial`.

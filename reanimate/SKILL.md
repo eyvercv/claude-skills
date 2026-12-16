@@ -7,7 +7,7 @@ description: Mide y reconstruye animaciones de cualquier referencia - una web, u
 
 Reconstruye lo que el usuario señala para que se mueva igual y demuéstralo con números y hojas comparadas, nunca con "se ve parecido".
 
-Adaptación de eyversd sobre [reanimate](https://github.com/NiazMorshed2007/reanimate) de Niaz Morshed (MIT). Qué cambió: [NOTICE.md](NOTICE.md).
+Adaptación de eyvercv sobre [reanimate](https://github.com/NiazMorshed2007/reanimate) de Niaz Morshed (MIT). Qué cambió: [NOTICE.md](NOTICE.md).
 
 ## Al empezar, siempre
 

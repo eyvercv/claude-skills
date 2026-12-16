@@ -44,7 +44,7 @@ The eight styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a gui
 | [obsidiana](disenar-apps/referencias/obsidiana/guia.md) | Graphite, matte gold, a line-drawn symbol | Access, security, luxury | Jano Gate | [HTML](disenar-apps/referencias/obsidiana/ejemplo.html) |
 | [editorial](disenar-apps/referencias/editorial/guia.md) | Wide capitals, flat blocks | Utilities, extensions | Media Downloader | [HTML](disenar-apps/referencias/editorial/ejemplo.html) |
 | [abisal](disenar-apps/referencias/abisal/guia.md) | Deep blue, serif with italics, glass | Reading, notes, AI | YouTube2MD | [HTML](disenar-apps/referencias/abisal/ejemplo.html) |
-| [suizo](disenar-apps/referencias/suizo/guia.md) | White, small mono type, a single red | Portfolios, studios | eyversd | [HTML](disenar-apps/referencias/suizo/ejemplo.html) |
+| [suizo](disenar-apps/referencias/suizo/guia.md) | White, small mono type, a single red | Portfolios, studios | eyvercv | [HTML](disenar-apps/referencias/suizo/ejemplo.html) |
 | [grabo](disenar-apps/referencias/grabo/guia.md) | White, one orange slotted dot, lowercase Bricolage | Consumer tools, downloads | Grabo (formerly Media Downloader) | [HTML](disenar-apps/referencias/grabo/ejemplo.html) |
 | [toma](disenar-apps/referencias/toma/guia.md) | Dark cinema, lime, wide Unbounded, square corners | Video, film, media | Media Downloader (brand proposal B) | [HTML](disenar-apps/referencias/toma/ejemplo.html) |
 
@@ -161,13 +161,13 @@ node videos/render.mjs video.html final.mp4 --lang en --poster final.webp --at 2
 
 | Folder | Author | License |
 |---|---|---|
-| `diseno-apple` | [Peilin Wu](https://github.com/dickwu/apple-design-skill), with `web-motion.md` by eyversd | MIT, see [LICENSE](diseno-apple/LICENSE) and [NOTICE](diseno-apple/NOTICE.md) |
-| `marca` | Fatih Aydost, with `creative-direction.md`, `perception.md`, `fuentes.md` and `proyecto-completo.md` by eyversd, `icon_audit.py` by eyvercv and cards adapted from [Skill Me](https://github.com/SkillMedev/brand-visual-identity) | MIT, see [LICENSE](marca/LICENSE) and [notices](marca/THIRD_PARTY_NOTICES.md) |
-| `reanimate` | [Niaz Morshed](https://github.com/NiazMorshed2007/reanimate), adapted and extended by eyversd | MIT, see [LICENSE](reanimate/LICENSE) and [NOTICE](reanimate/NOTICE.md) |
+| `diseno-apple` | [Peilin Wu](https://github.com/dickwu/apple-design-skill), with `web-motion.md` by eyvercv | MIT, see [LICENSE](diseno-apple/LICENSE) and [NOTICE](diseno-apple/NOTICE.md) |
+| `marca` | Fatih Aydost, with `creative-direction.md`, `perception.md`, `fuentes.md`, `proyecto-completo.md` and `icon_audit.py` by eyvercv, and cards adapted from [Skill Me](https://github.com/SkillMedev/brand-visual-identity) | MIT, see [LICENSE](marca/LICENSE) and [notices](marca/THIRD_PARTY_NOTICES.md) |
+| `reanimate` | [Niaz Morshed](https://github.com/NiazMorshed2007/reanimate), adapted and extended by eyvercv | MIT, see [LICENSE](reanimate/LICENSE) and [NOTICE](reanimate/NOTICE.md) |
 | `real-sfx` | [Clipwing](https://github.com/Clipwing/skills) | Scripts MIT, as stated in its [README](real-sfx/README.md); bundled uisfx: code MIT, sounds CC0 |
 | `earshot` | [Leon Lin](https://github.com/Leonxlnx/earshot) | MIT, see [LICENSE](earshot/LICENSE) |
 | `sonidos` | Kenney, Openverse authors, earshot | Per file: CC0, CC BY, CC BY-NC or CC BY-SA, see [sonidos](sonidos/README.md). Not covered by the MIT license |
-| `videos/avanzado` | Adapted from the `saas-animation` v2 skill by eyversd | Published with the author's permission. Not covered by the MIT license |
-| Everything else | [eyvercv](https://github.com/eyvercv), formerly eyversd | MIT, see [LICENSE](LICENSE) |
+| `videos/avanzado` | Adapted from the `saas-animation` v2 skill by eyvercv | Published with the author's permission. Not covered by the MIT license |
+| Everything else | [eyvercv](https://github.com/eyvercv) | MIT, see [LICENSE](LICENSE) |
 
 `memoria` takes ideas from [obs-memory](https://github.com/adamtylerlynch/obsidian-agent-memory-skills), [Claudeception](https://github.com/blader/Claudeception) and [self-improvement](https://github.com/pskoett/pskoett-ai-skills), without copying their code. The Human Interface Guidelines belong to Apple; this repository is not affiliated with Apple or Anthropic.

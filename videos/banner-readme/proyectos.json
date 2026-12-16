@@ -73,9 +73,9 @@
    ]
   }
  },
- "eyversd.github.io": {
+ "eyvercv.github.io": {
   "estilo": "suizo",
-  "logo": "eyversd.github.io/marca/logo/imagotipo.svg",
+  "logo": "eyvercv.github.io/marca/logo/imagotipo.svg",
   "textos": {
    "en": [
     "Personal portfolio of a design-driven software engineer.",
@@ -91,9 +91,9 @@
    ]
   }
  },
- "eyversd": {
+ "eyvercv": {
   "estilo": "suizo",
-  "logo": "eyversd.github.io/marca/logo/imagotipo.svg",
+  "logo": "eyvercv.github.io/marca/logo/imagotipo.svg",
   "textos": {
    "en": [
     "Frontend engineer. Open source contributor.",
@@ -158,7 +158,7 @@
   "marca": "Sonidos privados",
   "textos": {
    "en": [
-    "Sound effects for @eyversd videos.",
+    "Sound effects for @eyvercv videos.",
     "Private library. Use in videos only; do not redistribute."
    ]
   }

@@ -1,6 +1,6 @@
 // Mide un video de cualquier duración: escenas, gestos, curvas y hojas con los cuadros donde algo cambia.
 // Una sola pasada en 64x36 gris, leída en flujo: la memoria no crece con la duración.
-// Autor: eyversd.
+// Autor: eyvercv.
 import { spawn } from "node:child_process";
 import { existsSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

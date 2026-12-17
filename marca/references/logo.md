@@ -29,6 +29,18 @@ Conceiving, drawing and fixing a set's mark. Tags: `[strong]` primary text/stand
    rounds add breakage ([arXiv 2608.28678](https://arxiv.org/abs/2608.28678)). `[limited]`
 5. Read it cold at 16 px: does a letter read as another, does a join clog?
 
+### Craft pass (before showing it) `[practice]`
+Adapted from [logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) (MIT, kaankiziltug).
+- **Grey first.** Judge the form in one grey; colour is added to a mark that already works.
+- **Turned and mirrored.** Look at it rotated 180° and flipped: an unwanted letter, face or symbol shows there first.
+- **Letter test.** A mark built from a letter must still read as that letter to someone who was not told.
+- **Junctions.** Zoom into every join, terminal and inner corner: no slivers, no accidental notches, same logic everywhere.
+- **Near misses.** Two sizes, gaps or angles that almost match look like mistakes: make them equal or clearly different.
+  A detail thinner than about 1/48 of the mark disappears in use.
+- **Already exists?** Before building, name the known marks it resembles; change the idea, not a detail, if one comes to mind.
+- **Peers.** Put it in a row with the competitors' real marks at the same size: does it hold, and is it the odd one out?
+- **One honest risk** per concept, told to the user with the concept, not after the pick.
+
 ## SVG construction (`sets.json` → `symbol_svg`)
 - `viewBox="0 0 100 100"`, **primitives** (circle, rect, rounded rect, polygon, short arcs), each with a semantic
   `id`. LLMs place primitives well and fail at complex geometry ([Chat2SVG](https://arxiv.org/abs/2411.16602);

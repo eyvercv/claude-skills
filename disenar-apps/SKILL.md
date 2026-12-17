@@ -1,6 +1,6 @@
 ---
 name: disenar-apps
-description: Crea y rediseña apps y webs con acabado premium (espaciado, jerarquía, movimiento, portada comercial, acceso) en uno de diecinueve estilos - tira (claro tipo Apple), monolito (negro y cobalto, como Monad), obsidiana (negro y dorado, como Jano), editorial (mayúsculas y turquesa, como Media Downloader), abisal (azul, serif y vidrio, el YouTube2MD anterior), suizo (blanco, mono y rojo, como el portfolio), grabo (blanco y punto naranja, como Grabo), toma (oscuro y lima, de cine), luces (tarima oscura y tres luces), discos (rojo, azul y amarillo con valor fijo), arcos (verde bosque, rosa y serif), barra (borgoña, letra ancha cortada), cerradura (grafito y una luz ámbar, el Rostra Pro anterior), paso (voltio y condensada recta), renglón (papel, mono y resaltador), almohadilla (noche y fucsia con #, como YouTube2MD), llave (acero sin color y luz blanca), brazo (noche, verde solo en lo que pasa, letra muy ancha) y caucho (rosa plano y redondo, amable). Usar SIEMPRE que se cree una app, web, panel o landing nueva, se pida que algo se vea más premium, profesional, comercial o animado, el usuario nombre un estilo o diga "como Monad", "como Jano" o "como mi portfolio", y para guardar un estilo nuevo.
+description: Crea y rediseña apps y webs con acabado premium (espaciado, jerarquía, movimiento, portada comercial, acceso) en uno de veintidós estilos - tira (claro tipo Apple), monolito (negro y cobalto, como Monad), obsidiana (negro y dorado), editorial (turquesa), abisal (azul y vidrio), suizo (blanco y rojo, como el portfolio), grabo (blanco y naranja), toma (oscuro y lima), luces, discos, arcos (verde y rosa), barra (borgoña), cerradura (grafito y ámbar), paso (voltio), renglón (papel y resaltador), almohadilla (noche y fucsia, como YouTube2MD), llave (acero, como Rostra Pro), brazo (noche y verde), caucho (rosa), cursor (berenjena y menta), comillas (rojo, como Alvuelo) y tecla (amarillo). Usar SIEMPRE que se cree una app, web, panel o landing nueva, se pida que algo se vea más premium, profesional, comercial o animado, una página que se cuente al hacer scroll, el usuario nombre un estilo o diga "como Monad" o "como mi portfolio", y para guardar un estilo nuevo.
 ---
 
 # Diseñar apps
@@ -40,6 +40,9 @@ Elige **uno**. Si el usuario lo nombró, es ese; si no, decide por el producto y
 | llave | Noche `#0B0D0E`, acero y luz `#EEF6F8` sin ningún color, Geologica recta; el color lo pone la foto | Acceso, identidad, producto serio con caras | [guía](referencias/llave/guia.md) · [HTML](referencias/llave/ejemplo.html) |
 | brazo | Noche `#08110C`, verde `#2BEE7C` en una sola pieza, Anybody muy ancha | Entradas, estados en vivo, logística | [guía](referencias/brazo/guia.md) · [HTML](referencias/brazo/ejemplo.html) |
 | caucho | Rosa plano `#FF6FAE`, ciruela, Gabarito en minúsculas, todo redondo | Gimnasio de barrio, apps amables, comunidad | [guía](referencias/caucho/guia.md) · [HTML](referencias/caucho/ejemplo.html) |
+| cursor | Berenjena `#1E0B24`, una forma cóncava en menta `#7FE3B4`, eje vertical | Voz, escritura, herramientas nocturnas | [guía](referencias/cursor/guia.md) · [HTML](referencias/cursor/ejemplo.html) |
+| comillas | Rojo `#BF2508` a toda la portada, dos alas en vino, Gabarito 800, tarjeta blanca que sube | Voz, mensajes, apps de escritorio de consumo | [guía](referencias/comillas/guia.md) · [HTML](referencias/comillas/ejemplo.html) |
+| tecla | Papel, carbón y amarillo `#FFD02E`; todo es una tecla con canto que se hunde | Atajos, utilidades, paneles con pocas acciones | [guía](referencias/tecla/guia.md) · [HTML](referencias/tecla/ejemplo.html) |
 
 1. Lee `referencias/<estilo>/guia.md` entera: colores, letra, composición, movimiento y lo que no se hace.
 2. Parte de `referencias/<estilo>/ejemplo.html`: copia sus variables y sus piezas, no su contenido.
@@ -99,6 +102,8 @@ Copia `assets/movimiento.css`. Reglas:
 - `prefers-reduced-motion`: todo visible y quieto. El contenido nunca depende de que corra la animación.
 
 ### Portada comercial
+
+Si la página se cuenta al bajar (lanzamiento, campaña), lee antes [scroll.md](scroll.md).
 
 Orden probado: promesa en una frase con el producto a la vista → video → tres momentos de uso con capturas reales →
 detalle en mosaico → preguntas con los límites reales → llamada final. Un botón principal, repetido con el mismo texto.

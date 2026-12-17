@@ -29,13 +29,14 @@ A skill is a folder with a `SKILL.md`: instructions Claude reads only when the t
 
 | Skill | What it does |
 |---|---|
-| [`disenar-apps`](disenar-apps/SKILL.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist and nineteen styles |
+| [`disenar-apps`](disenar-apps/SKILL.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist, [pages told by scrolling](disenar-apps/scroll.md) and twenty-two styles |
+| [`lanzar-app`](lanzar-app/SKILL.md) | Takes an app from idea to published product: brand, interface, animation, installer, testing, video, repository, release and portfolio. Says which skill each step needs and includes the Rust desktop recipe that came out of Alvuelo |
 | [`diseno-apple`](diseno-apple/SKILL.md) | Reviews and builds interfaces with Apple's Human Interface Guidelines. I added [`web-motion.md`](diseno-apple/references/web-motion.md): spacing, curves and scenes for the web |
 | [`marca`](marca/SKILL.md) | Logo, type and palette built together and measured, with a brand manual. I added [campaigns](marca/references/creative-direction.md) and [perception and art direction](marca/references/perception.md), [sources](marca/references/fuentes.md) and the [order of a full project](marca/references/proyecto-completo.md). It also handles single parts: [name](marca/references/naming.md), [voice](marca/references/voice.md), [moodboard](marca/references/moodboard.md), [icons](marca/references/icons.md) with an audit, [visual hierarchy](marca/references/hierarchy.md) and the brief for an outside designer. For an app with no brand, it studies competitors online, asks how many versions to show, presents them in an artifact and saves each one as a style. Cards, boards and kits come out in English, Spanish or Turkish. |
 
 ### Styles
 
-The nineteen styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
+The twenty-two styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
 
 | Style | You know it by | For | Reference | Example |
 |---|---|---|---|---|
@@ -58,12 +59,15 @@ The nineteen styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a 
 | [llave](disenar-apps/referencias/llave/guia.md) | Black, steel and white light with no colour of its own; the photo brings it | Access, identity, serious products with faces | Rostra Pro | [HTML](disenar-apps/referencias/llave/ejemplo.html) |
 | [brazo](disenar-apps/referencias/brazo/guia.md) | Night green, one part lit in green, very wide Anybody | Entrances, live status, logistics | Rostra Pro (2026 brand proposal B) | [HTML](disenar-apps/referencias/brazo/ejemplo.html) |
 | [caucho](disenar-apps/referencias/caucho/guia.md) | Flat pink, plum, lowercase Gabarito, everything round | Local gyms, friendly apps, community | Rostra Pro (2026 brand proposal C) | [HTML](disenar-apps/referencias/caucho/ejemplo.html) |
+| [cursor](disenar-apps/referencias/cursor/guia.md) | Aubergine and one concave mint shape on a vertical axis | Voice, writing, night-time tools | Alvuelo (brand proposal A) | [HTML](disenar-apps/referencias/cursor/ejemplo.html) |
+| [comillas](disenar-apps/referencias/comillas/guia.md) | Red cover, two quote marks that are wings, Gabarito and a white card that rises | Voice, messaging, desktop apps | Alvuelo | [HTML](disenar-apps/referencias/comillas/ejemplo.html) |
+| [tecla](disenar-apps/referencias/tecla/guia.md) | Paper, charcoal and yellow; everything is a key that sinks | Shortcuts, utilities, panels with few actions | Alvuelo (brand proposal C) | [HTML](disenar-apps/referencias/tecla/ejemplo.html) |
 
 ### Video
 
 | Skill | What it does |
 |---|---|
-| [`videos`](videos/SKILL.md) | Product videos in MP4 from an HTML page that draws every second, in twenty-six [styles](videos/estilos). Each one documents its timings, values, how to build it and mistakes to avoid. It also [edits](videos/edicion/montaje.md) recorded or AI shots, picks the [music](videos/edicion/musica.md) and [mixes](videos/edicion/entrega.md) It also makes the [animated README banner](videos/banner-readme/LEEME.md), one PNG per language that reads in light and dark mode. With [Cinetic](videos/cinetic/LEEME.md) it directs launches, joins scenes with eight effects, finds the slow seconds, compares with a reference and checks the color of the MP4; it also keeps an index of [42 example films](videos/cinetic/peliculas.md). Includes the Motion Design workflow and renders its HTML projects. |
+| [`videos`](videos/SKILL.md) | Product videos in MP4 from an HTML page that draws every second, in twenty-six [styles](videos/estilos). Each one documents its timings, values, how to build it and mistakes to avoid. It also [edits](videos/edicion/montaje.md) recorded or AI shots, picks the [music](videos/edicion/musica.md) and [mixes](videos/edicion/entrega.md) It also makes the [animated README banner](videos/banner-readme/LEEME.md), one PNG per language that reads in light and dark mode. With [Cinetic](videos/cinetic/LEEME.md) it directs launches, joins scenes with eight effects, finds the slow seconds, compares with a reference and checks the color of the MP4; it also keeps an index of [42 example films](videos/cinetic/peliculas.md). It joins scenes [without visible cuts](videos/continuidad.md) and [removes silences and mistakes](videos/edicion/limpieza.md) from a person talking. Includes the Motion Design workflow and renders its HTML projects. |
 | [`voces`](voces/SKILL.md) | Voiceover or dialogue with ElevenLabs from a single script file: checks timings, generates takes, confirms they say what was written and delivers the track with subtitles. Spends no credits without `--gasta` |
 | [`reanimate`](reanimate/SKILL.md) | Measures and rebuilds animations from a website or a video of any length, then compares the clone frame by frame. Reads the code with REA and writes down what it [learns](reanimate/aprendido.md). Verifies native-window recordings with measured frame timing. |
 | [`real-sfx`](real-sfx/SKILL.md) | Places real recorded sound effects on the exact frame of a video (HyperFrames, screen recordings, any MP4), mixes them and scores the result |
@@ -152,6 +156,7 @@ Claude picks them up from what you ask. You can also call one by name with `/`.
 | If you write | It uses |
 |---|---|
 | "Build an app to book courts" | `disenar-apps`, plus the style that fits best |
+| "Make this desktop app and publish it" | `lanzar-app`, which calls the others |
 | "Redesign it like Jano" | `disenar-apps`, obsidiana |
 | "Review this screen against Apple's guidelines" | `diseno-apple` |
 | "Make a video of my app" | `videos` |
@@ -183,6 +188,9 @@ node videos/render.mjs video.html final.mp4 --lang en --poster final.webp --at 2
 | `marca` | Fatih Aydost, with `creative-direction.md`, `perception.md`, `fuentes.md`, `proyecto-completo.md` and `icon_audit.py` by eyvercv, and cards adapted from [Skill Me](https://github.com/SkillMedev/brand-visual-identity) | MIT, see [LICENSE](marca/LICENSE) and [notices](marca/THIRD_PARTY_NOTICES.md) |
 | `reanimate` | [Niaz Morshed](https://github.com/NiazMorshed2007/reanimate), adapted and extended by eyvercv | MIT, see [LICENSE](reanimate/LICENSE) and [NOTICE](reanimate/NOTICE.md) |
 | `real-sfx` | [Clipwing](https://github.com/Clipwing/skills) | Scripts MIT, as stated in its [README](real-sfx/README.md); bundled uisfx: code MIT, sounds CC0 |
+| `videos/edicion/limpieza` | [Nate Herk](https://github.com/nateherkai/herk-edit-kit) | MIT, see [LICENSE](videos/licencias/herk-edit-kit-MIT.txt) |
+| `videos/continuidad.md` | eyvercv, with ideas adapted from [hyperframes](https://github.com/heygen-com/hyperframes), video-shotcraft and herk-edit-kit | Apache 2.0 and MIT, see [licences](videos/licencias) |
+| `disenar-apps/scroll.md` | Adapted by eyvercv from scroll-craft | MIT, see [LICENSE](disenar-apps/licencias/scroll-craft-MIT.txt) |
 | `liquid-glass` | [tombanaszek1-sketch](https://github.com/tombanaszek1-sketch/liquid-glass-skill) | MIT, see [LICENSE](liquid-glass/LICENSE) |
 | `earshot` | [Leon Lin](https://github.com/Leonxlnx/earshot) | MIT, see [LICENSE](earshot/LICENSE) |
 | `sonidos` | Kenney, Openverse authors, earshot | Per file: CC0, CC BY, CC BY-NC or CC BY-SA, see [sonidos](sonidos/README.md). Not covered by the MIT license |

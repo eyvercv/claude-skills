@@ -10,6 +10,7 @@ const fuentes = {
   bricolage: 'fuentes/bricolage-800.woff2', hanken: 'fuentes/hanken.woff2',
   geologica: F + 'rostra-pro/portico/web/geologica.woff2', brico: F + 'YouTube2MD/fonts/bricolage.woff2',
   bodoni: F + 'monad/dist/fuentes/bodoni-moda-italic.woff2', general: F + 'monad/dist/fuentes/general-sans-600.woff2',
+  gabarito: F + 'alvuelo/app/resources/fonts/titular.ttf',
 };
 const E = {
   monolito: { fondo: '#0a0b0d', tinta: '#f5f6f8', gris: '#9aa0ab', acento: '#8ea2ff', letra: 'geist', titulo: 'geist' },
@@ -196,6 +197,18 @@ const escenas = {
       corte.style.top = `${ranura}px`; corte.style.height = `${a}px`;
       fotos.forEach((f, i) => { const b = 1.4 + i * 1.9; f.style.top = `${-190 + 240 * sale(p(t, b, .7)) + 200 * io(p(t, b + 1.15, .6))}px`; f.style.opacity = o; });
       entrarTexto(t, .4);
+    };
+  },
+  comillas() { // Alvuelo: las dos alas de la comilla llegan batiendo y debajo vibra la voz
+    const g = el('svg:svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, decor);
+    const alas = [['M4 46L38 46C38 64.778 22.778 80 4 80Z', 60, -40], ['M42 16L96 16C96 45.823 71.823 70 42 70Z', -70, 50]]
+      .map(([d, giro, dx]) => [el('svg:path', { d, fill: E.acento }, el('svg:g', { transform: 'translate(826 6) scale(3.3)' }, g)), giro, dx]);
+    const barras = [...Array(17)].map((_, i) => el('svg:rect', { x: 853 + i * 16.6, width: 8, rx: 4, fill: E.acento }, g));
+    return (t) => {
+      const o = fuera(t), v = p(t, 1.1, .3) * (1 - p(t, 3.9, .5));
+      alas.forEach(([a, giro, dx], i) => { const k = sale(p(t, .15 + i * .1, 1.1)); a.style.cssText = `transform-origin:40px 46px;transform:translate(${(1 - k) * dx}px,${(1 - k) * 46}px) rotate(${(1 - k) * giro}deg) scale(${.3 + .7 * k});opacity:${p(t, .15 + i * .1, .18) * o}`; });
+      barras.forEach((b, i) => { const h = 8 + v * 44 * Math.abs(Math.sin(i * .9 + t * 7.3) * Math.cos(i * .37 - t * 4.1)); b.setAttribute('height', h); b.setAttribute('y', 324 - h / 2); b.style.opacity = sale(p(t, .7 + i * .02, .4)) * o; });
+      entrarTexto(t, .45);
     };
   },
   noche() { // claude-skills: abanico de tarjetas con los nombres de las skills

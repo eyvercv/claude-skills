@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Ejemplo del estilo Tecla. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tecla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Martian+Mono:wght@700&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; text-align: left; }
+:root { --amarillo: #ffd02e; --carbon: #1b1a17; --papel: #f6f4ee; --gris: #66625a; --alto: 10px; }
+body { min-height: 100vh; background: var(--papel); color: var(--carbon); font: 400 16px/1.5 'Golos Text', sans-serif; display: grid; grid-template-rows: auto 1fr auto; gap: 32px; max-width: 1180px; margin: auto; padding: 36px 32px; }
+header { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+h1 { font: 700 clamp(26px, 3.6vw, 46px)/1.15 'Martian Mono'; letter-spacing: -.06em; max-width: 16ch; } .gris { color: var(--gris); }
+/* La firma: toda acción es una tecla con canto, y se hunde lo que mide el canto */
+.t { border-radius: 18px; background: #fff; padding: 20px; box-shadow: 0 var(--alto) 0 var(--carbon), inset 0 0 0 3px var(--carbon); transition: transform 90ms, box-shadow 90ms; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; }
+.t b { font: 700 24px 'Martian Mono'; letter-spacing: -.06em; }
+.t:active, .t[aria-pressed=true] { transform: translateY(7px); box-shadow: 0 3px 0 var(--carbon), inset 0 0 0 3px var(--carbon); }
+.t[aria-pressed=true] { background: var(--amarillo); }
+.teclado { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.espacio { align-self: end; width: 100%; background: var(--amarillo); align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px; } .espacio svg { width: 74px; }
+:focus-visible { outline: 3px solid var(--carbon); outline-offset: 14px; }
+@media (max-width: 800px) { body { padding: 24px 18px; } header { flex-direction: column; align-items: start; } .teclado { grid-template-columns: 1fr 1fr; gap: 20px 12px; } }
+@media (prefers-reduced-motion: reduce) { .t { transition: none; } }
+</style></head><body>
+<header><h1>Pulsa una hora y juega</h1><p class="gris">Sábado 14 · tres canchas<br>Una hora, $80.000</p></header>
+<div class="teclado">
+<button class="t" aria-pressed="false"><b>17:00</b><span>Cancha 1</span></button><button class="t" aria-pressed="false"><b>18:00</b><span>Cancha 3</span></button>
+<button class="t" aria-pressed="true"><b>20:00</b><span>Cancha 2</span></button><button class="t" aria-pressed="false"><b>22:00</b><span>Cancha 1</span></button></div>
+<button class="t espacio"><b>Reservar</b><svg viewBox="0 0 44 23" aria-hidden="true"><path d="M0 0H9V14H35V0H44V23H0Z" fill="#1b1a17"/></svg></button>
+<script>document.querySelectorAll('.teclado .t').forEach(f => f.onclick = () => document.querySelectorAll('.teclado .t').forEach(g => g.setAttribute('aria-pressed', g === f)));</script>
+</body></html>

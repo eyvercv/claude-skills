@@ -32,8 +32,9 @@ Si ya existe un HTML de Motion Design, reutilízalo. El render también acepta `
 | `analizar.mjs` | Mide un video de referencia: duración, cortes, paleta, hojas de contactos |
 | `navegador.mjs` | Chrome sin ventana; sirve también para capturar la app |
 | `avanzado/` | 3D, personajes, Blender, sonido y video grabado. Se abre solo si el video lo pide. Adaptado de la skill `saas-animation` v2, publicado con permiso de su autor; no entra en la licencia MIT |
-| `edicion/` | Montaje de planos ([montaje](edicion/montaje.md)), música por bloques ([musica](edicion/musica.md)), y mezcla, control y métricas ([entrega](edicion/entrega.md)) con `mezclar.mjs` |
+| `edicion/` | Montaje de planos ([montaje](edicion/montaje.md)), limpieza de silencios y errores al hablar ([limpieza](edicion/limpieza.md)), música por bloques ([musica](edicion/musica.md)), y mezcla, control y métricas ([entrega](edicion/entrega.md)) con `mezclar.mjs` |
 | `cinetic/` | Dirección de lanzamientos, ocho efectos entre escenas, medidor de ritmo, música con licencia y revisión del MP4 ([LEEME](cinetic/LEEME.md)), y [42 películas de ejemplo](cinetic/peliculas.md) por lo que enseñan. De Leonxlnx, MIT |
+| `continuidad.md` | Cómo se unen las escenas: dirección, velocidad en el corte, cursor, ritmo, un solo mundo para explicar |
 | `estilos/` | Un archivo por estilo: cuándo usarlo, valores, tiempos y cómo lograrlo |
 | `ejemplos/` | Videos completos y listos para adaptar: diecinueve HTML, cada uno con su MP4 y su captura |
 
@@ -123,7 +124,7 @@ La plantilla normal basta para casi todo. Sube de nivel solo si la idea lo pide;
 | Elegir la música | El mapa por bloques; candidatas con `cinetic/scripts/sound.py` | [musica](edicion/musica.md) |
 | Juntar voz, música, ambiente y efectos | `edicion/mezclar.mjs` | [entrega](edicion/entrega.md) |
 
-Antes de diseñar un anuncio lee [style-rules](avanzado/style-rules.md); si algo se ve mal, [pitfalls](avanzado/pitfalls.md).
+Antes de animar más de dos escenas seguidas lee [continuidad](continuidad.md). Antes de diseñar un anuncio lee [style-rules](avanzado/style-rules.md); si algo se ve mal, [pitfalls](avanzado/pitfalls.md).
 Si una regla choca con el estilo elegido, manda el estilo.
 
 Los `.py` piden `python -m pip install --user numpy scipy pillow opencv-python`. En Windows usa `python`, no `python3`,
@@ -187,7 +188,7 @@ Se copia el **lenguaje** (ritmo, curvas, encuadre), no el contenido: ni logos, n
 - **Una idea por escena** y un solo acento de color por titular.
 - **Lo que entra frena** (`expo`, `sale`), **lo que se va acelera** (`entra`), **la cámara hace ambas** (`mueve`). Nada lineal, y nada rebota salvo que el estilo lo pida (cápsula, relato).
 - **Solapa**: cada elemento arranca 60-120 ms después del anterior, antes de que termine.
-- **Nada quieto del todo**: la luz, la cámara o una deriva de 1-2 % siguen vivas mientras se lee.
+- **Nada quieto del todo**, salvo la pausa antes del momento cumbre y el logo final: la cámara o la luz siguen con destino mientras se lee. Temblar o flotar sin motivo no cuenta.
 - **Tiempo de lectura**: 0,3 s por palabra más 1 s. Si no alcanza, sobra texto.
 - **La captura se ve grande**: acércate a la zona de la acción; si el texto de la interfaz no se lee a 480 px, acércate más.
 - **El logo se construye**, no aparece: se traza, se abre, se imprime.

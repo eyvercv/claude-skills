@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Ejemplo del estilo Comillas. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Comillas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@800&family=Hanken+Grotesk:wght@400;700&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; text-align: left; }
+:root { --rojo: #bf2508; --vino: #4a0f2a; --tinta: #251815; --papel: #fff; --suave: #fbeeea; --gris: #6d5b56; }
+body { min-height: 100vh; background: var(--rojo); color: #fff; font: 400 17px/1.5 'Hanken Grotesk', sans-serif; display: grid; grid-template-rows: auto 1fr; overflow-x: hidden; }
+header { display: flex; align-items: center; gap: 10px; padding: 28px 40px 0; font: 800 26px Gabarito; letter-spacing: -.02em; } header svg { width: 34px; fill: #fff; }
+.alas { position: absolute; right: -60px; top: -40px; width: 560px; fill: var(--vino); opacity: .34; pointer-events: none; }
+.alas path { animation: despega 900ms cubic-bezier(.2,.8,.2,1) both; } .alas path + path { animation-delay: 90ms; }
+@keyframes despega { from { transform: translate(-14px, 18px); opacity: 0; } }
+section { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: end; padding: 24px 40px 0; position: relative; }
+h1 { font: 800 clamp(48px, 7vw, 96px)/.95 Gabarito; letter-spacing: -.035em; padding-bottom: 56px; }
+/* La firma: lo dicho va en una tarjeta que sube desde el borde, con la comilla encima */
+main { background: var(--papel); color: var(--tinta); border-radius: 28px 28px 0 0; padding: 32px; display: grid; gap: 10px; min-height: 460px; align-content: start; }
+main p { color: var(--gris); }
+.fila { display: flex; justify-content: space-between; gap: 12px; padding: 18px 20px; border-radius: 16px; background: var(--suave); transition: background 180ms, color 180ms; }
+.fila b { font: 800 24px/1.1 Gabarito; } .fila[aria-pressed=true] { background: var(--vino); color: #fff; }
+.principal { min-height: 60px; border-radius: 16px; background: var(--rojo); color: #fff; font-weight: 700; text-align: center; margin-top: 12px; }
+:focus-visible { outline: 3px solid var(--vino); outline-offset: 3px; }
+@media (max-width: 800px) { header { padding: 20px 20px 0; } section { grid-template-columns: 1fr; padding: 20px 0 0; gap: 8px; align-content: end; } h1 { padding: 24px 20px; } main { min-height: 0; padding: 24px 20px; } .alas { width: 320px; } }
+@media (prefers-reduced-motion: reduce) { .alas path { animation: none; } .fila { transition: none; } }
+</style></head><body>
+<svg class="alas" viewBox="0 0 100 100" aria-hidden="true"><path d="M4 46H38A34 34 0 0 1 4 80Z"/><path d="M42 16H96A54 54 0 0 1 42 70Z"/></svg>
+<header><svg viewBox="0 12 100 72" aria-hidden="true"><path d="M4 46H38A34 34 0 0 1 4 80ZM42 16H96A54 54 0 0 1 42 70Z"/></svg>canchas</header>
+<section><h1>A las ocho, dijiste</h1>
+<main><p>Sábado 14 · tres canchas</p>
+<button class="fila" aria-pressed="false"><b>17:00</b><span>Cancha 1 · libre</span></button>
+<button class="fila" aria-pressed="true"><b>20:00</b><span>Cancha 2 · Los Tigres</span></button>
+<button class="fila" aria-pressed="false"><b>22:00</b><span>Cancha 3 · libre</span></button>
+<button class="principal">Reservar por $80.000</button></main></section>
+<script>document.querySelectorAll('.fila').forEach(f => f.onclick = () => document.querySelectorAll('.fila').forEach(g => g.setAttribute('aria-pressed', g === f)));</script>
+</body></html>

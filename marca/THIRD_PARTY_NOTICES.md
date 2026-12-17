@@ -27,3 +27,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+The "Craft pass" section of `references/logo.md` adapts [logo-design-skill](https://github.com/kaankiziltug/logo-design-skill), rewritten, under the same MIT License text as above:
+
+```
+Copyright (c) 2026 kaankiziltug
+```

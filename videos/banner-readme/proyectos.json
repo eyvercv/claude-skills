@@ -2,7 +2,10 @@
  "monad": {
   "estilo": "monolito",
   "escena": "progresion",
-  "colores": { "acento": "#f2a7b5", "brillo": "#31353d" },
+  "colores": {
+   "acento": "#f2a7b5",
+   "brillo": "#31353d"
+  },
   "logo": "monad/marca/logo/imagotipo-negativo.svg",
   "textos": {
    "en": [
@@ -42,7 +45,10 @@
   "estilo": "grabo",
   "logo": "media-downloader/marca/logo/grabo-sin-margen.svg",
   "alto": 52,
-  "fotos": ["media-downloader/docs/fuente/capturas/video.webp", "media-downloader/docs/fuente/capturas/foto.webp"],
+  "fotos": [
+   "media-downloader/docs/fuente/capturas/video.webp",
+   "media-downloader/docs/fuente/capturas/foto.webp"
+  ],
   "textos": {
    "en": [
     "What you see, on your disk.",
@@ -182,6 +188,33 @@
    "zh": [
     "社区小店的收银台，就在你的手机上。",
     "扫码、收款、出小票，打烊时账目相符。"
+   ]
+  }
+ },
+ "alvuelo": {
+  "estilo": "grabo",
+  "escena": "comillas",
+  "colores": {
+   "fondo": "#bf2508",
+   "tinta": "#ffffff",
+   "gris": "#ffe4dd",
+   "acento": "#ffffff",
+   "titulo": "gabarito"
+  },
+  "logo": "alvuelo/marca/logo/one-color-light-ajustado.svg",
+  "alto": 50,
+  "textos": {
+   "en": [
+    "You speak and it’s already written.",
+    "Private voice dictation for Windows, 100% on your computer."
+   ],
+   "es": [
+    "Hablas y ya está escrito.",
+    "Dictado por voz privado para Windows, 100 % en tu equipo."
+   ],
+   "zh": [
+    "话音刚落，文字已成。",
+    "Windows 私密语音听写，全部在你的电脑上完成。"
    ]
   }
  }

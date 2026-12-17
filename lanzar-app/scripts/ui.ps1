@@ -1,6 +1,6 @@
 ﻿# ui.ps1 <pid> <accion>...  accion: "=Texto" pulsa, "?" lista, "+N" espera N ms, "foto:ruta"
 # Maneja una ventana por su accesibilidad: no mueve el raton ni trae la ventana al frente.
-param([int]$id,[string[]]$do)
+param([int]$id,[Parameter(ValueFromRemainingArguments)][string[]]$do)
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
 $A=[System.Windows.Automation.AutomationElement]
 $c=New-Object System.Windows.Automation.PropertyCondition($A::ProcessIdProperty,$id)

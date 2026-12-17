@@ -31,7 +31,8 @@ Compara candidatos con los mismos archivos: tiempo **y** errores. El más rápid
 
 - Perfil `rapido` (sin `lto`, 16 unidades, incremental) para el día a día; `release` con `lto` y una unidad solo para entregar.
 - `CARGO_TARGET_DIR` en una ruta corta (`D:/t`): las rutas largas rompen CMake y Vulkan.
-- El compilador bloquea la carpeta: dos compilaciones a la vez se esperan. Mientras sale la final, haz otra cosa.
+- El compilador bloquea la carpeta: dos compilaciones a la vez se esperan. Mientras sale la final, haz otra cosa, o compila `rapido` una copia de las fuentes con otro `CARGO_TARGET_DIR`.
+- Prueba el empaquetado completo con `rapido` antes del `release`: un fallo del guion al final cuesta otra espera larga.
 - Incluye las DLL de Visual C++ junto al ejecutable: en un equipo limpio no están.
 
 ## Trampas
@@ -42,6 +43,8 @@ Compara candidatos con los mismos archivos: tiempo **y** errores. El más rápid
 | El micrófono graba silencio | El predeterminado es una cámara virtual | Nombrar el micrófono y enseñar el nivel en el primer uso |
 | El texto llega a la app equivocada | La ventana tomó el foco | `WS_EX_NOACTIVATE` |
 | El registro enseña datos del usuario | Se escriben los ajustes completos | No imprimirlos, y no pegarlos en la conversación |
+| `read the payload: NotFound` al crear el instalador | `VAR= cargo …` deja la variable vacía, no la quita | `env -u VAR cargo …` |
+| El `.exe` lleva `C:\Users\<nombre>` dentro | Rutas de los mensajes de `panic` | Reemplazarlas por otras del mismo largo antes de empaquetar, o `--remap-path-prefix` desde el principio |
 | SmartScreen avisa al instalar | Sin firma digital | Decirlo en el README; la firma se compra |
 
 ## Probar sin tocar el ratón del usuario

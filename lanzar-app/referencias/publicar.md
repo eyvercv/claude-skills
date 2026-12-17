@@ -2,7 +2,7 @@
 
 ## Capturas
 
-A 2x y con datos de ejemplo escritos a propósito, en cada idioma que tenga la web. En egui: `set_zoom_factor(2.0)` con la ventana al doble, en un cambio temporal que no se sube. Nada del usuario: ni nombres, ni correos, ni micrófonos con su nombre.
+A 2x y con datos de ejemplo escritos a propósito, en cada idioma que tenga la web. En egui: `set_zoom_factor(2.0)` con la ventana al doble, en un cambio temporal que no se sube. Nada del usuario: ni nombres, ni correos, ni micrófonos con su nombre. Aparta el ratón de la ventana y espera 2 s tras cambiar de página, o sale una transición a medias.
 
 ## Video y banner
 

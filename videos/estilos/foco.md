@@ -62,7 +62,10 @@ Para enlazar dos escenas, el último cuadro de una y el primero de la otra compa
 - La luz cambia de oficio: lápiz, cursor, lector, destello. Nunca hay dos.
 - El objeto que se atraviesa necesita un hueco (un aro, un ojal): el siguiente ya está al fondo, diminuto.
 - Sonido medido: -14 LUFS, unos 123 golpes por minuto, un golpe por transformación y silencio al abrir y al cerrar.
-- Guion gráfico hecho con esta variante: el video de Rostra Pro. Aún sin render; ajusta estos tiempos cuando lo haya.
+- Hecho con esta variante: el video de Rostra Pro (32 s, 1920x1080, 30 fps, sin voz). Tiempos que funcionaron: punto 0,75; trazo 2,05-4,4; acero y giro 4,6-6,8; cámara por el ojal 6,8-8,3; tarjeta de frente 9,6; lectura 9,75-11,35; círculo 13,4; panel 16-19; carrusel 19-21,3; cristal 22-26,6; polvo y destello 26,6-27,9; logo 27,9-32.
+- Una forma se vuelve otra (tarjeta → llave → círculo) remuestreando los dos contornos a los mismos puntos, por longitud. La proyección radial falla en siluetas con entrantes.
+- La tarjeta que espera al fondo entra con fundido; si aparece de golpe se nota dentro del ojal.
+- Bucles cortos para la web: no recortes el MP4, que queda en 2-3 s. Renderiza el mismo tramo con `render(t0 + t * 0.6)` y 0,3 s de fundido en cada punta.
 
 ## Errores a evitar
 - Entrar en el ícono con el origen mal puesto: la cámara acaba en el vecino. Compruébalo con `--cuadro`.

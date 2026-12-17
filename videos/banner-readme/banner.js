@@ -8,7 +8,7 @@ const fuentes = {
   geist: F + 'monad/dist/fuentes/geist.woff2', inter: F + 'al-contado/app/fuentes/inter.woff2',
   chivo: 'fuentes/chivo-mono.woff2', archivo: 'fuentes/archivo-800.woff2', // copiadas por gen.py
   bricolage: 'fuentes/bricolage-800.woff2', hanken: 'fuentes/hanken.woff2',
-  schibsted: F + 'rostra-pro/portico/web/schibsted.woff2', brico: F + 'YouTube2MD/fonts/bricolage.woff2',
+  geologica: F + 'rostra-pro/portico/web/geologica.woff2', brico: F + 'YouTube2MD/fonts/bricolage.woff2',
   bodoni: F + 'monad/dist/fuentes/bodoni-moda-italic.woff2', general: F + 'monad/dist/fuentes/general-sans-600.woff2',
 };
 const E = {
@@ -19,14 +19,14 @@ const E = {
   noche: { fondo: '#14161f', tinta: '#f5f5f5', gris: '#a3a7b3', acento: '#19b3a6', letra: 'chivo', titulo: 'archivo' },
   abisal: { fondo: '#00131f', tinta: '#f1f8fc', gris: '#9fbccd', acento: '#a6d7f0', letra: 'inter', titulo: 'bodoni' },
   almohadilla: { fondo: '#0e0e13', tinta: '#faf7f9', gris: '#a3a0ab', acento: '#ff3d9a', letra: 'brico', titulo: 'brico' },
-  cerradura: { fondo: '#141416', tinta: '#f3f3f3', gris: '#9a9aa2', acento: '#f2a93b', letra: 'schibsted', titulo: 'schibsted' },
+  llave: { fondo: '#0b0d0e', tinta: '#f3f3f3', gris: '#9aa6ab', acento: '#dfe9ec', letra: 'geologica', titulo: 'geologica' },
   suizo: { fondo: '#ffffff', tinta: '#2e2e30', gris: '#6e6e73', acento: '#ff2400', letra: 'chivo', titulo: 'chivo', borde: 1 },
   tira: { fondo: '#f5f5f7', tinta: '#1d1d1f', gris: '#6e6e73', acento: '#2997ff', letra: 'inter', titulo: 'inter', borde: 1 },
 }[CFG.estilo];
 Object.assign(E, CFG.colores); // colores de marca sobre los del estilo
 
 const css = `
-${Object.entries(fuentes).map(([n, u]) => `@font-face{font-family:${n};src:url(${u})${n === 'schibsted' || n === 'brico' ? ';font-weight:200 900' : ''}}`).join('')}
+${Object.entries(fuentes).map(([n, u]) => `@font-face{font-family:${n};src:url(${u})${n === 'geologica' || n === 'brico' ? ';font-weight:200 900' : ''}}`).join('')}
 *{margin:0;box-sizing:border-box}
 html,body{width:${W}px;height:${H}px;background:transparent;overflow:hidden}
 .c{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:${E.fondo};color:${E.tinta};
@@ -150,25 +150,25 @@ const escenas = {
       entrarTexto(t, .5);
     };
   },
-  cerradura() { // Rostra Pro: la placa se traza y la luz ámbar se enciende a través de la silueta recortada
-    const P = 'M50 4C66.569 4 80 17.431 80 34L80 66C80 82.569 66.569 96 50 96C33.431 96 20 82.569 20 66L20 34C20 17.431 33.431 4 50 4ZM41 50C34 56 30 66 30 80L70 80C70 66 66 56 59 50ZM63 37C63 29.82 57.18 24 50 24C42.82 24 37 29.82 37 37C37 44.18 42.82 50 50 50C57.18 50 63 44.18 63 37Z';
+  llave() { // Rostra Pro: un punto de luz traza la llave con perfil de cara, se llena de acero y un brillo la cruza
+    const P = 'M42 2A28 28 0 0 1 70 30L80 44V47H72V52L68.5 55L72 58V65H56V74H70V82H56V88H65V98H34V56.8A28 28 0 0 1 42 2ZM38 18.5a9.5 9.5 0 1 0 .01 0Z';
+    const s = 3, tr = `translate(${1010 - 47 * s} ${200 - 50 * s}) scale(${s})`;
     const g = el('svg:svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, decor);
-    g.insertAdjacentHTML('afterbegin', `<defs><radialGradient id="v" cx=".79" cy=".5" r=".55"><stop offset="0" stop-color="#3a2a12"/><stop offset="1" stop-color="${E.fondo}"/></radialGradient><radialGradient id="l"><stop offset="0" stop-color="#fec578"/><stop offset=".55" stop-color="${E.acento}"/><stop offset="1" stop-color="${E.acento}" stop-opacity="0"/></radialGradient></defs>`);
-    el('svg:rect', { width: W, height: H, fill: 'url(#v)' }, g);
-    const lineas = [...Array(9)].map((_, i) => el('svg:line', { x1: 760, x2: 1240, y1: 56 + i * 36, y2: 56 + i * 36, stroke: '#232327' }, g));
-    const s = 2.8, cx = 1010, cy = 200, tr = `translate(${cx - 50 * s} ${cy - 50 * s}) scale(${s})`;
-    const luz = el('svg:ellipse', { cx, cy: cy + 22, rx: 70, ry: 110, fill: 'url(#l)' }, g);
-    const placa = el('svg:path', { d: P, transform: tr, fill: '#232327', 'fill-rule': 'evenodd' }, g);
-    const traza = el('svg:path', { d: P, transform: tr, fill: 'none', stroke: E.acento, 'stroke-width': 1.1 / s * 2, pathLength: 1, 'stroke-dasharray': 1, 'stroke-linejoin': 'round' }, g);
-    const ras = el('svg:ellipse', { cx, cy: cy + 160, rx: 150, ry: 12, fill: E.acento, style: 'filter:blur(14px)' }, g);
+    g.insertAdjacentHTML('afterbegin', `<defs><radialGradient id="v" cx=".79" cy=".5" r=".5"><stop offset="0" stop-color="#25292c"/><stop offset="1" stop-color="${E.fondo}"/></radialGradient><linearGradient id="a" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#dfe9ec"/><stop offset=".45" stop-color="#8b989d"/><stop offset="1" stop-color="#55636a"/></linearGradient><linearGradient id="b"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="k"><path d="${P}" clip-rule="evenodd"/></clipPath></defs>`);
+    const fondo = el('svg:rect', { width: W, height: H, fill: 'url(#v)' }, g);
+    const llave = el('svg:g', { transform: tr }, g);
+    const acero = el('svg:path', { d: P, fill: 'url(#a)', 'fill-rule': 'evenodd' }, llave);
+    const brillo = el('svg:rect', { y: -10, width: 26, height: 120, fill: 'url(#b)' }, el('svg:g', { 'clip-path': 'url(#k)' }, llave));
+    const traza = el('svg:path', { d: P, fill: 'none', stroke: E.acento, 'stroke-width': .8, pathLength: 1, 'stroke-dasharray': 1, 'stroke-linejoin': 'round' }, llave);
+    const punto = el('svg:circle', { r: 1.7, fill: '#fff', style: 'filter:drop-shadow(0 0 3px #dfe9ec)' }, llave);
+    const largo = traza.getTotalLength();
     return (t) => {
-      const o = fuera(t);
-      lineas.forEach((l, i) => { const k = sale(p(t, .1 + i * .05, .9)); l.setAttribute('x2', 760 + 480 * k); l.style.opacity = o; });
-      const k = io(p(t, .3, 1.3)); traza.setAttribute('stroke-dashoffset', 1 - k); traza.style.opacity = (k > 0 ? 1 - .7 * p(t, 1.8, .6) : 0) * o;
-      placa.style.opacity = sale(p(t, 1.1, .8)) * o;
-      const on = sale(p(t, 2.0, .9));
-      luz.style.opacity = on * o;
-      ras.style.opacity = .22 * on * o;
+      const o = fuera(t), k = io(p(t, .3, 1.7)), m = sale(p(t, 1.8, .9)), q = traza.getPointAtLength(largo * k);
+      fondo.style.opacity = sale(p(t, .2, 1.4)) * o;
+      traza.setAttribute('stroke-dashoffset', 1 - k); traza.style.opacity = (k > 0 ? 1 - m : 0) * o;
+      punto.setAttribute('cx', q.x); punto.setAttribute('cy', q.y); punto.style.opacity = p(t, .1, .2) * (1 - p(t, 1.9, .3)) * o;
+      acero.style.opacity = m * o;
+      brillo.setAttribute('transform', `rotate(14 50 50) translate(${-20 + 130 * io(p(t, 2.5, 1.3))} 0)`); brillo.style.opacity = p(t, 2.5, .2) * (1 - p(t, 3.6, .2)) * o;
       entrarTexto(t, .5);
     };
   },

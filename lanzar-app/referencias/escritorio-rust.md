@@ -24,6 +24,7 @@ Mide por tramos (abrir micrófono, cargar modelo, procesar, pegar) con un caso r
 2. **Probar el procesador antes que la gráfica**: en una gráfica integrada, un modelo en continuo iba más rápido en CPU.
 3. Dejar cargado lo caro unos minutos; cargarlo al pulsar, no al soltar.
 4. Esperas fijas heredadas (`sleep` de 60 ms): bájalas probando, no a cero.
+5. **Mide la CPU de la ventana quieta y animando.** Con `glow` y vsync, el driver de Intel gira un núcleo entero esperando al monitor y frena el resto: `glow_options.vsync = false` y `DwmFlush()` al empezar cada fotograma (ver `theme::wait_for_screen` en Alvuelo).
 
 Compara candidatos con los mismos archivos: tiempo **y** errores. El más rápido con peor texto no gana.
 

@@ -8,6 +8,7 @@ const fuentes = {
   geist: F + 'monad/dist/fuentes/geist.woff2', inter: F + 'al-contado/app/fuentes/inter.woff2',
   chivo: 'fuentes/chivo-mono.woff2', archivo: 'fuentes/archivo-800.woff2', // copiadas por gen.py
   bricolage: 'fuentes/bricolage-800.woff2', hanken: 'fuentes/hanken.woff2',
+  schibsted: F + 'rostra-pro/portico/web/schibsted.woff2', brico: F + 'YouTube2MD/fonts/bricolage.woff2',
   bodoni: F + 'monad/dist/fuentes/bodoni-moda-italic.woff2', general: F + 'monad/dist/fuentes/general-sans-600.woff2',
 };
 const E = {
@@ -17,13 +18,15 @@ const E = {
   grabo: { fondo: '#f5f2f2', tinta: '#1b1a17', gris: '#5b5351', acento: '#f94a16', letra: 'hanken', titulo: 'bricolage', borde: 1 },
   noche: { fondo: '#14161f', tinta: '#f5f5f5', gris: '#a3a7b3', acento: '#19b3a6', letra: 'chivo', titulo: 'archivo' },
   abisal: { fondo: '#00131f', tinta: '#f1f8fc', gris: '#9fbccd', acento: '#a6d7f0', letra: 'inter', titulo: 'bodoni' },
+  almohadilla: { fondo: '#0e0e13', tinta: '#faf7f9', gris: '#a3a0ab', acento: '#ff3d9a', letra: 'brico', titulo: 'brico' },
+  cerradura: { fondo: '#141416', tinta: '#f3f3f3', gris: '#9a9aa2', acento: '#f2a93b', letra: 'schibsted', titulo: 'schibsted' },
   suizo: { fondo: '#ffffff', tinta: '#2e2e30', gris: '#6e6e73', acento: '#ff2400', letra: 'chivo', titulo: 'chivo', borde: 1 },
   tira: { fondo: '#f5f5f7', tinta: '#1d1d1f', gris: '#6e6e73', acento: '#2997ff', letra: 'inter', titulo: 'inter', borde: 1 },
 }[CFG.estilo];
 Object.assign(E, CFG.colores); // colores de marca sobre los del estilo
 
 const css = `
-${Object.entries(fuentes).map(([n, u]) => `@font-face{font-family:${n};src:url(${u})}`).join('')}
+${Object.entries(fuentes).map(([n, u]) => `@font-face{font-family:${n};src:url(${u})${n === 'schibsted' || n === 'brico' ? ';font-weight:200 900' : ''}}`).join('')}
 *{margin:0;box-sizing:border-box}
 html,body{width:${W}px;height:${H}px;background:transparent;overflow:hidden}
 .c{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:${E.fondo};color:${E.tinta};
@@ -43,7 +46,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
 const el = (tag, attrs = {}, padre) => { const n = document.createElementNS(tag.startsWith('svg:') ? 'http://www.w3.org/2000/svg' : 'http://www.w3.org/1999/xhtml', tag.replace('svg:', '')); for (const [k, v] of Object.entries(attrs)) k === 'text' ? (n.textContent = v) : n.setAttribute(k, v); padre?.append(n); return n; };
 const card = el('div', { class: 'c' }, document.body);
 const decor = el('div', { class: 'd' }, card);
-const txt = el('div', { class: 't ' + ({ editorial: 'up', noche: 'up', abisal: 'ab', grabo: 'gr' }[CFG.estilo] || '') }, card);
+const txt = el('div', { class: 't ' + ({ editorial: 'up', noche: 'up', abisal: 'ab', grabo: 'gr', almohadilla: 'gr' }[CFG.estilo] || '') }, card);
 const logo = CFG.logo ? el('img', { class: 'logo', src: F + CFG.logo }, txt) : el('div', { class: 'marca', text: CFG.marca }, txt);
 const linea = el('div', { class: 'l' }, txt);
 // Palabras sueltas para entrar escalonadas; en chino, cada carácter.
@@ -120,6 +123,52 @@ const escenas = {
       cara.style.opacity = sale(p(t, .6, .6)) * o * (1 - .6 * ok);
       const b = p(t, 1.0, 1.25); barrido.setAttribute('y', cy - m + io(b) * (2 * m - 46)); barrido.style.opacity = (b > 0 && b < 1 ? 1 : 0) * o;
       visto.setAttribute('stroke-dashoffset', 90 * (1 - sale(p(t, 2.4, .5)))); visto.style.opacity = o;
+      entrarTexto(t, .5);
+    };
+  },
+  almohadilla() { // YouTube2MD: la loseta noche sube, el # se traza y el play fucsia se enciende dentro
+    const HASH = 'M28 8L40 8L38.333 22L64.333 22L66 8L78 8L76.333 22L92 22L92 34L74.905 34L71.095 66L90 66L90 78L69.667 78L68 92L56 92L57.667 78L31.667 78L30 92L18 92L19.667 78L6 78L6 66L21.095 66L24.905 34L8 34L8 22L26.333 22ZM36.905 34L33.095 66L59.095 66L62.905 34L36.905 34Z';
+    const g = el('svg:svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, decor);
+    g.insertAdjacentHTML('afterbegin', `<defs><radialGradient id="v" cx=".79" cy=".5" r=".5"><stop offset="0" stop-color="#3a1027"/><stop offset="1" stop-color="${E.fondo}"/></radialGradient><radialGradient id="l"><stop offset="0" stop-color="${E.acento}" stop-opacity=".55"/><stop offset="1" stop-color="${E.acento}" stop-opacity="0"/></radialGradient></defs>`);
+    el('svg:rect', { width: W, height: H, fill: 'url(#v)' }, g); // fondo quieto: el APNG pesa poco
+    const cx = 1010, cy = 200, L = 236, s = L * .6 / 100;
+    const brillo = el('svg:ellipse', { cx, cy, rx: 230, ry: 190, fill: 'url(#l)' }, g);
+    const sube = el('svg:g', {}, g);
+    el('svg:rect', { x: cx - L / 2, y: cy - L / 2, width: L, height: L, rx: L * .22, fill: '#18181f', stroke: '#2a2a33', 'stroke-width': 2 }, sube);
+    const tr = `translate(${cx - 50 * s} ${cy - 50 * s}) scale(${s})`;
+    const relleno = el('svg:path', { d: HASH, transform: tr, fill: E.tinta, 'fill-rule': 'evenodd' }, sube);
+    const traza = el('svg:path', { d: HASH, transform: tr, fill: 'none', stroke: E.tinta, 'stroke-width': 2.2 / s, pathLength: 1, 'stroke-dasharray': 1, 'stroke-linejoin': 'round' }, sube);
+    const play = el('svg:path', { d: 'M40 39L59 50L40 61Z', fill: E.acento }, sube);
+    return (t) => {
+      const o = fuera(t), k = sale(p(t, .15, .9));
+      sube.setAttribute('transform', `translate(0 ${36 * (1 - k)})`); sube.style.opacity = k * o;
+      const d = io(p(t, .5, 1.2)); traza.setAttribute('stroke-dashoffset', 1 - d); traza.style.opacity = d > 0 ? 1 - p(t, 1.6, .4) : 0;
+      relleno.style.opacity = sale(p(t, 1.3, .6));
+      const e = sale(p(t, 1.9, .7)), z = .4 + .6 * e; // el play crece desde su centro (49.5, 50)
+      play.setAttribute('transform', `${tr} translate(49.5 50) scale(${z}) translate(-49.5 -50)`); play.style.opacity = e;
+      brillo.style.opacity = sale(p(t, 2.0, 1)) * o;
+      entrarTexto(t, .5);
+    };
+  },
+  cerradura() { // Rostra Pro: la placa se traza y la luz ámbar se enciende a través de la silueta recortada
+    const P = 'M50 4C66.569 4 80 17.431 80 34L80 66C80 82.569 66.569 96 50 96C33.431 96 20 82.569 20 66L20 34C20 17.431 33.431 4 50 4ZM41 50C34 56 30 66 30 80L70 80C70 66 66 56 59 50ZM63 37C63 29.82 57.18 24 50 24C42.82 24 37 29.82 37 37C37 44.18 42.82 50 50 50C57.18 50 63 44.18 63 37Z';
+    const g = el('svg:svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, decor);
+    g.insertAdjacentHTML('afterbegin', `<defs><radialGradient id="v" cx=".79" cy=".5" r=".55"><stop offset="0" stop-color="#3a2a12"/><stop offset="1" stop-color="${E.fondo}"/></radialGradient><radialGradient id="l"><stop offset="0" stop-color="#fec578"/><stop offset=".55" stop-color="${E.acento}"/><stop offset="1" stop-color="${E.acento}" stop-opacity="0"/></radialGradient></defs>`);
+    el('svg:rect', { width: W, height: H, fill: 'url(#v)' }, g);
+    const lineas = [...Array(9)].map((_, i) => el('svg:line', { x1: 760, x2: 1240, y1: 56 + i * 36, y2: 56 + i * 36, stroke: '#232327' }, g));
+    const s = 2.8, cx = 1010, cy = 200, tr = `translate(${cx - 50 * s} ${cy - 50 * s}) scale(${s})`;
+    const luz = el('svg:ellipse', { cx, cy: cy + 22, rx: 70, ry: 110, fill: 'url(#l)' }, g);
+    const placa = el('svg:path', { d: P, transform: tr, fill: '#232327', 'fill-rule': 'evenodd' }, g);
+    const traza = el('svg:path', { d: P, transform: tr, fill: 'none', stroke: E.acento, 'stroke-width': 1.1 / s * 2, pathLength: 1, 'stroke-dasharray': 1, 'stroke-linejoin': 'round' }, g);
+    const ras = el('svg:ellipse', { cx, cy: cy + 160, rx: 150, ry: 12, fill: E.acento, style: 'filter:blur(14px)' }, g);
+    return (t) => {
+      const o = fuera(t);
+      lineas.forEach((l, i) => { const k = sale(p(t, .1 + i * .05, .9)); l.setAttribute('x2', 760 + 480 * k); l.style.opacity = o; });
+      const k = io(p(t, .3, 1.3)); traza.setAttribute('stroke-dashoffset', 1 - k); traza.style.opacity = (k > 0 ? 1 - .7 * p(t, 1.8, .6) : 0) * o;
+      placa.style.opacity = sale(p(t, 1.1, .8)) * o;
+      const on = sale(p(t, 2.0, .9));
+      luz.style.opacity = on * o;
+      ras.style.opacity = .22 * on * o;
       entrarTexto(t, .5);
     };
   },

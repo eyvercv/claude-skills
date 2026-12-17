@@ -20,8 +20,9 @@
   }
  },
  "rostra-pro": {
-  "estilo": "obsidiana",
-  "logo": "rostra-pro/marca/logo/imagotipo-negativo.svg",
+  "estilo": "cerradura",
+  "logo": "rostra-pro/marca/logo/full-color-dark-ajustado.svg",
+  "alto": 40,
   "textos": {
    "en": [
     "Your face is the key.",
@@ -58,8 +59,9 @@
   }
  },
  "YouTube2MD": {
-  "estilo": "abisal",
-  "logo": "YouTube2MD/marca/logo/imagotipo-negativo.svg",
+  "estilo": "almohadilla",
+  "logo": "YouTube2MD/marca/logo/full-color-dark-ajustado.svg",
+  "alto": 44,
   "textos": {
    "en": [
     "Your videos and reels, ready for your RAG.",

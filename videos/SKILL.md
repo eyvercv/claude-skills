@@ -1,6 +1,6 @@
 ---
 name: videos
-description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de veintiséis estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar también para el banner animado del inicio de un README (PNG animado por idioma). Usar con "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, para un loop de interfaz (menú, cambio de tema, carrusel de pantallas), para "haz un video como este", para rehacer uno tras un cambio de marca, y para animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música de un video, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
+description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de veintiséis estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar también para el banner animado del inicio de un README (PNG animado por idioma). Usar con "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, loop de interfaz, "haz un video como este", rehacer uno tras un cambio de marca, animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música, ritmo ("se siente lento"), transiciones entre escenas, tipografía cinética, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
 ---
 
 # Videos
@@ -32,6 +32,7 @@ render da los mismos cuadros. Solo necesita Node 22+, Chrome y ffmpeg.
 | `navegador.mjs` | Chrome sin ventana; sirve también para capturar la app |
 | `avanzado/` | 3D, personajes, Blender, sonido y video grabado. Se abre solo si el video lo pide. Adaptado de la skill `saas-animation` v2, publicado con permiso de su autor; no entra en la licencia MIT |
 | `edicion/` | Montaje de planos ([montaje](edicion/montaje.md)), música por bloques ([musica](edicion/musica.md)), y mezcla, control y métricas ([entrega](edicion/entrega.md)) con `mezclar.mjs` |
+| `cinetic/` | Dirección de lanzamientos, ocho efectos entre escenas, medidor de ritmo, música con licencia y revisión del MP4 ([LEEME](cinetic/LEEME.md)), y [42 películas de ejemplo](cinetic/peliculas.md) por lo que enseñan. De Leonxlnx, MIT |
 | `estilos/` | Un archivo por estilo: cuándo usarlo, valores, tiempos y cómo lograrlo |
 | `ejemplos/` | Videos completos y listos para adaptar: diecinueve HTML, cada uno con su MP4 y su captura |
 
@@ -116,7 +117,9 @@ La plantilla normal basta para casi todo. Sube de nivel solo si la idea lo pide;
 | Producto físico con luz de estudio, silueta | `avanzado/scripts/blender/` (pide Blender) | [blender](avanzado/blender.md) |
 | Terminar dentro de un video grabado | `avanzado/scripts/compose_into_clip.py` | [into-footage](avanzado/into-footage.md) |
 | Efectos en su instante exacto | `avanzado/scripts/mix.py` | [sound-and-music](avanzado/sound-and-music.md) |
-| Elegir la música | El mapa por bloques | [musica](edicion/musica.md) |
+| Un cambio entre dos escenas que no sea corte ni fundido | `cinetic/scripts/fx.py` | [effects](cinetic/references/effects.md) |
+| Lanzamiento o anuncio con mucho ritmo | El estilo elegido | [launch](cinetic/references/launch.md) |
+| Elegir la música | El mapa por bloques; candidatas con `cinetic/scripts/sound.py` | [musica](edicion/musica.md) |
 | Juntar voz, música, ambiente y efectos | `edicion/mezclar.mjs` | [entrega](edicion/entrega.md) |
 
 Antes de diseñar un anuncio lee [style-rules](avanzado/style-rules.md); si algo se ve mal, [pitfalls](avanzado/pitfalls.md).
@@ -133,6 +136,9 @@ con `PYTHONUTF8=1`. Si falta algo, dilo antes de empezar.
 3. **Guion numerado** antes de animar: segundo, escena, texto, qué se mueve y cómo se convierte en la siguiente.
    Anuncio, 8-20 s: 5-10 planos. Presentación, 25-35 s: logo y lema (3-4 s),
    3-5 funciones (4-6 s cada una, una sola idea y una sola acción), prueba o lista (3-4 s), cierre con lema y URL (4 s).
+   Antes de los cuadros, tres pruebas: los **2 primeros segundos** ya muestran un cambio propio del producto (dibuja tres aperturas
+   y elige una); **solo los textos**, leídos a su ritmo, explican qué hace; **sin los textos**, se ve qué cambió. Si un texto
+   serviría para otra app, reescríbelo.
    Llena `avanzado/storyboard.html` con cuadros hechos con material real, captúralo
    (`node render.mjs storyboard.html guion.png --cuadro 0 --size 1920x1400`), muéstralo y **espera la aprobación**. Las notas
    no son aprobación: corrige y vuelve a mostrar. Sin guion solo los bucles cortos, los ajustes de tiempo o estilo, y si
@@ -143,7 +149,9 @@ con `PYTHONUTF8=1`. Si falta algo, dilo antes de empezar.
    `--hoja 3.1,3.2,3.3,3.4` para cada transición. Busca formas mal hechas, izquierda y derecha cambiadas, piezas que se atraviesan.
 7. **Render**: `node render.mjs video.html out.mp4 --lang es --poster out.webp --at 2`. Tarda unas 3 veces la duración.
    Otro formato: `--size 1080x1350 --fps 60` (cambia el lienzo, no escala: la página debe adaptarse; para una copia más pequeña del mismo video, reduce el MP4 con ffmpeg). 4K: `--escala 2`, máximo dos a la vez. Fondo transparente: `salida.mov --alfa`.
-8. **Revisa el MP4 final** con `analizar.mjs`, que muestra lo que de verdad quedó. Di qué comprobaste: los cuadros no son la reproducción.
+8. **Revisa el MP4 final** con `analizar.mjs`, que muestra lo que de verdad quedó, y con
+   `python cinetic/scripts/tempo.py out.mp4 --out ritmo.json --tail 1.2`: mira los tramos que marca y, si ya se entendieron, córtalos o
+   mete otra consecuencia; si son una pausa a propósito, déjalos. Di qué comprobaste: los cuadros no son la reproducción.
 9. **Sonido, con la imagen ya aprobada.** La página expone `window.EVENTS` (`[{ name, t }]`) hecho con los mismos tiempos;
    `node render.mjs video.html eventos.json --eventos` lo saca y `mix.py` coloca cada efecto en su momento. Con voz o música, la mezcla final es de `edicion/mezclar.mjs`, que comprueba niveles. No puedes oírla: dilo.
 10. **Notas**: copia la página antes de cada ronda, aplica todas y guarda una versión nueva sin borrar las del usuario.
@@ -160,6 +168,8 @@ Para el inicio de un README (una app nueva o un banner por idioma), usa `banner-
    `cortes`: se leen en la hoja.
 3. Si el gesto es una sola curva, mídela: `ffmpeg -i ref.mp4 -vf "tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null -`
    da cuánto cambia cada cuadro. Donde sube y baja está la duración; el pico dice qué tan asimétrica es la curva. Haz lo mismo con tu render y compara.
+   `python cinetic/scripts/study.py ref.mp4 --out estudio.json` señala cambios de escala y cuadros que mirar, y con `--pair A B` pone
+   tu transición al lado de la original.
 4. Anota: ritmo (segundos por escena), tipo de corte, cómo entra el texto, qué hace la cámara, fondo, tipografía,
    color de acento y el gesto que lo hace reconocible.
 5. Compara el gesto con los estilos de arriba. Si coincide el gesto principal (no solo el color), **adapta** ese estilo: suma

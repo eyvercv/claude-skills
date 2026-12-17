@@ -63,7 +63,7 @@ Los diecinueve estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada un
 
 | Skill | Qué hace |
 |---|---|
-| [`videos`](videos/SKILL.md) | Videos de producto en MP4 desde un HTML que dibuja cada segundo, en veintiséis [estilos](videos/estilos). Cada uno documenta tiempos, valores, cómo lograrlo y errores a evitar. También [monta](videos/edicion/montaje.md) planos grabados o de IA, elige la [música](videos/edicion/musica.md) y [mezcla](videos/edicion/entrega.md) También hace el [banner animado del README](videos/banner-readme/LEEME.md), un PNG por idioma que se ve en modo claro y oscuro. |
+| [`videos`](videos/SKILL.md) | Videos de producto en MP4 desde un HTML que dibuja cada segundo, en veintiséis [estilos](videos/estilos). Cada uno documenta tiempos, valores, cómo lograrlo y errores a evitar. También [monta](videos/edicion/montaje.md) planos grabados o de IA, elige la [música](videos/edicion/musica.md) y [mezcla](videos/edicion/entrega.md) También hace el [banner animado del README](videos/banner-readme/LEEME.md), un PNG por idioma que se ve en modo claro y oscuro. Con [Cinetic](videos/cinetic/LEEME.md) dirige lanzamientos, une escenas con ocho efectos, encuentra los segundos lentos, compara con una referencia y revisa el color del MP4; y guarda un índice de [42 películas de ejemplo](videos/cinetic/peliculas.md) |
 | [`voces`](voces/SKILL.md) | Voz en off o diálogo con ElevenLabs desde un solo guion: revisa tiempos, genera tomas, comprueba que digan lo escrito y entrega la pista con subtítulos. No gasta créditos sin `--gasta` |
 | [`reanimate`](reanimate/SKILL.md) | Mide y reconstruye animaciones de una web o de un video de cualquier duración, y compara el clon cuadro a cuadro. Lee el código con REA y anota lo que [aprende](reanimate/aprendido.md) |
 | [`real-sfx`](real-sfx/SKILL.md) | Pone efectos de sonido grabados en el cuadro exacto de un video (HyperFrames, grabaciones de pantalla, cualquier MP4), los mezcla y puntúa el resultado |
@@ -112,6 +112,7 @@ Los diecinueve estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada un
 | [`memoria`](memoria/SKILL.md) | Guarda errores, decisiones y patrones en una bóveda de Obsidian, en notas de 3 líneas enlazadas. Cada nota dice qué IA la editó por última vez, y [AGENTS.md](memoria/AGENTS.md) explica a Codex, Antigravity, Gemini y otras cómo leer y cambiar la bóveda y usar estas skills |
 | [`tareas`](tareas/SKILL.md) | Resuelve actividades en Word, Excel o PDF a partir de las instrucciones de una carpeta |
 | [`descargar`](descargar/SKILL.md) | Descarga videos, audio, fotos o archivos desde uno o varios enlaces |
+| [`organizar-favoritos`](organizar-favoritos/SKILL.md) | Ordena tus estrellas de GitHub en cinco listas según para qué sirven; si aparece una categoría nueva, fusiona dos parecidas y la crea |
 | [`adaptar-cv`](adaptar-cv/SKILL.md) | Busca vacantes en Computrabajo, LinkedIn, Jooble, Workable o los sitios que digas, adapta un CV a cada una, en español o inglés, y genera el PDF. Lo que aún se está aprendiendo sale rotulado así, y una clave mal escrita detiene la generación |
 
 ## Instalar
@@ -137,7 +138,8 @@ Reemplaza las skills que tengan el mismo nombre. Para una sola, copia su carpeta
 - **[`CLAUDE.md`](CLAUDE.md)**: mis reglas globales. Copia las que quieras a `~/.claude/CLAUDE.md`.
 - **`descargar`**: necesita `python -m pip install --user yt-dlp gallery-dl` y ffmpeg.
 - **`adaptar-cv`**: necesita Node y Chrome. Copia `ejemplo/` a `~/Documents/CV por vacante/` y pon tu perfil; no lo subas a ningún repositorio.
-- **`videos`**: necesita Node 22+, Chrome y ffmpeg.
+- **`videos`**: necesita Node 22+, Chrome y ffmpeg. Para `cinetic/`, Python 3.10+ y `python -m pip install --user numpy scipy skia-python uharfbuzz opencv-python-headless`.
+- **`organizar-favoritos`**: necesita `gh` con sesión iniciada y Claude in Chrome con tu cuenta de GitHub abierta.
 - **`voces`**: necesita Node 22+, ffmpeg y tu clave en la variable `ELEVENLABS_API_KEY`. Nunca la escribas en un archivo.
 - **`reanimate`**: necesita Node 24.2+, Chrome y ffmpeg. Una vez: `cd ~/.claude/skills/reanimate/scripts && npm run preparar`.
 
@@ -159,6 +161,8 @@ Claude las activa solo según lo que pidas. También puedes llamarlas por su nom
 | «Ponle una voz que suene humana» | `voces` |
 | «Planea el lanzamiento: marca, video y locución» | `marca`, después `videos` y `voces` |
 | «Clona esta animación» y pegas el enlace | `reanimate` |
+| «Este video se siente lento» | `videos`: mide el ritmo y corrige los tramos flojos |
+| «Organiza mis repos favoritos» | `organizar-favoritos` |
 | «dl» y uno o varios enlaces | `descargar` |
 | «Adapta mi CV a esta vacante» y el enlace | `adaptar-cv` |
 | «Busca vacantes de IA en remoto de los últimos 7 días» | `adaptar-cv` |
@@ -183,6 +187,7 @@ node videos/render.mjs video.html final.mp4 --lang es --poster final.webp --at 2
 | `earshot` | [Leon Lin](https://github.com/Leonxlnx/earshot) | MIT, ver [LICENSE](earshot/LICENSE) |
 | `sonidos` | Kenney, autores de Openverse, earshot | Por archivo: CC0, CC BY, CC BY-NC o CC BY-SA, ver [sonidos](sonidos/README.md). No entra en la licencia MIT |
 | `videos/avanzado` | Adaptado de la skill `saas-animation` v2 por eyvercv | Publicado con permiso del autor. No entra en la licencia MIT |
+| `videos/cinetic` | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic), con `LEEME.md` y `peliculas.md` de eyvercv | MIT, ver [LICENSE](videos/cinetic/LICENSE.txt) |
 | El resto | [eyvercv](https://github.com/eyvercv) | MIT, ver [LICENSE](LICENSE) |
 
 `memoria` toma ideas de [obs-memory](https://github.com/adamtylerlynch/obsidian-agent-memory-skills), [Claudeception](https://github.com/blader/Claudeception) y [self-improvement](https://github.com/pskoett/pskoett-ai-skills), sin copiar su código. Las Human Interface Guidelines son de Apple; este repositorio no está afiliado a Apple ni a Anthropic.

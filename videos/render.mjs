@@ -20,6 +20,9 @@ const fps = Number(opt('fps', 30));
 
 const escala = Number(opt('escala', 1));
 const alfa = process.argv.includes('--alfa');
+// El JPEG entra en rango completo y BT.601; sin convertir ni etiquetar, cada reproductor muestra un color distinto.
+const COLOR = ['-vf', 'scale=in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int+bicubic,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709',
+  '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709'];
 
 const b = await abrir({ ancho, alto, escala });
 let ff;
@@ -37,7 +40,7 @@ try {
     const n = instantes ? instantes.length : hoja ? 20 : Math.round(dur * fps);
     const audio = opt('audio');
     const fin = hoja ? ['-vf', `scale=480:-1,tile=4x${Math.ceil(n / 4)}:padding=6:color=red`, '-frames:v', '1']
-      : [...(audio ? ['-i', audio, '-c:a', 'aac', '-b:a', '160k', '-shortest'] : []), ...(alfa ? ['-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le'] : ['-c:v', 'libx264', '-preset', 'slow', '-crf', String(opt('crf', 20)), '-pix_fmt', 'yuv420p', '-movflags', '+faststart'])];
+      : [...(audio ? ['-i', audio, '-c:a', 'aac', '-b:a', '160k', '-shortest'] : []), ...(alfa ? ['-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le'] : ['-c:v', 'libx264', '-preset', 'slow', '-crf', String(opt('crf', 20)), ...COLOR, '-movflags', '+faststart'])];
     ff = spawn(ffmpeg(), ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', alfa ? 'png' : 'mjpeg', '-framerate', String(fps), '-i', '-', ...fin, salida], { stdio: ['pipe', 'inherit', 'inherit'] });
     const termino = once(ff, 'close');
     for (let i = 0; i < n; i++) if (!ff.stdin.write(await cuadro(instantes ? instantes[i] : hoja ? ((i + .5) / n) * dur : i / fps, ...(alfa ? ['png'] : ['jpeg', 94])))) await once(ff.stdin, 'drain');

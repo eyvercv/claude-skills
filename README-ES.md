@@ -67,6 +67,7 @@ Los diecinueve estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada un
 | [`voces`](voces/SKILL.md) | Voz en off o diálogo con ElevenLabs desde un solo guion: revisa tiempos, genera tomas, comprueba que digan lo escrito y entrega la pista con subtítulos. No gasta créditos sin `--gasta` |
 | [`reanimate`](reanimate/SKILL.md) | Mide y reconstruye animaciones de una web o de un video de cualquier duración, y compara el clon cuadro a cuadro. Lee el código con REA y anota lo que [aprende](reanimate/aprendido.md) |
 | [`real-sfx`](real-sfx/SKILL.md) | Pone efectos de sonido grabados en el cuadro exacto de un video (HyperFrames, grabaciones de pantalla, cualquier MP4), los mezcla y puntúa el resultado |
+| [`liquid-glass`](liquid-glass/SKILL.md) | Vidrio que curva lo que tiene detrás, para barras de navegación, botones y tarjetas en la web |
 | [`earshot`](earshot/SKILL.md) | Escucha un render y dice si los sonidos caen en sincronía y qué corregir; también crea en código los sonidos que falten |
 | [`sonidos`](sonidos/README.md) | Efectos de sonido para esas dos, con la licencia y la atribución de cada archivo |
 
@@ -178,6 +179,7 @@ node videos/render.mjs video.html final.mp4 --lang es --poster final.webp --at 2
 | `marca` | Fatih Aydost, con `creative-direction.md`, `perception.md`, `fuentes.md`, `proyecto-completo.md` e `icon_audit.py` de eyvercv y fichas adaptadas de [Skill Me](https://github.com/SkillMedev/brand-visual-identity) | MIT, ver [LICENSE](marca/LICENSE) y [avisos](marca/THIRD_PARTY_NOTICES.md) |
 | `reanimate` | [Niaz Morshed](https://github.com/NiazMorshed2007/reanimate), adaptada y ampliada por eyvercv | MIT, ver [LICENSE](reanimate/LICENSE) y [NOTICE](reanimate/NOTICE.md) |
 | `real-sfx` | [Clipwing](https://github.com/Clipwing/skills) | Scripts MIT, según su [README](real-sfx/README.md); uisfx incluido: código MIT, sonidos CC0 |
+| `liquid-glass` | [tombanaszek1-sketch](https://github.com/tombanaszek1-sketch/liquid-glass-skill) | MIT, ver [LICENSE](liquid-glass/LICENSE) |
 | `earshot` | [Leon Lin](https://github.com/Leonxlnx/earshot) | MIT, ver [LICENSE](earshot/LICENSE) |
 | `sonidos` | Kenney, autores de Openverse, earshot | Por archivo: CC0, CC BY, CC BY-NC o CC BY-SA, ver [sonidos](sonidos/README.md). No entra en la licencia MIT |
 | `videos/avanzado` | Adaptado de la skill `saas-animation` v2 por eyvercv | Publicado con permiso del autor. No entra en la licencia MIT |

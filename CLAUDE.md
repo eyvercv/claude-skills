@@ -38,6 +38,11 @@
 - Si no hay material, genera las imágenes, GIF o videos del producto que la documentación necesite, con las skills `videos` y `disenar-apps`.
 - Si no tiene marca, aplica la skill `marca` (sección 0b): estudia la competencia en internet, pregunta cuántas versiones proponer, muéstralas en un artifact y guarda cada versión como estilo.
 
+# Barra de navegación con Liquid Glass
+
+- Toda app o web propia lleva por defecto su barra de navegación en Liquid Glass con el efecto de la skill `liquid-glass` (`svgGlass` / `data-svg-glass`), salvo que el usuario pida otra cosa. Copia solo lo que use, con su aviso MIT.
+- Textos e iconos siempre legibles en claro y oscuro (tinte y desenfoque leve), respaldo con desenfoque en Safari y Firefox, y barra opaca con «reducir transparencia».
+
 # Otras IA
 
 - La bóveda de Obsidian tiene `AGENTS.md` en su raíz con las reglas para Codex, Antigravity, Gemini y otras: cómo leerla, cómo modificarla y cómo usar estas skills. Si cambia cómo trabaja Claude Code, actualízalo también allí.

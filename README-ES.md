@@ -29,13 +29,13 @@ Una skill es una carpeta con un `SKILL.md`: instrucciones que Claude lee solo cu
 
 | Skill | Qué hace |
 |---|---|
-| [`disenar-apps`](disenar-apps/SKILL.md) | Crea y rediseña apps y webs: direcciones limpias, espacio, movimiento, portada, acceso, lista de entrega y doce estilos |
+| [`disenar-apps`](disenar-apps/SKILL.md) | Crea y rediseña apps y webs: direcciones limpias, espacio, movimiento, portada, acceso, lista de entrega y dieciséis estilos |
 | [`diseno-apple`](diseno-apple/SKILL.md) | Revisa y crea interfaces con las Human Interface Guidelines de Apple. Le sumé [`web-motion.md`](diseno-apple/references/web-motion.md): espacio, curvas y escenas para la web |
 | [`marca`](marca/SKILL.md) | Logo, tipografía y paleta juntos y medidos, con manual de marca. Le sumé [campañas](marca/references/creative-direction.md) y [percepción y dirección de arte](marca/references/perception.md), [fuentes](marca/references/fuentes.md) y el [orden de un proyecto completo](marca/references/proyecto-completo.md). También resuelve partes sueltas: [nombre](marca/references/naming.md), [voz](marca/references/voice.md), [moodboard](marca/references/moodboard.md), [iconos](marca/references/icons.md) con auditoría, [jerarquía visual](marca/references/hierarchy.md) y el brief para un diseñador externo. Para una app sin marca, estudia la competencia en internet, pregunta cuántas versiones mostrar, las presenta en un artifact y guarda cada una como estilo. Tarjetas, tableros y manuales salen en inglés, español o turco. |
 
 ### Estilos
 
-Los doce estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
+Los dieciséis estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
 
 | Estilo | Se reconoce por | Para | Referencia | Ejemplo |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ Los doce estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tien
 | [monolito](disenar-apps/referencias/monolito/guia.md) | Negro frío, un acento cobalto, Geist | Paneles, SaaS, deporte | Monad | [HTML](disenar-apps/referencias/monolito/ejemplo.html) |
 | [obsidiana](disenar-apps/referencias/obsidiana/guia.md) | Grafito, dorado mate, símbolo de trazo | Acceso, seguridad, lujo | Jano Gate | [HTML](disenar-apps/referencias/obsidiana/ejemplo.html) |
 | [editorial](disenar-apps/referencias/editorial/guia.md) | Mayúsculas anchas, bloques planos | Utilidades, extensiones | Media Downloader | [HTML](disenar-apps/referencias/editorial/ejemplo.html) |
-| [abisal](disenar-apps/referencias/abisal/guia.md) | Azul profundo, serif con cursiva, vidrio | Lectura, notas, IA | YouTube2MD | [HTML](disenar-apps/referencias/abisal/ejemplo.html) |
+| [abisal](disenar-apps/referencias/abisal/guia.md) | Azul profundo, serif con cursiva, vidrio | Lectura, notas, IA | YouTube2MD (antes de su marca de 2026) | [HTML](disenar-apps/referencias/abisal/ejemplo.html) |
 | [suizo](disenar-apps/referencias/suizo/guia.md) | Blanco, mono pequeña, un solo rojo | Portfolios, estudios | eyvercv | [HTML](disenar-apps/referencias/suizo/ejemplo.html) |
 | [grabo](disenar-apps/referencias/grabo/guia.md) | Blanco, un punto naranja con ranura, Bricolage en minúsculas | Herramientas de consumo, descargas | Grabo (antes Media Downloader) | [HTML](disenar-apps/referencias/grabo/ejemplo.html) |
 | [toma](disenar-apps/referencias/toma/guia.md) | Sala oscura, lima, Unbounded ancha, esquinas rectas | Vídeo, cine, medios | Media Downloader (propuesta de marca B) | [HTML](disenar-apps/referencias/toma/ejemplo.html) |
@@ -51,6 +51,10 @@ Los doce estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tien
 | [discos](disenar-apps/referencias/discos/guia.md) | Rojo, azul y amarillo con valor fijo, Archivo ancha, una barra | Cantidades, gimnasio, inventario | Monad (propuesta de marca B) | [HTML](disenar-apps/referencias/discos/ejemplo.html) |
 | [arcos](disenar-apps/referencias/arcos/guia.md) | Verde bosque, rosa, Bitter, arcos que crecen del suelo | Progreso, salud, hábitos | Monad (propuesta de marca C) | [HTML](disenar-apps/referencias/arcos/ejemplo.html) |
 | [barra](disenar-apps/referencias/barra/guia.md) | Borgoña y coral, letra ancha cortada por una barra que se dobla | Marcas sin símbolo, deporte, carteles | Monad (propuesta de marca D) | [HTML](disenar-apps/referencias/barra/ejemplo.html) |
+| [cerradura](disenar-apps/referencias/cerradura/guia.md) | Grafito y una luz ámbar, placa con una persona recortada | Acceso, recepción, seguridad sin azul | Rostra Pro | [HTML](disenar-apps/referencias/cerradura/ejemplo.html) |
+| [paso](disenar-apps/referencias/paso/guia.md) | Superficies en voltio, tinta, mayúsculas condensadas, esquinas rectas | Gimnasio, torniquetes, carteles | Rostra Pro (propuesta de marca B) | [HTML](disenar-apps/referencias/paso/ejemplo.html) |
+| [renglon](disenar-apps/referencias/renglon/guia.md) | Papel claro, Azeret Mono, resaltador detrás del texto | Documentos, transcripciones, notas | YouTube2MD (propuesta de marca A) | [HTML](disenar-apps/referencias/renglon/ejemplo.html) |
+| [almohadilla](disenar-apps/referencias/almohadilla/guia.md) | Noche y fucsia, el # como título y hashtag | Redes a texto, extensiones, creadores | YouTube2MD | [HTML](disenar-apps/referencias/almohadilla/ejemplo.html) |
 
 ### Video
 

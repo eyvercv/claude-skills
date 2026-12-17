@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Ejemplo del estilo Paso. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Paso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@900&family=Sofia+Sans:wght@400;600&display=swap">
+<style>
+:root { --voltio: #d6ff3f; --tinta: #0f1216; --panel: #191d22; --tiza: #f2f3ee; --gris: #5d6168; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; background: var(--tiza); color: var(--tinta); font: 400 16px/1.5 'Sofia Sans', sans-serif; display: flex; flex-direction: column; }
+.d { font: 900 1em/0.9 'Sofia Sans Condensed', sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+.portada { background: var(--voltio); padding: 20px clamp(20px, 5vw, 56px) 28px; } .alto { display: flex; justify-content: space-between; font-weight: 600; }
+.nombre { font-size: clamp(72px, 17vw, 220px); margin: 12px 0; position: relative; } .ranura { display: inline-block; position: relative; }
+.ranura::after { content: ''; position: absolute; left: 50%; top: -6%; width: .07em; height: 112%; background: var(--voltio); transform: translateX(-50%) scaleY(1); transform-origin: top; transition: transform 300ms cubic-bezier(.2,.8,.2,1); }
+.portada:hover .ranura::after { transform: translateX(-50%) scaleY(0); }
+main { padding: 24px clamp(20px, 5vw, 56px); display: grid; gap: 6px; flex: 1; align-content: start; }
+.fila { display: flex; justify-content: space-between; align-items: center; min-height: 72px; padding: 0 20px; background: var(--tinta); color: var(--tiza); border: 0; font-size: 40px; cursor: pointer; }
+.fila span { font: 600 15px 'Sofia Sans'; } .fila[aria-pressed=true] { background: var(--voltio); color: var(--tinta); }
+.principal { margin-top: 18px; min-height: 60px; border: 0; background: var(--tinta); color: var(--voltio); font-size: 28px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .ranura::after { transition: none; } }
+</style></head><body>
+<section class="portada"><div class="alto"><span>Sábado 14</span><span>Tres canchas</span></div>
+<h1 class="nombre d">Canch<span class="ranura">a</span></h1><p>La fila de la noche ya casi se llena.</p></section>
+<main><button class="fila d" aria-pressed="false">17:00 <span>Cancha 1, libre</span></button><button class="fila d" aria-pressed="true">20:00 <span>Cancha 2, queda una</span></button><button class="fila d" aria-pressed="false">22:00 <span>Cancha 3, libre</span></button>
+<button class="principal d">Reservar · $80.000</button></main>
+<script>document.querySelectorAll('.fila').forEach(f => f.onclick = () => document.querySelectorAll('.fila').forEach(g => g.setAttribute('aria-pressed', g === f)));</script>
+</body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Ejemplo del estilo Almohadilla. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Almohadilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<style>
+:root { --fucsia: #ff3d9a; --noche: #0e0e13; --panel: #18181f; --linea: #2a2a33; --nieve: #faf7f9; --gris: #a3a0ab; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; background: var(--noche); color: var(--nieve); font: 400 16px/1.5 'Bricolage Grotesque', sans-serif; font-variation-settings: 'opsz' 14; padding: 32px clamp(20px, 5vw, 64px); display: flex; flex-direction: column; gap: 28px; }
+.d { font-weight: 800; font-variation-settings: 'opsz' 96, 'wdth' 90; letter-spacing: -.01em; }
+header { display: flex; justify-content: space-between; align-items: center; } .marca { display: flex; gap: 10px; align-items: center; font-size: 22px; }
+h1 { font-size: clamp(40px, 7vw, 92px); line-height: .98; max-width: 14ch; } h1 i { font-style: normal; color: var(--fucsia); }
+.gris { color: var(--gris); }
+.notas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.nota { background: var(--panel); border: 1px solid var(--linea); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; color: inherit; font: inherit; text-align: left; transition: transform 180ms cubic-bezier(.2,.8,.2,1), border-color 180ms; }
+.nota:hover { transform: translateY(-3px); } .nota[aria-pressed=true] { border-color: var(--fucsia); }
+.nota .h { font-size: 26px; } .nota .h::before { content: '# '; color: var(--fucsia); } code { font: 500 13px ui-monospace, monospace; color: var(--gris); }
+.principal { align-self: flex-start; min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--fucsia); color: var(--noche); font: 700 17px 'Bricolage Grotesque'; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--fucsia); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .nota { transition: none; } .nota:hover { transform: none; } }
+</style></head><body>
+<header><span class="marca d"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><path fill="#FAF7F9" fill-rule="evenodd" d="M28 8L40 8L38.333 22L64.333 22L66 8L78 8L76.333 22L92 22L92 34L74.905 34L71.095 66L90 66L90 78L69.667 78L68 92L56 92L57.667 78L31.667 78L30 92L18 92L19.667 78L6 78L6 66L21.095 66L24.905 34L8 34L8 22L26.333 22ZM36.905 34L33.095 66L59.095 66L62.905 34L36.905 34Z"/><path fill="#FF3D9A" d="M40 39L59 50L40 61Z"/></svg>canchas</span><span class="gris">Sábado 14</span></header>
+<h1 class="d">Tres canchas, <i>una</i> nota.</h1>
+<div class="notas">
+<button class="nota" aria-pressed="false"><span class="h d">17:00</span><span class="gris">Cancha 1, una hora. Libre.</span><code>## tarde · libre</code></button>
+<button class="nota" aria-pressed="true"><span class="h d">20:00</span><span class="gris">Cancha 2. Queda una. Los Tigres salen a las ocho.</span><code>## noche · queda una</code></button>
+<button class="nota" aria-pressed="false"><span class="h d">22:00</span><span class="gris">Cancha 3, una hora. Libre.</span><code>## tardísimo · libre</code></button></div>
+<button class="principal">Reservar por $80.000</button>
+<script>document.querySelectorAll('.nota').forEach(f => f.onclick = () => document.querySelectorAll('.nota').forEach(g => g.setAttribute('aria-pressed', g === f)));</script>
+</body></html>

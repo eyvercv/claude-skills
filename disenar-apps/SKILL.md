@@ -1,6 +1,6 @@
 ---
 name: disenar-apps
-description: Crea y rediseña apps y webs con acabado premium (espaciado, jerarquía, movimiento, portada comercial, acceso) en uno de doce estilos - tira (claro tipo Apple), monolito (negro y cobalto, como Monad), obsidiana (negro y dorado, como Jano), editorial (mayúsculas y turquesa, como Media Downloader), abisal (azul, serif y vidrio, como YouTube2MD), suizo (blanco, mono y rojo, como el portfolio), grabo (blanco y punto naranja, como Grabo), toma (oscuro y lima, de cine), luces (tarima oscura y tres luces), discos (rojo, azul y amarillo con valor fijo), arcos (verde bosque, rosa y serif) y barra (borgoña, letra ancha cortada). Usar SIEMPRE que se cree una app, web, panel o landing nueva, se pida que algo se vea más premium, profesional, comercial o animado, el usuario nombre un estilo o diga "como Monad", "como Jano" o "como mi portfolio", y para guardar un estilo nuevo.
+description: Crea y rediseña apps y webs con acabado premium (espaciado, jerarquía, movimiento, portada comercial, acceso) en uno de dieciséis estilos - tira (claro tipo Apple), monolito (negro y cobalto, como Monad), obsidiana (negro y dorado, como Jano), editorial (mayúsculas y turquesa, como Media Downloader), abisal (azul, serif y vidrio, el YouTube2MD anterior), suizo (blanco, mono y rojo, como el portfolio), grabo (blanco y punto naranja, como Grabo), toma (oscuro y lima, de cine), luces (tarima oscura y tres luces), discos (rojo, azul y amarillo con valor fijo), arcos (verde bosque, rosa y serif), barra (borgoña, letra ancha cortada), cerradura (grafito y una luz ámbar, como Rostra Pro), paso (voltio y condensada recta), renglón (papel, mono y resaltador) y almohadilla (noche y fucsia con #, como YouTube2MD). Usar SIEMPRE que se cree una app, web, panel o landing nueva, se pida que algo se vea más premium, profesional, comercial o animado, el usuario nombre un estilo o diga "como Monad", "como Jano" o "como mi portfolio", y para guardar un estilo nuevo.
 ---
 
 # Diseñar apps
@@ -33,6 +33,10 @@ Elige **uno**. Si el usuario lo nombró, es ese; si no, decide por el producto y
 | discos | Rojo, azul y amarillo con un valor fijo, Archivo ancha, barra horizontal | Cantidades, gimnasio, inventario | [guía](referencias/discos/guia.md) · [HTML](referencias/discos/ejemplo.html) |
 | arcos | Bosque `#0F4A3C`, rosa `#F2A7B5`, Bitter, arcos desde el suelo | Progreso, salud, hábitos | [guía](referencias/arcos/guia.md) · [HTML](referencias/arcos/ejemplo.html) |
 | barra | Borgoña `#6B1023`, coral `#FF7A66`, Anybody ancha cortada por una curva | Marcas sin símbolo, deporte, carteles | [guía](referencias/barra/guia.md) · [HTML](referencias/barra/ejemplo.html) |
+| cerradura | Grafito `#141416`, una luz ámbar `#F2A93B`, Schibsted Grotesk; placa con una persona recortada | Acceso, recepción, seguridad sin azul | [guía](referencias/cerradura/guia.md) · [HTML](referencias/cerradura/ejemplo.html) |
+| paso | Voltio `#D6FF3F` en superficies, tinta, Sofia Sans Condensed en mayúsculas, radio 0 | Gimnasio, torniquetes, carteles | [guía](referencias/paso/guia.md) · [HTML](referencias/paso/ejemplo.html) |
+| renglon | Papel claro, Azeret Mono, resaltador `#FFE14A` detrás del texto | Documentos, transcripciones, notas | [guía](referencias/renglon/guia.md) · [HTML](referencias/renglon/ejemplo.html) |
+| almohadilla | Noche `#0E0E13`, fucsia `#FF3D9A`, Bricolage Grotesque; el # como título y hashtag | Redes a texto, extensiones, creadores | [guía](referencias/almohadilla/guia.md) · [HTML](referencias/almohadilla/ejemplo.html) |
 
 1. Lee `referencias/<estilo>/guia.md` entera: colores, letra, composición, movimiento y lo que no se hace.
 2. Parte de `referencias/<estilo>/ejemplo.html`: copia sus variables y sus piezas, no su contenido.

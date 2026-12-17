@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Ejemplo del estilo Renglón. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Renglón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@600&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root { --resaltador: #ffe14a; --tinta: #1a1a1e; --papel: #fafafc; --linea: #e3e3e8; --gris: #5f5f68; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; background: var(--papel); color: var(--tinta); font: 400 17px/1.55 'Hanken Grotesk', sans-serif; padding: 32px clamp(20px, 6vw, 80px); max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+.m { font-family: 'Azeret Mono', monospace; font-weight: 600; letter-spacing: -.03em; }
+header { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+h1 { font-size: clamp(30px, 5vw, 56px); line-height: 1.1; }
+mark { background: linear-gradient(var(--resaltador), var(--resaltador)) no-repeat 0 85% / 100% 0.55em; color: inherit; animation: raya 700ms 200ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes raya { from { background-size: 0 0.55em; } }
+.lista { border-top: 1px solid var(--linea); }
+.fila { width: 100%; display: grid; grid-template-columns: 90px 1fr auto; gap: 16px; align-items: baseline; padding: 16px 0; border: 0; border-bottom: 1px solid var(--linea); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.fila b { font-size: 22px; } .fila .g { color: var(--gris); font-size: 15px; } .fila[aria-pressed=true] b { background: var(--resaltador); }
+.principal { align-self: flex-start; min-height: 52px; padding: 0 24px; border: 0; background: var(--tinta); color: var(--resaltador); font-size: 16px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { mark { animation: none; } }
+</style></head><body>
+<header class="m"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><g fill="#1A1A1E"><rect x="18" y="14" width="22" height="12"/><rect x="18" y="34" width="50" height="12"/><rect x="18" y="54" width="50" height="12"/><rect x="18" y="74" width="22" height="12"/></g></svg>canchas.md</header>
+<h1 class="m">Sábado 14: <mark>la noche</mark> ya casi se llena.</h1>
+<div class="lista"><button class="fila" aria-pressed="false"><b class="m">17:00</b><span>Cancha 1, una hora</span><span class="g">libre</span></button>
+<button class="fila" aria-pressed="true"><b class="m">20:00</b><span>Cancha 2, Los Tigres</span><span class="g">queda una</span></button>
+<button class="fila" aria-pressed="false"><b class="m">22:00</b><span>Cancha 3, una hora</span><span class="g">libre</span></button></div>
+<button class="principal m">Reservar por $80.000</button>
+<script>document.querySelectorAll('.fila').forEach(f => f.onclick = () => document.querySelectorAll('.fila').forEach(g => g.setAttribute('aria-pressed', g === f)));</script>
+</body></html>

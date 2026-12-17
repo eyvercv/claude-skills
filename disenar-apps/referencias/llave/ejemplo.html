@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Ejemplo del estilo Llave. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Llave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@400..700,0..100&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; text-align: left; }
+:root { --noche: #0b0d0e; --panel: #1c1c1c; --linea: #414141; --luz: #eef6f8; --acero: #55636a; --gris: #a1a1a1; }
+body { min-height: 100vh; background: var(--noche); color: var(--luz); font: 400 16px/1.5 Geologica, sans-serif; display: grid; grid-template-columns: 1.1fr 1fr; }
+h1, .marca, .fila b { font-weight: 600; font-variation-settings: 'SHRP' 100; letter-spacing: -.03em; }
+.lado { position: relative; padding: 40px; overflow: hidden; display: flex; flex-direction: column; gap: 18px; }
+.marca { display: flex; align-items: center; gap: 10px; font-size: 20px; } .marca svg { height: 30px; fill: var(--luz); }
+.llave { position: absolute; right: 7%; top: 5%; height: 62%; fill: url(#acero); stroke: var(--luz); stroke-width: .35; filter: drop-shadow(0 0 22px #dfe9ec66); animation: luz 3s ease-in-out infinite; }
+@keyframes luz { 50% { filter: drop-shadow(0 0 34px #dfe9ec99); } }
+h1 { position: relative; margin-top: auto; max-width: 11ch; font-size: clamp(40px, 5.2vw, 68px); line-height: 1; text-shadow: 0 2px 24px var(--noche); } .lado p { position: relative; }
+.gris { color: var(--gris); }
+main { padding: 40px; display: flex; flex-direction: column; gap: 12px; background: var(--panel); }
+.fila { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; padding: 20px; background: none; border: 1px solid var(--linea); border-radius: 10px; transition: background 160ms, color 160ms; }
+.fila b { font-size: 24px; } .estado { font-size: 14px; color: var(--gris); } .fila[aria-pressed=true] { background: var(--luz); color: var(--noche); } .fila[aria-pressed=true] .estado { color: #3d484d; }
+.principal { margin-top: auto; min-height: 58px; text-align: center; border-radius: 10px; background: var(--luz); color: var(--noche); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; }
+@media (max-width: 800px) { body { grid-template-columns: 1fr; } .lado { min-height: 600px; } .llave { top: 15%; height: 52%; } }
+@media (prefers-reduced-motion: reduce) { .llave { animation: none; } .fila { transition: none; } }
+</style></head><body>
+<section class="lado">
+<svg class="llave" viewBox="10 0 72 100" aria-hidden="true"><defs><linearGradient id="acero" x2="1" y2="1"><stop stop-color="#8fa0a8"/><stop offset=".5" stop-color="#39444a"/><stop offset="1" stop-color="#0f1314"/></linearGradient></defs><path fill-rule="evenodd" d="M42 2A28 28 0 0 1 70 30L80 44V47H72V52L68.5 55L72 58V65H56V74H70V82H56V88H65V98H34V56.8A28 28 0 0 1 42 2ZM38 18.5a9.5 9.5 0 1 0 .01 0Z"/></svg>
+<div class="marca"><svg class="" viewBox="12 0 70 100" aria-hidden="true"><path fill-rule="evenodd" d="M42 2A28 28 0 0 1 70 30L80 44V47H72V52L68.5 55L72 58V65H56V74H70V82H56V88H65V98H34V56.8A28 28 0 0 1 42 2ZM38 18.5a9.5 9.5 0 1 0 .01 0Z"/></svg>Canchas</div>
+<h1>Tu cancha se abre contigo.</h1><p class="gris">La reja reconoce a quien reservó. Sin llaves ni códigos.</p>
+</section>
+<main><p class="gris">Sábado 14 · tres canchas</p>
+<button class="fila" aria-pressed="false"><b>17:00</b><span>Cancha 1 · una hora</span><span class="estado">Libre</span></button>
+<button class="fila" aria-pressed="true"><b>20:00</b><span>Cancha 2 · Los Tigres</span><span class="estado">Abre a las 19:55</span></button>
+<button class="fila" aria-pressed="false"><b>22:00</b><span>Cancha 3 · una hora</span><span class="estado">Libre</span></button>
+<button class="principal">Reservar por $80.000</button></main>
+<script>document.querySelectorAll('.fila').forEach(f => f.onclick = () => document.querySelectorAll('.fila').forEach(g => g.setAttribute('aria-pressed', g === f)));</script>
+</body></html>

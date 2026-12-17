@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Ejemplo del estilo Brazo. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Brazo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@125,800&family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; text-align: left; }
+:root { --noche: #08110c; --panel: #161e19; --linea: #3b433e; --paso: #2bee7c; --texto: #f1f4f2; --gris: #9da3a0; }
+body { min-height: 100vh; background: var(--noche); color: var(--texto); font: 400 16px/1.5 'Hanken Grotesk', sans-serif; padding: 40px; display: flex; flex-direction: column; gap: 32px; }
+h1, .marca, .fila b { font-family: Anybody, sans-serif; font-weight: 800; font-stretch: 125%; letter-spacing: -.03em; }
+.marca { display: flex; align-items: center; gap: 12px; font-size: 18px; } .marca svg { height: 28px; } svg { fill: var(--texto); } .p1 { fill: var(--paso); }
+.alto { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: center; } .alto svg { width: 100%; } .alto .p1 { filter: drop-shadow(0 0 7px #2bee7c99); transform-origin: 39px 63.5px; animation: abre 3.2s cubic-bezier(.4,0,.1,1) infinite; }
+@keyframes abre { 0%, 60%, 100% { transform: none; } 72%, 80% { transform: rotate(-44deg); } }
+h1 { font-size: clamp(38px, 6.4vw, 92px); line-height: .98; } .gris { color: var(--gris); } .alto p { margin-top: 18px; max-width: 44ch; }
+main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: auto; }
+.fila { display: grid; gap: 6px; padding: 22px; background: var(--panel); border-radius: 6px; border-bottom: 6px solid var(--linea); transition: border-color 200ms; }
+.fila b { font-size: 30px; } .estado { color: var(--gris); font-weight: 600; } .fila[aria-pressed=true] { border-color: var(--paso); } .fila[aria-pressed=true] .estado { color: var(--paso); }
+.principal { grid-column: 1 / -1; min-height: 60px; text-align: center; border-radius: 6px; background: var(--paso); color: #0b110e; font-weight: 600; font-size: 18px; }
+:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+@media (max-width: 800px) { body { padding: 20px; } .alto, main { grid-template-columns: 1fr; } .alto svg { width: 170px; } }
+@media (prefers-reduced-motion: reduce) { .alto .p1 { animation: none; } .fila { transition: none; } }
+</style></head><body>
+<div class="marca"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" class="p0" d="M87 31C87 44.807 75.807 56 62 56C48.193 56 37 44.807 37 31C37 17.193 48.193 6 62 6C75.807 6 87 17.193 87 31ZM17 6L30 6C31.657 6 33 7.343 33 9L33 91C33 92.657 31.657 94 30 94L17 94C15.343 94 14 92.657 14 91L14 9C14 7.343 15.343 6 17 6Z"/><path fill-rule="evenodd" class="p1" d="M39 63.5L60.5 63.5L89 94L67 94Z"/></svg>Canchas</div>
+<section class="alto"><div><h1>Mira.<br>Juega.</h1><p class="gris">La reja reconoce al titular de la reserva y el brazo se abre. Sábado 14, tres canchas.</p></div><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" class="p0" d="M87 31C87 44.807 75.807 56 62 56C48.193 56 37 44.807 37 31C37 17.193 48.193 6 62 6C75.807 6 87 17.193 87 31ZM17 6L30 6C31.657 6 33 7.343 33 9L33 91C33 92.657 31.657 94 30 94L17 94C15.343 94 14 92.657 14 91L14 9C14 7.343 15.343 6 17 6Z"/><path fill-rule="evenodd" class="p1" d="M39 63.5L60.5 63.5L89 94L67 94Z"/></svg></section>
+<main>
+<button class="fila" aria-pressed="false"><b>17:00</b><span>Cancha 1 · una hora</span><span class="estado">Libre</span></button>
+<button class="fila" aria-pressed="true"><b>20:00</b><span>Cancha 2 · Los Tigres</span><span class="estado">Abre a las 19:55</span></button>
+<button class="fila" aria-pressed="false"><b>22:00</b><span>Cancha 3 · una hora</span><span class="estado">Libre</span></button>
+<button class="principal">Reservar por $80.000</button></main>
+<script>document.querySelectorAll('.fila').forEach(f => f.onclick = () => document.querySelectorAll('.fila').forEach(g => g.setAttribute('aria-pressed', g === f)));</script>
+</body></html>

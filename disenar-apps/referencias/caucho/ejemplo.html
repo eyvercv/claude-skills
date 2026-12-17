@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Ejemplo del estilo Caucho. Datos ficticios. En un producto, sirve las fuentes con la app en lugar de Google Fonts. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Caucho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; text-align: left; }
+:root { --rosa: #ff6fae; --rosa-texto: #d32a81; --ciruela: #1a0b13; --suave: #ffe9f2; --gris: #5a5356; }
+body { min-height: 100vh; background: var(--rosa); color: var(--ciruela); font: 400 17px/1.45 Gabarito, sans-serif; display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; padding: 24px; overflow-x: hidden; }
+h1, .marca, .fila b { font-weight: 800; letter-spacing: -.03em; }
+.lado { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.marca { display: flex; align-items: center; gap: 10px; font-size: 24px; } .marca svg { height: 34px; } svg { fill: var(--ciruela); }
+.disco { width: min(100%, 430px); margin: auto; animation: saluda 5s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes saluda { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-14deg); } 88% { transform: rotate(9deg); } }
+h1 { font-size: clamp(38px, 4.6vw, 64px); line-height: 1; }
+main { background: #fff; border-radius: 36px; padding: 32px; display: flex; flex-direction: column; gap: 12px; } .gris { color: var(--gris); }
+.fila { display: grid; grid-template-columns: 84px 1fr auto; gap: 12px; align-items: center; padding: 22px; border-radius: 22px; background: #f6f2f4; transition: background 180ms; }
+.fila b { font-size: 27px; } .estado { color: var(--gris); font-weight: 600; } .fila[aria-pressed=true] { background: var(--suave); } .fila[aria-pressed=true] .estado { color: #a91c64; }
+.principal { margin-top: auto; min-height: 64px; text-align: center; border-radius: 32px; background: var(--ciruela); color: #fff; font-weight: 600; font-size: 19px; }
+:focus-visible { outline: 3px solid var(--ciruela); outline-offset: 3px; }
+@media (max-width: 800px) { body { grid-template-columns: 1fr; padding: 14px; } .disco { width: 220px; } main { padding: 18px; border-radius: 28px; } .fila { grid-template-columns: 72px 1fr; } .estado { grid-column: 2; } }
+@media (prefers-reduced-motion: reduce) { .disco { animation: none; } .fila { transition: none; } }
+</style></head><body>
+<section class="lado"><div class="marca"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M97 50C97 75.957 75.957 97 50 97C24.043 97 3 75.957 3 50C3 24.043 24.043 3 50 3C75.957 3 97 24.043 97 50ZM78.01 69.62C79.554 67.271 78.952 64.121 76.651 62.507C74.35 60.893 71.183 61.399 69.5 63.65C65.047 70.014 57.768 73.805 50 73.805C42.232 73.805 34.953 70.014 30.5 63.65C28.817 61.399 25.65 60.893 23.349 62.507C21.048 64.121 20.446 67.271 21.99 69.62C28.391 78.756 38.845 84.197 50 84.197C61.155 84.197 71.609 78.756 78.01 69.62ZM19.26 32.25C17.608 35.342 18.706 39.187 21.742 40.941C24.777 42.694 28.656 41.725 30.51 38.75C31.427 37.161 32.536 35.69 33.81 34.37C36.24 31.779 36.139 27.716 33.584 25.248C31.029 22.78 26.965 22.821 24.46 25.34C22.452 27.423 20.705 29.743 19.26 32.25ZM75.54 25.34C73.035 22.821 68.971 22.78 66.416 25.248C63.861 27.716 63.76 31.779 66.19 34.37C67.464 35.69 68.573 37.161 69.49 38.75C71.344 41.725 75.223 42.694 78.258 40.941C81.294 39.187 82.392 35.342 80.74 32.25C79.295 29.743 77.548 27.423 75.54 25.34ZM56 50C56 46.686 53.314 44 50 44C46.686 44 44 46.686 44 50C44 53.314 46.686 56 50 56C53.314 56 56 53.314 56 50Z"/></svg>canchas</div>
+<svg class="disco" viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="M97 50C97 75.957 75.957 97 50 97C24.043 97 3 75.957 3 50C3 24.043 24.043 3 50 3C75.957 3 97 24.043 97 50ZM78.01 69.62C79.554 67.271 78.952 64.121 76.651 62.507C74.35 60.893 71.183 61.399 69.5 63.65C65.047 70.014 57.768 73.805 50 73.805C42.232 73.805 34.953 70.014 30.5 63.65C28.817 61.399 25.65 60.893 23.349 62.507C21.048 64.121 20.446 67.271 21.99 69.62C28.391 78.756 38.845 84.197 50 84.197C61.155 84.197 71.609 78.756 78.01 69.62ZM19.26 32.25C17.608 35.342 18.706 39.187 21.742 40.941C24.777 42.694 28.656 41.725 30.51 38.75C31.427 37.161 32.536 35.69 33.81 34.37C36.24 31.779 36.139 27.716 33.584 25.248C31.029 22.78 26.965 22.821 24.46 25.34C22.452 27.423 20.705 29.743 19.26 32.25ZM75.54 25.34C73.035 22.821 68.971 22.78 66.416 25.248C63.861 27.716 63.76 31.779 66.19 34.37C67.464 35.69 68.573 37.161 69.49 38.75C71.344 41.725 75.223 42.694 78.258 40.941C81.294 39.187 82.392 35.342 80.74 32.25C79.295 29.743 77.548 27.423 75.54 25.34ZM56 50C56 46.686 53.314 44 50 44C46.686 44 44 46.686 44 50C44 53.314 46.686 56 50 56C53.314 56 56 53.314 56 50Z"/></svg>
+<h1>hola, la cancha es tuya</h1><p>La reja te reconoce al llegar. Sin llaves ni códigos.</p></section>
+<main><p class="gris">Sábado 14 · tres canchas</p>
+<button class="fila" aria-pressed="false"><b>17:00</b><span>Cancha 1 · una hora</span><span class="estado">Libre</span></button>
+<button class="fila" aria-pressed="true"><b>20:00</b><span>Cancha 2 · Los Tigres</span><span class="estado">Abre a las 19:55</span></button>
+<button class="fila" aria-pressed="false"><b>22:00</b><span>Cancha 3 · una hora</span><span class="estado">Libre</span></button>
+<button class="principal">Reservar por $80.000</button></main>
+<script>document.querySelectorAll('.fila').forEach(f => f.onclick = () => document.querySelectorAll('.fila').forEach(g => g.setAttribute('aria-pressed', g === f)));</script>
+</body></html>

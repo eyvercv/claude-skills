@@ -29,13 +29,13 @@ A skill is a folder with a `SKILL.md`: instructions Claude reads only when the t
 
 | Skill | What it does |
 |---|---|
-| [`disenar-apps`](disenar-apps/SKILL.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist and sixteen styles |
+| [`disenar-apps`](disenar-apps/SKILL.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist and nineteen styles |
 | [`diseno-apple`](diseno-apple/SKILL.md) | Reviews and builds interfaces with Apple's Human Interface Guidelines. I added [`web-motion.md`](diseno-apple/references/web-motion.md): spacing, curves and scenes for the web |
 | [`marca`](marca/SKILL.md) | Logo, type and palette built together and measured, with a brand manual. I added [campaigns](marca/references/creative-direction.md) and [perception and art direction](marca/references/perception.md), [sources](marca/references/fuentes.md) and the [order of a full project](marca/references/proyecto-completo.md). It also handles single parts: [name](marca/references/naming.md), [voice](marca/references/voice.md), [moodboard](marca/references/moodboard.md), [icons](marca/references/icons.md) with an audit, [visual hierarchy](marca/references/hierarchy.md) and the brief for an outside designer. For an app with no brand, it studies competitors online, asks how many versions to show, presents them in an artifact and saves each one as a style. Cards, boards and kits come out in English, Spanish or Turkish. |
 
 ### Styles
 
-The sixteen styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
+The nineteen styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
 
 | Style | You know it by | For | Reference | Example |
 |---|---|---|---|---|
@@ -55,6 +55,9 @@ The sixteen styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a g
 | [paso](disenar-apps/referencias/paso/guia.md) | Volt yellow surfaces, ink, condensed capitals, square corners | Gyms, turnstiles, posters | Rostra Pro (brand proposal B) | [HTML](disenar-apps/referencias/paso/ejemplo.html) |
 | [renglon](disenar-apps/referencias/renglon/guia.md) | Light paper, Azeret Mono, a highlighter behind the text | Documents, transcripts, notes | YouTube2MD (brand proposal A) | [HTML](disenar-apps/referencias/renglon/ejemplo.html) |
 | [almohadilla](disenar-apps/referencias/almohadilla/guia.md) | Night and fuchsia, the # as heading and hashtag | Social to text, extensions, creators | YouTube2MD | [HTML](disenar-apps/referencias/almohadilla/ejemplo.html) |
+| [llave](disenar-apps/referencias/llave/guia.md) | Black, steel and white light with no colour of its own; the photo brings it | Access, identity, serious products with faces | Rostra Pro (2026 brand proposal A) | [HTML](disenar-apps/referencias/llave/ejemplo.html) |
+| [brazo](disenar-apps/referencias/brazo/guia.md) | Night green, one part lit in green, very wide Anybody | Entrances, live status, logistics | Rostra Pro (2026 brand proposal B) | [HTML](disenar-apps/referencias/brazo/ejemplo.html) |
+| [caucho](disenar-apps/referencias/caucho/guia.md) | Flat pink, plum, lowercase Gabarito, everything round | Local gyms, friendly apps, community | Rostra Pro (2026 brand proposal C) | [HTML](disenar-apps/referencias/caucho/ejemplo.html) |
 
 ### Video
 

@@ -29,13 +29,13 @@ Una skill es una carpeta con un `SKILL.md`: instrucciones que Claude lee solo cu
 
 | Skill | Qué hace |
 |---|---|
-| [`disenar-apps`](disenar-apps/SKILL.md) | Crea y rediseña apps y webs: direcciones limpias, espacio, movimiento, portada, acceso, lista de entrega y dieciséis estilos |
+| [`disenar-apps`](disenar-apps/SKILL.md) | Crea y rediseña apps y webs: direcciones limpias, espacio, movimiento, portada, acceso, lista de entrega y diecinueve estilos |
 | [`diseno-apple`](diseno-apple/SKILL.md) | Revisa y crea interfaces con las Human Interface Guidelines de Apple. Le sumé [`web-motion.md`](diseno-apple/references/web-motion.md): espacio, curvas y escenas para la web |
 | [`marca`](marca/SKILL.md) | Logo, tipografía y paleta juntos y medidos, con manual de marca. Le sumé [campañas](marca/references/creative-direction.md) y [percepción y dirección de arte](marca/references/perception.md), [fuentes](marca/references/fuentes.md) y el [orden de un proyecto completo](marca/references/proyecto-completo.md). También resuelve partes sueltas: [nombre](marca/references/naming.md), [voz](marca/references/voice.md), [moodboard](marca/references/moodboard.md), [iconos](marca/references/icons.md) con auditoría, [jerarquía visual](marca/references/hierarchy.md) y el brief para un diseñador externo. Para una app sin marca, estudia la competencia en internet, pregunta cuántas versiones mostrar, las presenta en un artifact y guarda cada una como estilo. Tarjetas, tableros y manuales salen en inglés, español o turco. |
 
 ### Estilos
 
-Los dieciséis estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
+Los diecinueve estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
 
 | Estilo | Se reconoce por | Para | Referencia | Ejemplo |
 |---|---|---|---|---|
@@ -55,6 +55,9 @@ Los dieciséis estilos viven en [`disenar-apps`](disenar-apps/SKILL.md). Cada un
 | [paso](disenar-apps/referencias/paso/guia.md) | Superficies en voltio, tinta, mayúsculas condensadas, esquinas rectas | Gimnasio, torniquetes, carteles | Rostra Pro (propuesta de marca B) | [HTML](disenar-apps/referencias/paso/ejemplo.html) |
 | [renglon](disenar-apps/referencias/renglon/guia.md) | Papel claro, Azeret Mono, resaltador detrás del texto | Documentos, transcripciones, notas | YouTube2MD (propuesta de marca A) | [HTML](disenar-apps/referencias/renglon/ejemplo.html) |
 | [almohadilla](disenar-apps/referencias/almohadilla/guia.md) | Noche y fucsia, el # como título y hashtag | Redes a texto, extensiones, creadores | YouTube2MD | [HTML](disenar-apps/referencias/almohadilla/ejemplo.html) |
+| [llave](disenar-apps/referencias/llave/guia.md) | Negro, acero y luz blanca sin color propio; lo pone la foto | Acceso, identidad, producto serio con caras | Rostra Pro (propuesta de marca 2026 A) | [HTML](disenar-apps/referencias/llave/ejemplo.html) |
+| [brazo](disenar-apps/referencias/brazo/guia.md) | Noche verde, una sola pieza encendida en verde, Anybody muy ancha | Entradas, estados en vivo, logística | Rostra Pro (propuesta de marca 2026 B) | [HTML](disenar-apps/referencias/brazo/ejemplo.html) |
+| [caucho](disenar-apps/referencias/caucho/guia.md) | Rosa plano, ciruela, Gabarito en minúsculas, todo redondo | Gimnasio de barrio, apps amables, comunidad | Rostra Pro (propuesta de marca 2026 C) | [HTML](disenar-apps/referencias/caucho/ejemplo.html) |
 
 ### Video
 

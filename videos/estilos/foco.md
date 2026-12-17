@@ -42,6 +42,28 @@ transformOrigin = '50% 48.75%';                                 // el centro exa
 ```
 Para enlazar dos escenas, el último cuadro de una y el primero de la otra comparten color, forma y sitio.
 
+## Variante: toma única
+
+**Referencia:** presentación vertical de un editor de movimiento (32,7 s, 720x1280, 30 fps). Ningún corte: la cámara atraviesa los objetos y cada uno se vuelve el siguiente. **Cambia** respecto a foco: el foco de color pasa a ser un punto de luz con estela, y el espacio es 3D de principio a fin.
+
+| Medido | Valor |
+|---|---|
+| Nace el punto de luz, tras 1,5 s de negro | 900 ms |
+| El punto dibuja el símbolo | 1,5-1,8 s |
+| El símbolo se llena, toma grosor y gira | 2,3 s |
+| La cámara atraviesa el símbolo | 1533 ms, pico al 33 % |
+| Una línea se abre en barras 3D | 967 ms, pico al 11 % |
+| Una tarjeta salta al frente | 200 ms |
+| La cámara sube y las tarjetas quedan como suelo | 933 ms |
+| Implosión en partículas y destello | 1700 ms, pico al 72 % |
+| Logo, lema y botón quietos al final | 1,7 s |
+
+- Fondo negro y **una** luz con halo; texto casi blanco con resplandor leve; etiqueta pequeña abajo a la izquierda, con un punto, que nombra la parte.
+- La luz cambia de oficio: lápiz, cursor, lector, destello. Nunca hay dos.
+- El objeto que se atraviesa necesita un hueco (un aro, un ojal): el siguiente ya está al fondo, diminuto.
+- Sonido medido: -14 LUFS, unos 123 golpes por minuto, un golpe por transformación y silencio al abrir y al cerrar.
+- Guion gráfico hecho con esta variante: el video de Rostra Pro. Aún sin render; ajusta estos tiempos cuando lo haya.
+
 ## Errores a evitar
 - Entrar en el ícono con el origen mal puesto: la cámara acaba en el vecino. Compruébalo con `--cuadro`.
 - Texto sobre el punto más brillante del foco.

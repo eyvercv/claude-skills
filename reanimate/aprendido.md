@@ -26,6 +26,11 @@ Gestos medidos en análisis anteriores. Se lee al empezar y se amplía al termin
 | Frase que empuja a la anterior | 270 ms | `rotateX` con perspectiva: la vieja se aplasta hacia arriba | Video 30 fps, por confirmar |
 | Lista que sube con el punto quieto | Un paso cada 330 ms | Se mueve la lista, no el punto; opacidad según la distancia | Video 25 fps, por confirmar |
 | Carrete de microinteracciones | Planos de 0,66-1,15 s | Corte seco con la acción ya empezada y deriva lenta | Video 30 fps, por confirmar |
+| La cámara atraviesa un objeto hueco | 1533 ms, pico al 33 % | Escala desde el centro del hueco; lo siguiente ya está al fondo, diminuto | Video 30 fps, 12/2026 |
+| Línea que se abre en barras 3D | 967 ms, pico al 11 % | Arranca de golpe y frena largo; las barras salen de los puntos de la línea | Video 30 fps, 12/2026 |
+| Tarjeta que salta al frente | 200 ms | `sale`, con el resto de la fila ya en movimiento | Video 30 fps, 12/2026 |
+| La cámara sube y las tarjetas quedan como suelo | 933 ms | `rotateX` del grupo entero, con una sola curva | Video 30 fps, 12/2026 |
+| Implosión en partículas | 1700 ms, pico al 72 % | Acelera hacia el centro; el destello tapa el cambio al logo | Video 30 fps, 12/2026 |
 
 Estilos completos: [videos/estilos](../videos/estilos).
 

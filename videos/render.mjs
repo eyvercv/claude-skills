@@ -4,7 +4,7 @@
 // node render.mjs video.html cuadro.png --cuadro 12.5   → un solo instante
 // node render.mjs video.html eventos.json --eventos     → window.EVENTS, para sincronizar el sonido
 // --escala 2 → 4K desde una página de 1920x1080.  --alfa → .mov ProRes 4444 con fondo transparente
-// La página expone window.DUR (segundos), window.render(t) y window.listo (promesa, opcional).
+// La página expone DUR, render(t) y listo (opcional), o TOTAL, renderAt(t) y ready de Motion Design.
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { writeFileSync } from 'node:fs';
@@ -29,9 +29,12 @@ let ff;
 try {
   await b.ir(`${pathToFileURL(resolve(html))}?lang=${opt('lang', 'es')}&t=0&scale=${escala}`);
   if (alfa) await b.cdp('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
-  await b.evaluar('window.listo');
-  const dur = await b.evaluar('window.DUR');
-  const cuadro = async (t, f, q) => { await b.evaluar(`window.render(${t})`); return b.foto(f, q); };
+  await b.evaluar('window.listo ?? window.ready');
+  const { dur, render } = await b.evaluar(`({
+    dur: window.DUR ?? window.TOTAL,
+    render: window.DUR === undefined && typeof window.renderAt === 'function' ? 'renderAt' : 'render',
+  })`);
+  const cuadro = async (t, f, q) => { await b.evaluar(`window.${render}(${t})`); return b.foto(f, q); };
   if (opt('cuadro') !== undefined) writeFileSync(salida, await cuadro(Number(opt('cuadro')), 'png'));
   else if (process.argv.includes('--eventos')) writeFileSync(salida, JSON.stringify(await b.evaluar('window.EVENTS || []')));
   else {

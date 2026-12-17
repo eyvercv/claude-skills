@@ -1,6 +1,6 @@
 ---
 name: reanimate
-description: Mide y reconstruye animaciones de cualquier referencia - una web, un video de cualquier duración, un gif, un Lottie o una escena 3D - y comprueba el clon cuadro a cuadro contra el original. Lee también el código de la página con REA (Reverse Engineer Anything) y guarda lo que aprende de cada análisis. Usar para clonar, copiar, replicar o "que se mueva como esto" un hero, sección, carrusel, hover, transición o efecto, para "analiza este video" o "¿cómo está hecha esta animación?", y para entender un video largo por escenas.
+description: Mide y reconstruye animaciones de cualquier referencia - una web, una app de escritorio, un video de cualquier duración, un gif, un Lottie o una escena 3D - y comprueba el clon cuadro a cuadro contra el original. Lee también el código de la página con REA (Reverse Engineer Anything) y guarda lo que aprende de cada análisis. Usar para clonar, copiar, replicar o "que se mueva como esto" un hero, sección, carrusel, hover, transición o efecto, para "analiza este video" o "¿cómo está hecha esta animación?", y para entender un video largo por escenas.
 ---
 
 # Reanimate
@@ -18,10 +18,11 @@ Adaptación de eyvercv sobre [reanimate](https://github.com/NiazMorshed2007/rean
 |---|---|
 | Enlace a un video (Instagram, TikTok, YouTube…) | Skill `descargar`, y el archivo sigue como video |
 | Video o grabación, dure lo que dure | [references/video.md](references/video.md) |
+| App nativa de escritorio | Captura la ventana como video y sigue [la verificación temporal](references/verify.md#grabaciones-de-la-misma-interacción) |
 | Web | Captura, como abajo. Si el movimiento sale de JavaScript y no se deja leer, [references/rea.md](references/rea.md) |
 | Canvas, WebGL, three.js | Captura con `--clock virtual --gl --assets` y [references/webgl.md](references/webgl.md) |
 | Lottie | El archivo ya es la especificación: léelo |
-| "Haz un video como este" | Mide aquí y créalo con la skill `videos`, guardando el estilo allí |
+| «Haz un video como este» | Mide el gesto aquí y pasa los tiempos a [videos](../videos/SKILL.md#replicar-una-referencia). Revisa el inicio, los cuadros intermedios y la llegada en el MP4 real |
 
 3. Prepara una sola vez, con Node 24.2 o superior, Chrome y ffmpeg instalados: `cd <skill>/scripts && npm run preparar`.
 
@@ -49,7 +50,7 @@ Todo queda en `.reanimate/<nombre>/` dentro del proyecto, y esa carpeta en `.git
 3. **Mira todas las hojas**, no solo la primera: `sheet.ts filmstrip --frames ref/frames --out ref/sheets`.
 4. **Especificación.** Una fila por elemento y propiedad: inicio, duración, retraso, de → a, curva. Plantilla en [references/analysis.md](references/analysis.md). Orden de confianza: lo declarado en `inspect.json` → `easing.ts` sobre `track.json` → lo leído en los cuadros. Una fila con "?" es una referencia sin terminar de mirar.
 5. **Construye** en la tecnología del proyecto, con [references/implementation.md](references/implementation.md). Respeta `prefers-reduced-motion`.
-6. **Comprueba.** Captura el clon con la misma orden, cambiando solo `--url` y `--out`, y compara:
+6. **Comprueba.** Usa el mismo disparador, encuadre y cadencia en ambas tomas. En web, repite la orden cambiando `--url` y `--out`. Para grabaciones consulta [la verificación temporal](references/verify.md#grabaciones-de-la-misma-interacción). Ejecuta `easing.ts` cuando haya pistas de propiedades:
 
 ```bash
 node <skill>/scripts/compare.ts --ref ref/frames --clone clon-1/frames --out cmp-1

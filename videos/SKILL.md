@@ -1,6 +1,6 @@
 ---
 name: videos
-description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de veintiséis estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar también para el banner animado del inicio de un README (PNG animado por idioma). Usar con "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, loop de interfaz, "haz un video como este", rehacer uno tras un cambio de marca, animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música, ritmo ("se siente lento"), transiciones entre escenas, tipografía cinética, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
+description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de veintiséis estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar también para el banner animado del inicio de un README (PNG animado por idioma). Usar con "start motion design", "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, loop de interfaz, "haz un video como este", rehacer uno tras un cambio de marca, animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música, ritmo ("se siente lento"), transiciones entre escenas, tipografía cinética, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
 ---
 
 # Videos
@@ -23,6 +23,7 @@ se ve, la música y la mezcla. Un proyecto que necesita las tres sigue [proyecto
 
 Un HTML es todo el video: `render(t)` dibuja el segundo `t`. Sin animaciones CSS ni temporizadores, así cada
 render da los mismos cuadros. Solo necesita Node 22+, Chrome y ffmpeg.
+Si ya existe un HTML de Motion Design, reutilízalo. El render también acepta `window.renderAt(t)`, `window.TOTAL` y la promesa opcional `window.ready`. Conserva la estructura relativa de sus assets y verifica un cuadro antes de renderizar el video.
 
 | Archivo | Para qué |
 |---|---|
@@ -136,6 +137,7 @@ con `PYTHONUTF8=1`. Si falta algo, dilo antes de empezar.
 3. **Guion numerado** antes de animar: segundo, escena, texto, qué se mueve y cómo se convierte en la siguiente.
    Anuncio, 8-20 s: 5-10 planos. Presentación, 25-35 s: logo y lema (3-4 s),
    3-5 funciones (4-6 s cada una, una sola idea y una sola acción), prueba o lista (3-4 s), cierre con lema y URL (4 s).
+   En un anuncio continuo, anota qué elemento se conserva entre planos, a qué lado sale y por dónde entra el siguiente. Define el cierre y su llamada a la acción antes de fijar el primer plano. Aprovecha el material y las decisiones ya confirmadas para adelantar la revisión.
    Antes de los cuadros, tres pruebas: los **2 primeros segundos** ya muestran un cambio propio del producto (dibuja tres aperturas
    y elige una); **solo los textos**, leídos a su ritmo, explican qué hace; **sin los textos**, se ve qué cambió. Si un texto
    serviría para otra app, reescríbelo.
@@ -146,13 +148,13 @@ con `PYTHONUTF8=1`. Si falta algo, dilo antes de empezar.
 4. **Copia** `plantilla.html` y `base.js` al proyecto (`marca/video/`). Los textos van en `T`, uno por idioma.
 5. **Anima** con el archivo del estilo abierto. Usa sus tiempos, no los inventes. Pon todos los tiempos en un bloque arriba.
 6. **Mira antes de codificar**: `node render.mjs video.html hoja.jpg --hoja`, `--cuadro 12.5` para un instante y
-   `--hoja 3.1,3.2,3.3,3.4` para cada transición. Busca formas mal hechas, izquierda y derecha cambiadas, piezas que se atraviesan.
+   `--hoja 3.1,3.2,3.3,3.4` para cada transición. Incluye el inicio, dos puntos del movimiento y la llegada. Revisa el centro visual, la dirección de cámara, los cruces de piezas y que el objeto que une los planos siga siendo reconocible.
 7. **Render**: `node render.mjs video.html out.mp4 --lang es --poster out.webp --at 2`. Tarda unas 3 veces la duración.
    Otro formato: `--size 1080x1350 --fps 60` (cambia el lienzo, no escala: la página debe adaptarse; para una copia más pequeña del mismo video, reduce el MP4 con ffmpeg). 4K: `--escala 2`, máximo dos a la vez. Fondo transparente: `salida.mov --alfa`.
 8. **Revisa el MP4 final** con `analizar.mjs`, que muestra lo que de verdad quedó, y con
    `python cinetic/scripts/tempo.py out.mp4 --out ritmo.json --tail 1.2`: mira los tramos que marca y, si ya se entendieron, córtalos o
    mete otra consecuencia; si son una pausa a propósito, déjalos. Di qué comprobaste: los cuadros no son la reproducción.
-9. **Sonido, con la imagen ya aprobada.** La página expone `window.EVENTS` (`[{ name, t }]`) hecho con los mismos tiempos;
+9. **Sonido, con la imagen ya aprobada.** Guarda el master silencioso. Si hay mezcla, usa eventos con nombres estables para que un cambio de ritmo desplace también las señales. La página expone `window.EVENTS` (`[{ name, t }]`) hecho con los mismos tiempos;
    `node render.mjs video.html eventos.json --eventos` lo saca y `mix.py` coloca cada efecto en su momento. Con voz o música, la mezcla final es de `edicion/mezclar.mjs`, que comprueba niveles. No puedes oírla: dilo.
 10. **Notas**: copia la página antes de cada ronda, aplica todas y guarda una versión nueva sin borrar las del usuario.
 

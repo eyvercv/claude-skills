@@ -14,6 +14,12 @@ A round is: capture the clone the same way as the reference → `compare.ts` →
 
 `easing.ts --compare-track other.json` prints `maxAbsDiff` / `meanAbsDiff` of the property over time between the two tracks (in CSS px or opacity units) and the best-fit easing of the clone, to compare with the reference's.
 
+## Grabaciones de la misma interacción
+
+- Graba solo la ventana o región pertinente. Mantén resolución, escala de pantalla, tema, estado inicial y disparador iguales. Incluye un instante de reposo en ambos extremos y evita datos personales en la captura.
+- Marca el clic, tecla o corte que provoca el cambio en cada toma. Cuando ambos videos tienen tiempos fiables, extrae el mismo intervalo relativo con `frames.ts --in ... --out ... --start ... --end ... --fps N`. Usa la misma `N` en `compare.ts` y `sheet.ts`. Conserva también la latencia observada desde el disparo hasta el primer cambio. Si interesa esa latencia, alinea por el disparo y usa `--offset 0`.
+- Conserva los tiempos originales o las marcas por cuadro. Si la captura por sondeo se atrasa o pierde cuadros, una lista numerada de PNG permite comparar estados y píxeles, pero su cadencia nominal no acredita duración ni curva. Registra el desfase en cuadros y marca el tiempo como no verificado si faltan marcas fiables. Examina varios puntos durante el movimiento, además de los estados de reposo.
+
 ## Pass criteria
 
 Motion-faithful (per spec row):

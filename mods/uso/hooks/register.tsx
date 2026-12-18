@@ -98,8 +98,11 @@ export const register: Register = on => {
     if (u.fiveHour !== null) rows.push(['5h', u.fiveHour, u.fiveHourAt])
     if (u.week !== null) rows.push(['sem', u.week, u.weekAt])
     if (u.month !== null) rows.push(['mes', u.month, u.monthAt])
-    const resets = rows.reduce((n, [, , at]) => n + (at ? 13 : 0), 0)
-    if (rows.length === 0 || e.props.floatColumns < TOTAL + resets) return next(e)
+    const cols = e.props.floatColumns
+    void $.store.set('cols', cols)
+    if (rows.length === 0 || cols < TOTAL) return next(e)
+    // Reset times only where they fit; the bars never give way to them.
+    const showAt = cols >= TOTAL + rows.reduce((n, [, , at]) => n + (at ? 13 : 0), 0)
     // Each row is "<k> <bar> 100%", two blanks between rows; the bars share what is left of TOTAL.
     const fixed = rows.reduce((n, [k]) => n + k.length + 5, 0) + 2 * (rows.length - 1)
     const barWidth = Math.floor((TOTAL - fixed) / rows.length)
@@ -114,7 +117,7 @@ export const register: Register = on => {
               <Text dimColor>{k} </Text>
               <Text color={tone(p)}>{bar(p, barWidth)}</Text>
               <Text>{label(p)}</Text>
-              {at ? <Text dimColor> ↻{when(at)}</Text> : null}
+              {showAt && at ? <Text dimColor> ↻{when(at)}</Text> : null}
             </Text>
           ))}
         </Box>

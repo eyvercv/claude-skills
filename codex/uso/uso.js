@@ -1,8 +1,16 @@
-// Codex hook (SessionStart, Stop): prints the 5-hour and weekly usage as bars with a countdown.
-// Codex's own footer only takes built-in text items, so the bars travel in the hook's systemMessage.
-const fs = require('fs')
+// Codex status line provider (MCP over stdio): the 5-hour and weekly usage as bars with a countdown,
+// then model, folder and thread name. Codex sends the limits and reads this again every second.
 const os = require('os')
-const path = require('path')
+const readline = require('readline')
+
+const URI = 'ui://uso/footer'
+const TOOL = {
+  name: 'uso',
+  title: 'Barras de uso',
+  description: 'Draws the usage bars in the Codex footer. Not for the agent to call.',
+  inputSchema: { type: 'object', properties: {} },
+  _meta: { 'openai/ui': { entrypoints: [{ type: 'statusline', resourceUri: URI }] } },
+}
 
 // Time left until `at` (ms): "43m", "4h59m" under a day, else "4d14h". Same format as mods/uso.
 function left(at, now) {
@@ -17,52 +25,65 @@ function bar(p, width = 8) {
   return '█'.repeat(n) + '░'.repeat(width - n)
 }
 
-// Last account limits in a session log; other limit ids ("premium") come with empty windows.
-function lastLimits(text) {
-  for (const line of text.split('\n').reverse()) {
-    if (!line.includes('"rate_limits"')) continue
-    try {
-      const r = JSON.parse(line).payload?.rate_limits
-      if (r?.limit_id === 'codex' && (r.primary || r.secondary)) return r
-    } catch {} // a line still being written
+const text = (s, color) => ({ type: 'text', props: { preserveWhitespace: true, ...(color && { color }) }, children: [s] })
+const row = (gap, children) => ({ type: 'row', props: { gap, rowGap: 0, wrap: 'wrap' }, children })
+
+function limit(w, now) {
+  const p = w.used_percent
+  const tag = w.resets_at ? left(w.resets_at * 1000, now) : w.window_minutes >= 10080 ? 'sem' : '5h'
+  const color = p >= 90 ? 'red' : p >= 70 ? 'yellow' : 'green'
+  return {
+    type: 'text',
+    props: { preserveWhitespace: true },
+    children: [text(`${tag} `, '#8a8a8a'), text(bar(p), color), text(`${Math.round(p)}%`.padStart(5))],
   }
-  return null
 }
 
-function render(limits, now) {
-  return [limits.primary, limits.secondary].filter(Boolean).map(w => {
-    const at = w.resets_at * 1000
-    const reset = at <= now // the window already restarted since this was logged
-    const p = reset ? 0 : w.used_percent
-    const tag = reset ? (w.window_minutes >= 10080 ? 'sem' : `${Math.round(w.window_minutes / 60)}h`) : left(at, now)
-    const color = p >= 90 ? 31 : p >= 70 ? 33 : 32
-    return `${tag} \x1b[${color}m${bar(p)}\x1b[0m ${Math.round(p)}%`
-  }).join('   ')
+function render(state, now) {
+  const limits = state.account?.rate_limits?.find(r => r.limit_id === 'codex')
+  const bars = [limits?.primary_limit, limits?.secondary_limit].filter(Boolean).map(w => limit(w, now))
+  const { model, workspace, name } = state.thread ?? {}
+  const home = os.homedir()
+  const cwd = workspace?.cwd
+  const info = [
+    [[model?.display_name, model?.reasoning_level, model?.service_tier_display_name?.toLowerCase()].filter(Boolean).join(' '), 'status-model'],
+    [cwd?.startsWith(home) ? `~${cwd.slice(home.length)}` : cwd, 'status-path'],
+    [name, 'status-thread'],
+  ].filter(([s]) => s).map(([s, color]) => text(s, color))
+  return row(3, [...bars, ...info])
 }
 
-// Limits belong to the account, so the most recently written session has the freshest ones.
-function newestLimits(dir) {
-  const files = fs.readdirSync(dir, { recursive: true })
-    .filter(f => f.endsWith('.jsonl'))
-    .map(f => path.join(dir, f))
-    .map(f => ({ f, t: fs.statSync(f).mtimeMs }))
-    .sort((a, b) => b.t - a.t)
-    .slice(0, 10)
-  for (const { f } of files) {
-    const r = lastLimits(fs.readFileSync(f, 'utf8'))
-    if (r) return r
+function respond(method, params = {}) {
+  switch (method) {
+    case 'initialize':
+      return { protocolVersion: '2025-06-18', capabilities: { tools: {}, resources: {} }, serverInfo: { name: 'uso', version: '1.0' } }
+    case 'ping': return {}
+    case 'tools/list': return { tools: [TOOL] }
+    case 'tools/call': return { content: [{ type: 'text', text: `The status line is ${URI}.` }] }
+    case 'resources/list': return { resources: [{ name: 'footer', uri: URI, mimeType: 'application/json' }] }
+    case 'resources/templates/list': return { resourceTemplates: [] }
+    case 'resources/read': {
+      if (params.uri !== URI) throw Object.assign(new Error('Unknown resource URI'), { code: -32602 })
+      const tree = render(params._meta?.['com.openai/codex-statusline-state'] ?? {}, Date.now())
+      return { contents: [{ uri: URI, mimeType: 'application/json', text: JSON.stringify(tree) }] }
+    }
+    default: throw Object.assign(new Error('Method not found'), { code: -32601 })
   }
-  return null
 }
 
 if (require.main === module) {
-  let out = {}
-  try {
-    const home = process.env.CODEX_HOME || path.join(os.homedir(), '.codex')
-    const limits = newestLimits(path.join(home, 'sessions'))
-    if (limits) out = { systemMessage: render(limits, Date.now()) }
-  } catch {} // the bars are decoration: never fail a Codex turn over them
-  console.log(JSON.stringify(out))
+  readline.createInterface({ input: process.stdin }).on('line', line => {
+    const reply = { jsonrpc: '2.0', id: null }
+    try {
+      const { id, method, params } = JSON.parse(line)
+      if (id === undefined) return // notification
+      reply.id = id
+      reply.result = respond(method, params)
+    } catch (e) {
+      reply.error = { code: e.code ?? -32603, message: e.message }
+    }
+    console.log(JSON.stringify(reply))
+  })
 }
 
-module.exports = { left, bar, lastLimits, render }
+module.exports = { left, bar, render }

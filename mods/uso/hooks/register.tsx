@@ -46,12 +46,12 @@ export function when(iso: string): string {
   return `${two(d.getDate())}/${two(d.getMonth() + 1)} ${two(d.getHours())}:${two(d.getMinutes())}`
 }
 
-// Time left until `iso`: minutes under an hour, hours under a day, else days.
+// Time left until `iso`: "43m", "4h12m" under a day, else "4d3h".
 export function left(iso: string, now: number): string {
   const m = Math.max(0, Math.ceil((Date.parse(iso) - now) / 60_000))
   if (m < 60) return `${m}m`
   const h = Math.floor(m / 60)
-  return h < 24 ? `${h}h` : `${Math.floor(h / 24)}d`
+  return h < 24 ? `${h}h${String(m % 60).padStart(2, '0')}m` : `${Math.floor(h / 24)}d${h % 24}h`
 }
 
 export const bar = (p: number, width: number) => {
@@ -105,7 +105,7 @@ export const register: Register = on => {
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
     const u = await read($, usage)
     const now = await $.clock.now()
-    const tag = (at: string | null | undefined, fallback: string) => (at ? left(at, now) : fallback).padStart(3)
+    const tag = (at: string | null | undefined, fallback: string) => (at ? left(at, now) : fallback).padStart(5)
     const rows: [string, number, string | null | undefined][] = []
     if (u.fiveHour !== null) rows.push([tag(u.fiveHourAt, '5h'), u.fiveHour, u.fiveHourAt])
     if (u.week !== null) rows.push([tag(u.weekAt, 'sem'), u.week, u.weekAt])

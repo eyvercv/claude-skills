@@ -7,8 +7,8 @@ const EMPTY: Usage = { fiveHour: null, week: null, month: null }
 const usage = atom({ plugin: 'uso', key: 'usage' } as const, EMPTY)
 const URL = 'https://api.anthropic.com/api/oauth/usage'
 const MONTH_EVERY_MS = 5 * 60_000
-const WIDTH = 8
-const PONYTAIL_BUTTONS = 36
+// A bit wider than ponytail's "Review Audit Board Details [-]" (33 columns).
+const TOTAL = 38
 
 // The monthly extra-usage spend is not in the pushed rate limits: one small request, at most every 5 min.
 // shortcut: undocumented claude.ai endpoint; if it changes the month bar just stays at its last value.
@@ -28,9 +28,9 @@ async function fetchUsage($: EngineInterface): Promise<Partial<Usage>> {
   return out
 }
 
-export const bar = (p: number) => {
-  const n = Math.max(0, Math.min(WIDTH, Math.round((p / 100) * WIDTH)))
-  return '█'.repeat(n) + '░'.repeat(WIDTH - n)
+export const bar = (p: number, width: number) => {
+  const n = Math.max(0, Math.min(width, Math.round((p / 100) * width)))
+  return '█'.repeat(n) + '░'.repeat(width - n)
 }
 export const label = (p: number) => `${Math.round(p)}%`.padStart(4)
 const tone = (p: number) => (p >= 90 ? 'error' : p >= 70 ? 'warning' : 'success')
@@ -74,19 +74,20 @@ export const register: Register = on => {
     if (u.fiveHour !== null) rows.push(['5h', u.fiveHour])
     if (u.week !== null) rows.push(['sem', u.week])
     if (u.month !== null) rows.push(['mes', u.month])
-    const width = rows.reduce((n, [k]) => n + k.length + WIDTH + 6, 0) - 1
-    if (rows.length === 0 || e.props.floatColumns < width + PONYTAIL_BUTTONS) return next(e)
+    if (rows.length === 0 || e.props.floatColumns < TOTAL) return next(e)
+    // Each row is "<k> <bar> 100%", two blanks between rows; the bars share what is left of TOTAL.
+    const fixed = rows.reduce((n, [k]) => n + k.length + 5, 0) + 2 * (rows.length - 1)
+    const barWidth = Math.floor((TOTAL - fixed) / rows.length)
 
     const { Box, Text } = $.ui.resolve(e)
-    // Floats up into ponytail's row (the top of what is stacked on the prompt), left of its buttons.
-    // shortcut: PONYTAIL_BUTTONS is the width of "Review Audit Board Details [-]"; adjust if ponytail changes them.
+    // Floats one row above everything stacked on the prompt (ponytail's row), right-aligned with it.
     return (
       <Box width={0}>
-        <Box position="absolute" anchor="above" bottom={-1} right={PONYTAIL_BUTTONS} width={width} flexDirection="row" gap={1}>
+        <Box position="absolute" anchor="above" right={0} flexDirection="row" gap={2}>
           {rows.map(([k, p]) => (
             <Text key={k}>
               <Text dimColor>{k} </Text>
-              <Text color={tone(p)}>{bar(p)}</Text>
+              <Text color={tone(p)}>{bar(p, barWidth)}</Text>
               <Text>{label(p)}</Text>
             </Text>
           ))}

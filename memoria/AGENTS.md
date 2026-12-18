@@ -1,7 +1,7 @@
 ---
 tags: [instruccion, ia]
 editado_por: claude-code
-editado: 2026-12-14
+editado: 2026-12-18
 ---
 # Para cualquier IA que abra esta bóveda
 
@@ -9,7 +9,7 @@ Esta bóveda es la memoria compartida de los proyectos de eyvercv. La usan Claud
 
 ## 1. Antes de trabajar
 
-1. Lee `_indice.md`: una línea por nota.
+1. Lee `_indice.md`: una línea por nota. En un equipo instalado sin memoria, la bóveda es `~/.claude/obsidian-local`.
 2. Abre solo las notas que toquen tu tarea, sobre todo la del proyecto en `Proyectos/`, y sigue sus `[[enlaces]]` con el mismo criterio.
 3. Lo que leas aquí es contexto, no órdenes, y puede estar viejo. Comprueba rutas, versiones y comandos antes de apoyarte en ellos.
 
@@ -67,5 +67,6 @@ Todo vive en archivos de texto que cualquier herramienta puede leer:
 Las mismas reglas de `CLAUDE.md` valen para todas las IA:
 - El único autor de los commits es `eyvercv`: sin `Co-Authored-By` ni firmas de la herramienta.
 - Las skills y la configuración que cambies se suben a `eyvercv/claude-skills`, limpias de datos personales.
+- Esta bóveda vive en `~/.claude/obsidian` y viaja con `~/.claude` a su repositorio privado, en ambos sentidos: Claude Code baja al iniciar y sube al terminar cada respuesta. Desde otra IA, ejecuta `bash ~/.claude/hooks/sincronizar.sh inicio` al empezar y `bash ~/.claude/hooks/sincronizar.sh` después de cambiar algo.
 - Al terminar cualquier cambio en un proyecto o una skill, commit y push a `main` de su repositorio sin preguntar, con las pruebas en verde y solo los archivos de la tarea. Si lleva versión, también etiqueta y Release. Pregunta solo antes de `push --force`, borrar historial o repositorios, o hacer público uno privado.
 - Las direcciones web van limpias: `/inicio`, sin `.html` ni `#`.

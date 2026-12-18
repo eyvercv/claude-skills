@@ -127,6 +127,30 @@ The twenty-two styles live in [`disenar-apps`](diseno/disenar-apps/GUIA.md). Eac
 | [`organizar-favoritos`](organizar-favoritos/SKILL.md) | Sorts your GitHub stars into five lists by what they are for; when a new category shows up, it merges two similar lists and creates it |
 | [`adaptar-cv`](adaptar-cv/SKILL.md) | Searches job openings on Computrabajo, LinkedIn, Jooble, Workable or the sites you name, tailors a CV to each one, in Spanish or English, and builds the PDF. Skills still being learned are labelled as such, and a misspelt key stops the build |
 
+## My setup on another computer
+
+One line installs Claude Code (or skips it if it is there), whatever is missing and my setup from my **private** repository `eyvercv/.claude`. It asks you to sign in to GitHub with the owner's account; without it nothing downloads. To use it with your own repository, set `CLAUDE_REPO=your-user/your-repo` first (in PowerShell, `$env:CLAUDE_REPO='…'`).
+
+| Mode | What it installs |
+|---|---|
+| `basico` | Claude Code, Git, GitHub CLI, skills, hooks, agents and settings. It starts an empty memory in `~/.claude/obsidian-local`, for that computer only |
+| `completo` | The above, plus Node, Python, ffmpeg, Chrome, yt-dlp, earshot and what the skills need, and the instructions for Codex and Antigravity |
+| `todo` | The above, plus Obsidian and the saved memory |
+
+Windows (PowerShell):
+
+```powershell
+$env:MODO='todo'; irm https://raw.githubusercontent.com/eyvercv/claude-skills/main/instalar/instalar.ps1 | iex
+```
+
+macOS or Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/eyvercv/claude-skills/main/instalar/instalar.sh | bash -s -- todo
+```
+
+Then [`sincronizar.sh`](instalar/sincronizar.sh) keeps every computer the same: it pulls when Claude Code opens and pushes after each reply. Each commit starts with the computer's model, like `[HP Laptop 14-cf3xxx]`. If two computers change the same file, the local one wins and the other version goes to `~/.claude/conflictos/`. What the install could not do by itself (signing in, a key) goes to `~/.claude/pendiente.txt`, and Claude mentions it at the start. Tests: `bash instalar/probar-instalar.sh` and `bash instalar/probar-sincronizar.sh instalar/sincronizar.sh memoria/plantilla/_indice.md`.
+
 ## Install
 
 All of them, on Windows (PowerShell):

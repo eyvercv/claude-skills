@@ -127,6 +127,30 @@ Los veintidós estilos viven en [`disenar-apps`](diseno/disenar-apps/GUIA.md). C
 | [`organizar-favoritos`](organizar-favoritos/SKILL.md) | Ordena tus estrellas de GitHub en cinco listas según para qué sirven; si aparece una categoría nueva, fusiona dos parecidas y la crea |
 | [`adaptar-cv`](adaptar-cv/SKILL.md) | Busca vacantes en Computrabajo, LinkedIn, Jooble, Workable o los sitios que digas, adapta un CV a cada una, en español o inglés, y genera el PDF. Lo que aún se está aprendiendo sale rotulado así, y una clave mal escrita detiene la generación |
 
+## Mi configuración en otro equipo
+
+Una línea instala Claude Code (o lo salta si ya está), lo que falte y mi configuración desde mi repositorio **privado** `eyvercv/.claude`. Pide iniciar sesión en GitHub con la cuenta dueña; sin ella no baja nada. Para usarla con tu propio repositorio, define antes `CLAUDE_REPO=tu-usuario/tu-repo` (en PowerShell, `$env:CLAUDE_REPO='…'`).
+
+| Modo | Qué instala |
+|---|---|
+| `basico` | Claude Code, Git, GitHub CLI, skills, hooks, agentes y ajustes. Empieza una memoria vacía en `~/.claude/obsidian-local`, solo de ese equipo |
+| `completo` | Lo anterior, Node, Python, ffmpeg, Chrome, yt-dlp, earshot y lo que piden las skills, y las instrucciones para Codex y Antigravity |
+| `todo` | Lo anterior, Obsidian y la memoria guardada |
+
+Windows (PowerShell):
+
+```powershell
+$env:MODO='todo'; irm https://raw.githubusercontent.com/eyvercv/claude-skills/main/instalar/instalar.ps1 | iex
+```
+
+macOS o Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/eyvercv/claude-skills/main/instalar/instalar.sh | bash -s -- todo
+```
+
+Después, [`sincronizar.sh`](instalar/sincronizar.sh) mantiene iguales todos los equipos: baja al abrir Claude Code y sube al terminar cada respuesta. Cada commit empieza por el modelo del equipo, como `[HP Laptop 14-cf3xxx]`. Si dos equipos cambian el mismo archivo, gana el local y la otra versión queda en `~/.claude/conflictos/`. Lo que la instalación no pudo hacer sola (iniciar sesión, una clave) queda en `~/.claude/pendiente.txt` y Claude lo recuerda al empezar. Pruebas: `bash instalar/probar-instalar.sh` y `bash instalar/probar-sincronizar.sh instalar/sincronizar.sh memoria/plantilla/_indice.md`.
+
 ## Instalar
 
 Todas, en Windows (PowerShell):

@@ -1,0 +1,1 @@
+{ "name": "uso", "version": "0.1.0", "description": "Barras de uso (5 h, semana y gasto extra del mes) junto al prompt", "types": "./types/index.d.ts" }

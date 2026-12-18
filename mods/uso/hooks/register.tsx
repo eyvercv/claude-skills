@@ -8,6 +8,7 @@ const usage = atom({ plugin: 'uso', key: 'usage' } as const, EMPTY)
 const URL = 'https://api.anthropic.com/api/oauth/usage'
 const MONTH_EVERY_MS = 5 * 60_000
 const WIDTH = 8
+const PONYTAIL_BUTTONS = 36
 
 // The monthly extra-usage spend is not in the pushed rate limits: one small request, at most every 5 min.
 // shortcut: undocumented claude.ai endpoint; if it changes the month bar just stays at its last value.
@@ -73,19 +74,23 @@ export const register: Register = on => {
     if (u.fiveHour !== null) rows.push(['5h', u.fiveHour])
     if (u.week !== null) rows.push(['sem', u.week])
     if (u.month !== null) rows.push(['mes', u.month])
-    const width = rows.reduce((n, [k]) => n + k.length + WIDTH + 6, 0)
-    if (rows.length === 0 || e.props.maxColumns < width) return next(e)
+    const width = rows.reduce((n, [k]) => n + k.length + WIDTH + 6, 0) - 1
+    if (rows.length === 0 || e.props.floatColumns < width + PONYTAIL_BUTTONS) return next(e)
 
     const { Box, Text } = $.ui.resolve(e)
+    // Floats up into ponytail's row (the top of what is stacked on the prompt), left of its buttons.
+    // shortcut: PONYTAIL_BUTTONS is the width of "Review Audit Board Details [-]"; adjust if ponytail changes them.
     return (
-      <Box gap={1}>
-        {rows.map(([k, p]) => (
-          <Text key={k}>
-            <Text dimColor>{k} </Text>
-            <Text color={tone(p)}>{bar(p)}</Text>
-            <Text>{label(p)}</Text>
-          </Text>
-        ))}
+      <Box width={0}>
+        <Box position="absolute" anchor="above" bottom={-1} right={PONYTAIL_BUTTONS} width={width} flexDirection="row" gap={1}>
+          {rows.map(([k, p]) => (
+            <Text key={k}>
+              <Text dimColor>{k} </Text>
+              <Text color={tone(p)}>{bar(p)}</Text>
+              <Text>{label(p)}</Text>
+            </Text>
+          ))}
+        </Box>
       </Box>
     )
   })

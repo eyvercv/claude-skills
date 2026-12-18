@@ -10,7 +10,7 @@ const fuentes = {
   bricolage: 'fuentes/bricolage-800.woff2', hanken: 'fuentes/hanken.woff2',
   geologica: F + 'rostra-pro/portico/web/geologica.woff2', brico: F + 'YouTube2MD/fonts/bricolage.woff2',
   bodoni: F + 'monad/dist/fuentes/bodoni-moda-italic.woff2', general: F + 'monad/dist/fuentes/general-sans-600.woff2',
-  gabarito: F + 'alvuelo/app/resources/fonts/titular.ttf',
+  gabarito: F + 'alvuelo/app/resources/fonts/titular.ttf', krona: F + 'rostra-pro/portico/web/krona.woff2',
 };
 const E = {
   monolito: { fondo: '#0a0b0d', tinta: '#f5f6f8', gris: '#9aa0ab', acento: '#8ea2ff', letra: 'geist', titulo: 'geist' },
@@ -21,6 +21,7 @@ const E = {
   abisal: { fondo: '#00131f', tinta: '#f1f8fc', gris: '#9fbccd', acento: '#a6d7f0', letra: 'inter', titulo: 'bodoni' },
   almohadilla: { fondo: '#0e0e13', tinta: '#faf7f9', gris: '#a3a0ab', acento: '#ff3d9a', letra: 'brico', titulo: 'brico' },
   llave: { fondo: '#0b0d0e', tinta: '#f3f3f3', gris: '#9aa6ab', acento: '#dfe9ec', letra: 'geologica', titulo: 'geologica' },
+  aspa: { fondo: '#ffc61a', tinta: '#1b1608', gris: '#4a3f1c', acento: '#1b1608', letra: 'geologica', titulo: 'krona' },
   suizo: { fondo: '#ffffff', tinta: '#2e2e30', gris: '#6e6e73', acento: '#ff2400', letra: 'chivo', titulo: 'chivo', borde: 1 },
   tira: { fondo: '#f5f5f7', tinta: '#1d1d1f', gris: '#6e6e73', acento: '#2997ff', letra: 'inter', titulo: 'inter', borde: 1 },
 }[CFG.estilo];
@@ -36,7 +37,7 @@ html,body{width:${W}px;height:${H}px;background:transparent;overflow:hidden}
 .t{position:absolute;left:72px;top:0;bottom:0;width:${CFG.ancho || 620}px;display:flex;flex-direction:column;justify-content:center;gap:22px}
 .logo{height:${CFG.alto || 56}px;width:auto;align-self:flex-start}
 .marca{font-family:${E.titulo};font-weight:800;font-size:44px;letter-spacing:-.02em;line-height:1}
-.l{font-family:${E.titulo},"Microsoft YaHei",sans-serif;font-size:${CFG.estilo === 'suizo' ? 30 : 40}px;line-height:1.18;letter-spacing:-.015em;font-weight:${E.titulo === 'bodoni' ? 400 : 600}}
+.l{font-family:${E.titulo},"Microsoft YaHei",sans-serif;font-size:${CFG.estilo === 'suizo' ? 30 : 40}px;line-height:1.18;letter-spacing:-.015em;font-weight:${['bodoni', 'krona'].includes(E.titulo) ? 400 : 600}}${E.titulo === 'krona' ? '.l{letter-spacing:-.045em;font-size:36px}' : ''}
 .s{font-size:20px;line-height:1.45;color:${E.gris};max-width:600px}
 .up .l,.up .marca{text-transform:uppercase;font-stretch:125%;letter-spacing:-.03em;font-weight:800}
 .gr .l{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
@@ -170,6 +171,23 @@ const escenas = {
       punto.setAttribute('cx', q.x); punto.setAttribute('cy', q.y); punto.style.opacity = p(t, .1, .2) * (1 - p(t, 1.9, .3)) * o;
       acero.style.opacity = m * o;
       brillo.setAttribute('transform', `rotate(14 50 50) translate(${-20 + 130 * io(p(t, 2.5, 1.3))} 0)`); brillo.style.opacity = p(t, 2.5, .2) * (1 - p(t, 3.6, .2)) * o;
+      entrarTexto(t, .5);
+    };
+  },
+  aspa() { // Pasa: los tres brazos del torniquete llegan girando, encajan y forman el símbolo; un pulso de tinta marca el paso
+    const B = ["M39.77 62.37L89.06 62.37A2.79 2.79 0 0 1 91.85 65.16L91.85 75.39A2.79 2.79 0 0 1 89.06 78.18L39.77 78.18A2.79 2.79 0 0 1 36.98 75.39L36.98 65.16A2.79 2.79 0 0 1 39.77 62.37Z", "M47.87 40.96L23.22 83.64A2.79 2.79 0 0 1 19.41 84.66L10.55 79.55A2.79 2.79 0 0 1 9.53 75.74L34.17 33.05A2.79 2.79 0 0 1 37.99 32.03L46.85 37.14A2.79 2.79 0 0 1 47.87 40.96Z", "M62.36 58.67L37.72 15.99A2.79 2.79 0 0 1 38.74 12.18L47.60 7.06A2.79 2.79 0 0 1 51.41 8.08L76.06 50.77A2.79 2.79 0 0 1 75.03 54.58L66.17 59.70A2.79 2.79 0 0 1 62.36 58.67Z"];
+    const g = el('svg:svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, decor);
+    const anillo = el('svg:circle', { cx: 1010, cy: 200, r: 150, fill: 'none', stroke: E.tinta, 'stroke-width': 3, pathLength: 1, 'stroke-dasharray': 1, opacity: .18 }, g);
+    const sim = el('svg:g', {}, g), brazos = B.map((d) => el('svg:path', { d, fill: E.tinta }, el('svg:g', {}, sim)));
+    return (t) => {
+      const o = fuera(t);
+      anillo.setAttribute('stroke-dashoffset', 1 - io(p(t, .1, 1.6))); anillo.style.opacity = .18 * o;
+      brazos.forEach((b, i) => {
+        const k = sale(p(t, .35 + i * .14, 1.2)), a = (1 - k) * (200 + 60 * i);
+        b.parentNode.setAttribute('transform', `translate(${(1 - k) * [160, -120, 40][i]} ${(1 - k) * [-90, 60, 140][i]}) rotate(${a} 50 50)`); b.style.opacity = p(t, .35 + i * .14, .25);
+      });
+      const z = 1 + .06 * Math.sin(Math.PI * p(t, 2.1, .5));
+      sim.setAttribute('transform', `translate(1010 200) scale(${2.6 * z}) translate(-50 -52)`); sim.style.opacity = o;
       entrarTexto(t, .5);
     };
   },

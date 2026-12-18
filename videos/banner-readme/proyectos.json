@@ -23,20 +23,20 @@
   }
  },
  "rostra-pro": {
-  "estilo": "llave",
-  "logo": "rostra-pro/marca/logo/full-color-dark-ajustado.svg",
+  "estilo": "aspa",
+  "logo": "rostra-pro/marca/logo/full-color-ajustado.svg",
   "alto": 40,
   "textos": {
    "en": [
-    "Your face is the key.",
+    "Look and walk in.",
     "Face access control for your gym's turnstile: it opens when the membership is paid up."
    ],
    "es": [
-    "Tu rostro es la llave.",
+    "Mira y pasa.",
     "Control de acceso facial para el torniquete de tu gimnasio: abre si el plan está al día."
    ],
    "zh": [
-    "你的脸就是钥匙。",
+    "看一眼，就进。",
     "为健身房闸机打造的人脸门禁：会员费有效才开门。"
    ]
   }

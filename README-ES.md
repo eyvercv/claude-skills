@@ -41,7 +41,7 @@ Una skill es una carpeta con un `SKILL.md`: instrucciones que Claude lee solo cu
 
 ### Estilos
 
-Los veintidós estilos viven en [`disenar-apps`](diseno/disenar-apps/GUIA.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
+Los veinticinco estilos viven en [`disenar-apps`](diseno/disenar-apps/GUIA.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
 
 | Estilo | Se reconoce por | Para | Referencia | Ejemplo |
 |---|---|---|---|---|

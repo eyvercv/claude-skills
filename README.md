@@ -41,7 +41,7 @@ A skill is a folder with a `SKILL.md`: instructions Claude reads only when the t
 
 ### Styles
 
-The twenty-two styles live in [`disenar-apps`](diseno/disenar-apps/GUIA.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
+The twenty-five styles live in [`disenar-apps`](diseno/disenar-apps/GUIA.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
 
 | Style | You know it by | For | Reference | Example |
 |---|---|---|---|---|

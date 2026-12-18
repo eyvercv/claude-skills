@@ -8,7 +8,7 @@
 # Skills y configuración en GitHub
 
 - Cada vez que se cree o cambie una skill o una configuración global de Claude (este archivo, agentes, comandos), súbela a `github.com/eyvercv/claude-skills` sin volver a preguntar: copia a `tu copia del repositorio`, actualiza su fila en `README.md` y `README-ES.md`, commit y push como `eyvercv`.
-- Antes de subir, revisa la copia: sin claves, tokens, correos, nombre real ni rutas personales; sin `synced/` ni los textos de Apple (`diseno-apple/references/hig/`). De `settings.json` sube solo lo que no tenga secretos.
+- Antes de subir, revisa la copia: sin claves, tokens, correos, nombre real ni rutas personales; sin `synced/` ni los textos de Apple (`diseno/diseno-apple/references/hig/`). De `settings.json` sube solo lo que no tenga secretos.
 - `~/.claude` se respalda solo en el repositorio **privado** `eyvercv/.claude`: los hooks `Stop` y `SessionEnd` ejecutan `hooks/sincronizar.sh`. Todo cambio en `.claude` llega ahí sin hacer nada; si el hook avisa de un fallo, arréglalo. Lo que no deba subir se deja fuera en su `.gitignore`.
 - El repositorio es público. El material ajeno se sube solo si su licencia lo permite, con su licencia y crédito; si no, se queda fuera y se avisa.
 
@@ -30,19 +30,41 @@
 # Skills sin que las nombren
 
 - Elige tú la skill, el agente o la herramienta que toque según el contexto del chat, sin esperar a que el usuario la nombre: compara la tarea con la descripción de cada skill y cárgala antes de empezar. Si encajan varias, usa las que hagan falta, en orden.
+- Las guías están agrupadas para gastar poco: abre la skill general y, dentro, solo la guía que toque.
+
+| Tarea | Skill |
+|---|---|
+| Algo que se ve en pantalla | `diseno` |
+| Movimiento, gestos, tirones | `animaciones`; copiar uno de una referencia, `reanimate` |
+| Logo, nombre, campaña | `marca` |
+| Video, banner; voz; sonido | `videos`; `voces`; `real-sfx` o `earshot` |
+| Fallo sin causa clara, plan, pruebas, arquitectura, Rust | `ingenieria` |
+| Vulnerabilidades, incidentes, evaluar o atacar una IA propia | `seguridad` |
+| App de la idea al lanzamiento | `lanzar-app` |
+| Framework o tema que nada de lo anterior cubre | `biblioteca` |
+
 - Solo pregunta cuál usar si dos skills llevan a resultados distintos y el contexto no decide.
 
 # Apps nuevas o que se publican
 
 - Al crear o subir una app, si no tiene README, créalo con el formato de los demás proyectos: banner animado arriba (PNG animado en `.github/banner-<idioma>.png`, legible en modo claro y oscuro), lema, enlaces, secciones y una versión por idioma (`README.md`, `README-ES.md`, `README-ZH.md`).
-- Si no hay material, genera las imágenes, GIF o videos del producto que la documentación necesite, con las skills `videos` y `disenar-apps`.
+- Si no hay material, genera las imágenes, GIF o videos del producto que la documentación necesite, con las skills `videos` y `diseno`.
 - Si no tiene marca, aplica la skill `marca` (sección 0b): estudia la competencia en internet, pregunta cuántas versiones proponer, muéstralas en un artifact y guarda cada versión como estilo.
 
 # Barra de navegación con Liquid Glass
 
-- Toda app o web propia lleva por defecto su barra de navegación en Liquid Glass con el efecto de la skill `liquid-glass` (`svgGlass` / `data-svg-glass`), salvo que el usuario pida otra cosa. Copia solo lo que use, con su aviso MIT.
+- Toda app o web propia lleva por defecto su barra de navegación en Liquid Glass con el efecto de `diseno/liquid-glass` (`svgGlass` / `data-svg-glass`), salvo que el usuario pida otra cosa. Copia solo lo que use, con su aviso MIT.
 - Textos e iconos siempre legibles en claro y oscuro (tinte y desenfoque leve), respaldo con desenfoque en Safari y Firefox, y barra opaca con «reducir transparencia».
 
 # Otras IA
 
 - La bóveda de Obsidian tiene `AGENTS.md` en su raíz con las reglas para Codex, Antigravity, Gemini y otras: cómo leerla, cómo modificarla y cómo usar estas skills. Si cambia cómo trabaja Claude Code, actualízalo también allí.
+
+# Gastar pocos tokens
+
+- El modelo principal no se cambia a mitad de sesión: se pierde la caché. El reparto ya está hecho: `Explore` en Haiku, los demás subagentes en Sonnet y la conversación en Opus.
+- Lee solo lo necesario: busca primero, abre por tramos y filtra las salidas largas (`tail`, `grep`, `--stat`). No releas lo que ya está en la conversación.
+- Junta en un mismo turno las llamadas que no dependen unas de otras.
+- Un barrido de muchos archivos del que solo importa la conclusión va a `Explore`: es la excepción permitida a no lanzar subagentes sin pedirlo. Una búsqueda de una o dos llamadas se hace directa.
+- Si el usuario cambia a un tema sin relación y el contexto pasa del 60 % del límite de autocompactado, sugiere `/clear` en una línea.
+- Nunca se ahorra en comprobar, en seguridad ni en terminar lo pedido.

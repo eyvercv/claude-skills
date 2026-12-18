@@ -23,14 +23,14 @@ Cada fila deja algo que la siguiente necesita. Saltarse el orden es lo que más 
 | 2 | **Preguntar una sola vez**: nombre (10 opciones), versiones de marca, qué se puede instalar | `marca` (naming) | Decisiones cerradas |
 | 3 | **Medir antes de decidir**: el mismo caso real en la app original y en los candidatos | — | Una tabla con tiempos y errores |
 | 4 | **Marca**: 2-3 propuestas en un artifact, la elegida completa | `marca` | Logo, colores con contraste medido, letra |
-| 5 | **App** con la marca puesta desde el primer botón | `disenar-apps` (estilo), la ficha de escritorio | Compila y pasa pruebas |
-| 6 | **Animaciones** de la app, el primer uso y el instalador | `choreograph`, `interrupt-ui`, la ficha | Nada bloquea ni salta |
+| 5 | **App** con la marca puesta desde el primer botón | `diseno` → `disenar-apps` (estilo), la ficha de escritorio | Compila y pasa pruebas |
+| 6 | **Animaciones** de la app, el primer uso y el instalador | `animaciones` (varias a la vez, interrupción), la ficha | Nada bloquea ni salta |
 | 7 | **Probar de verdad**: usarla de punta a punta, no solo los tests | `scripts/` | Defectos corregidos |
 | 8 | **Empaquetar**: instalar, actualizar, desinstalar en este equipo | la ficha | Instalador final |
 | 9 | **Capturas reales** con datos de ejemplo, por idioma | `scripts/ventana.py` | Imágenes a 2x |
-| 10 | **Video, banner y web** | `videos` (continuidad), `liquid-glass`, `humanizer` | Medios y textos |
+| 10 | **Video, banner y web** | `videos` (continuidad), `diseno` → `liquid-glass`, `humanizer` | Medios y textos |
 | 11 | **Publicar**: repositorio, Release, web, portfolio, perfil | la ficha | Enlaces que abren |
-| 12 | **Guardar lo aprendido** | `memoria`, y un estilo nuevo en `disenar-apps` por cada propuesta de marca | |
+| 12 | **Guardar lo aprendido** | `memoria`, y un estilo nuevo en `diseno/disenar-apps` por cada propuesta de marca | |
 
 Adelanta en paralelo: mientras compila la versión final (20 min o más con `lto`), se escriben los textos, la web y el video con capturas provisionales.
 

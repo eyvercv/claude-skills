@@ -1,5 +1,6 @@
 __pycache__/
 node_modules/
-diseno-apple/references/hig/*
-!diseno-apple/references/hig/liquid-glass.md
-diseno-apple/references/hig-lookup.md
+diseno/diseno-apple/references/hig/*
+!diseno/diseno-apple/references/hig/liquid-glass.md
+diseno/diseno-apple/references/hig-lookup.md
+biblioteca/*/

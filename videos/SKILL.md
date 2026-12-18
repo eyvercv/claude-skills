@@ -212,4 +212,15 @@ al video. GitHub no reproduce MP4 dentro de un README: enlaza el póster al arch
 
 ## Ver también
 
-Si está instalada (es de terceros): `mengto`, recetas con código para escenas 3D, ilustración animada y videos de proceso. `animation-vocabulary` da el nombre exacto de un movimiento descrito con palabras.
+| Si hace falta | Está en |
+|---|---|
+| Escenas 3D, ilustración animada, video del proceso, con código | `../diseno/mengto/INDICE.md` (búscalo con Grep) |
+| El nombre exacto de un movimiento | `../animaciones/animation-vocabulary/GUIA.md` |
+| 125 fichas de planos de producto, plantilla Remotion | `../biblioteca/video-shotcraft/references/shots/` |
+| Uniones entre escenas con la velocidad igualada, subtítulos encima, cursor grande | `../biblioteca/hyperframes/internas/` (`cut-the-curve`, `seam-craft`, `captions-overlay`, `oversized-cursor`) |
+| Proyecto hecho con HyperFrames o Remotion, diapositivas en vivo | `../biblioteca/hyperframes/skills/` |
+| Persona hablando a cámara: cortar silencios y errores, reel con ritmo | `edicion/limpieza.md`; más en `../biblioteca/herk-edit-kit/skills/` |
+| Dirigir una película con planos generados por IA | `../biblioteca/openfilm/skills/film` (programa: `npx openfilm`) |
+| Ideas y prompts de videos hechos con Opus 5.5 | `../biblioteca/videos-opus/README.md` |
+
+Abre una sola ficha. La plantilla de esta skill va primero: lo demás es técnica o inspiración.

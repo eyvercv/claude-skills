@@ -29,41 +29,44 @@ A skill is a folder with a `SKILL.md`: instructions Claude reads only when the t
 
 | Skill | What it does |
 |---|---|
-| [`disenar-apps`](disenar-apps/SKILL.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist, [pages told by scrolling](disenar-apps/scroll.md) and twenty-two styles |
+| [`diseno`](diseno/SKILL.md) | **All design work in one skill.** Claude loads one short page with the rules that always apply and a table that says which guide to open: own styles, Apple, glass, components, worst-case data, mobile, scroll. The ones below are its guides |
+| [`animaciones`](animaciones/SKILL.md) | **All motion in one skill**: curves, durations, gestures, interruption, dropped frames and review. It sums up Emil Kowalski's guides and links each one |
+| [`disenar-apps`](diseno/disenar-apps/GUIA.md) | Creates and redesigns apps and sites: clean URLs, spacing, motion, landing page, sign-in, a delivery checklist, [pages told by scrolling](diseno/disenar-apps/scroll.md) and twenty-two styles |
 | [`lanzar-app`](lanzar-app/SKILL.md) | Takes an app from idea to published product: brand, interface, animation, installer, testing, video, repository, release and portfolio. Says which skill each step needs and includes the Rust desktop recipe that came out of Alvuelo |
-| [`diseno-apple`](diseno-apple/SKILL.md) | Reviews and builds interfaces with Apple's Human Interface Guidelines. I added [`web-motion.md`](diseno-apple/references/web-motion.md): spacing, curves and scenes for the web |
+| [`diseno-apple`](diseno/diseno-apple/GUIA.md) | Reviews and builds interfaces with Apple's Human Interface Guidelines. I added [`web-motion.md`](diseno/diseno-apple/references/web-motion.md): spacing, curves and scenes for the web |
 | [`marca`](marca/SKILL.md) | Logo, type and palette built together and measured, with a brand manual. I added [campaigns](marca/references/creative-direction.md) and [perception and art direction](marca/references/perception.md), [sources](marca/references/fuentes.md) and the [order of a full project](marca/references/proyecto-completo.md). It also handles single parts: [name](marca/references/naming.md), [voice](marca/references/voice.md), [moodboard](marca/references/moodboard.md), [icons](marca/references/icons.md) with an audit, [visual hierarchy](marca/references/hierarchy.md) and the brief for an outside designer. For an app with no brand, it studies competitors online, asks how many versions to show, presents them in an artifact and saves each one as a style. Cards, boards and kits come out in English, Spanish or Turkish. |
-| [`uso`](mods/uso/hooks/register.tsx) | A Claude Code mod: bars beside the prompt with the 5-hour, weekly and monthly extra-usage percentages, so you don't have to type `/usage`. Install: add the folder to `CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json` |
+| [`liquid-glass`](diseno/liquid-glass/GUIA.md) | Glass that bends what is behind it, for navigation bars, buttons and cards on the web |
+| [`uso`](mods/uso/hooks/register.tsx) | A Claude Code mod, always visible beside the prompt. Bars with the 5-hour, weekly and monthly extra usage, and a row with the model, effort, context against the `/autocompact` limit, session tokens (subagents included) and one tip to spend less. Install: add the folder to `CLAUDE_CODE_PLUGIN_DIRS` in `~/.claude/settings.json` |
 | [`uso` for Codex](codex/uso/uso.js) | The same 5-hour and weekly bars, with a countdown, in the Codex status line. Copy `uso.js`, register it with `codex mcp add uso -- node /path/to/uso.js`, turn it on with `codex features enable tui_extensions_statusline` and put `status_line_provider = { server = "uso", tool = "uso" }` under `[tui]` in `~/.codex/config.toml` |
 
 ### Styles
 
-The twenty-two styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
+The twenty-two styles live in [`disenar-apps`](diseno/disenar-apps/GUIA.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
 
 | Style | You know it by | For | Reference | Example |
 |---|---|---|---|---|
-| [tira](disenar-apps/referencias/tira/guia.md) | Light, quiet, one object from the trade | Retail, everyday apps | A till app for shops | [HTML](disenar-apps/referencias/tira/ejemplo.html) |
-| [monolito](disenar-apps/referencias/monolito/guia.md) | Cold black, one cobalt accent, Geist | Dashboards, SaaS, sport | Monad | [HTML](disenar-apps/referencias/monolito/ejemplo.html) |
-| [obsidiana](disenar-apps/referencias/obsidiana/guia.md) | Graphite, matte gold, a line-drawn symbol | Access, security, luxury | Jano Gate | [HTML](disenar-apps/referencias/obsidiana/ejemplo.html) |
-| [editorial](disenar-apps/referencias/editorial/guia.md) | Wide capitals, flat blocks | Utilities, extensions | Media Downloader | [HTML](disenar-apps/referencias/editorial/ejemplo.html) |
-| [abisal](disenar-apps/referencias/abisal/guia.md) | Deep blue, serif with italics, glass | Reading, notes, AI | YouTube2MD (before its 2026 rebrand) | [HTML](disenar-apps/referencias/abisal/ejemplo.html) |
-| [suizo](disenar-apps/referencias/suizo/guia.md) | White, small mono type, a single red | Portfolios, studios | eyvercv | [HTML](disenar-apps/referencias/suizo/ejemplo.html) |
-| [grabo](disenar-apps/referencias/grabo/guia.md) | White, one orange slotted dot, lowercase Bricolage | Consumer tools, downloads | Grabo (formerly Media Downloader) | [HTML](disenar-apps/referencias/grabo/ejemplo.html) |
-| [toma](disenar-apps/referencias/toma/guia.md) | Dark cinema, lime, wide Unbounded, square corners | Video, film, media | Media Downloader (brand proposal B) | [HTML](disenar-apps/referencias/toma/ejemplo.html) |
-| [luces](disenar-apps/referencias/luces/guia.md) | Dark platform, three judging lights, huge condensed type | Sport, events, live status | Monad (brand proposal A) | [HTML](disenar-apps/referencias/luces/ejemplo.html) |
-| [discos](disenar-apps/referencias/discos/guia.md) | Red, blue and yellow with a fixed value, wide Archivo, one bar | Quantities, gyms, stock | Monad (brand proposal B) | [HTML](disenar-apps/referencias/discos/ejemplo.html) |
-| [arcos](disenar-apps/referencias/arcos/guia.md) | Forest green, pink, Bitter, arches that grow from the ground | Progress, health, habits | Monad (brand proposal C) | [HTML](disenar-apps/referencias/arcos/ejemplo.html) |
-| [barra](disenar-apps/referencias/barra/guia.md) | Burgundy and coral, wide letters cut by a bending bar | Wordmark brands, sport, posters | Monad (brand proposal D) | [HTML](disenar-apps/referencias/barra/ejemplo.html) |
-| [cerradura](disenar-apps/referencias/cerradura/guia.md) | Graphite and one amber light, a plate with a person cut out | Access, front desks, security without blue | Rostra Pro (before its Llave brand) | [HTML](disenar-apps/referencias/cerradura/ejemplo.html) |
-| [paso](disenar-apps/referencias/paso/guia.md) | Volt yellow surfaces, ink, condensed capitals, square corners | Gyms, turnstiles, posters | Rostra Pro (brand proposal B) | [HTML](disenar-apps/referencias/paso/ejemplo.html) |
-| [renglon](disenar-apps/referencias/renglon/guia.md) | Light paper, Azeret Mono, a highlighter behind the text | Documents, transcripts, notes | YouTube2MD (brand proposal A) | [HTML](disenar-apps/referencias/renglon/ejemplo.html) |
-| [almohadilla](disenar-apps/referencias/almohadilla/guia.md) | Night and fuchsia, the # as heading and hashtag | Social to text, extensions, creators | YouTube2MD | [HTML](disenar-apps/referencias/almohadilla/ejemplo.html) |
-| [llave](disenar-apps/referencias/llave/guia.md) | Black, steel and white light with no colour of its own; the photo brings it | Access, identity, serious products with faces | Rostra Pro | [HTML](disenar-apps/referencias/llave/ejemplo.html) |
-| [brazo](disenar-apps/referencias/brazo/guia.md) | Night green, one part lit in green, very wide Anybody | Entrances, live status, logistics | Rostra Pro (2026 brand proposal B) | [HTML](disenar-apps/referencias/brazo/ejemplo.html) |
-| [caucho](disenar-apps/referencias/caucho/guia.md) | Flat pink, plum, lowercase Gabarito, everything round | Local gyms, friendly apps, community | Rostra Pro (2026 brand proposal C) | [HTML](disenar-apps/referencias/caucho/ejemplo.html) |
-| [cursor](disenar-apps/referencias/cursor/guia.md) | Aubergine and one concave mint shape on a vertical axis | Voice, writing, night-time tools | Alvuelo (brand proposal A) | [HTML](disenar-apps/referencias/cursor/ejemplo.html) |
-| [comillas](disenar-apps/referencias/comillas/guia.md) | Red cover, two quote marks that are wings, Gabarito and a white card that rises | Voice, messaging, desktop apps | Alvuelo | [HTML](disenar-apps/referencias/comillas/ejemplo.html) |
-| [tecla](disenar-apps/referencias/tecla/guia.md) | Paper, charcoal and yellow; everything is a key that sinks | Shortcuts, utilities, panels with few actions | Alvuelo (brand proposal C) | [HTML](disenar-apps/referencias/tecla/ejemplo.html) |
+| [tira](diseno/disenar-apps/referencias/tira/guia.md) | Light, quiet, one object from the trade | Retail, everyday apps | A till app for shops | [HTML](diseno/disenar-apps/referencias/tira/ejemplo.html) |
+| [monolito](diseno/disenar-apps/referencias/monolito/guia.md) | Cold black, one cobalt accent, Geist | Dashboards, SaaS, sport | Monad | [HTML](diseno/disenar-apps/referencias/monolito/ejemplo.html) |
+| [obsidiana](diseno/disenar-apps/referencias/obsidiana/guia.md) | Graphite, matte gold, a line-drawn symbol | Access, security, luxury | Jano Gate | [HTML](diseno/disenar-apps/referencias/obsidiana/ejemplo.html) |
+| [editorial](diseno/disenar-apps/referencias/editorial/guia.md) | Wide capitals, flat blocks | Utilities, extensions | Media Downloader | [HTML](diseno/disenar-apps/referencias/editorial/ejemplo.html) |
+| [abisal](diseno/disenar-apps/referencias/abisal/guia.md) | Deep blue, serif with italics, glass | Reading, notes, AI | YouTube2MD (before its 2026 rebrand) | [HTML](diseno/disenar-apps/referencias/abisal/ejemplo.html) |
+| [suizo](diseno/disenar-apps/referencias/suizo/guia.md) | White, small mono type, a single red | Portfolios, studios | eyvercv | [HTML](diseno/disenar-apps/referencias/suizo/ejemplo.html) |
+| [grabo](diseno/disenar-apps/referencias/grabo/guia.md) | White, one orange slotted dot, lowercase Bricolage | Consumer tools, downloads | Grabo (formerly Media Downloader) | [HTML](diseno/disenar-apps/referencias/grabo/ejemplo.html) |
+| [toma](diseno/disenar-apps/referencias/toma/guia.md) | Dark cinema, lime, wide Unbounded, square corners | Video, film, media | Media Downloader (brand proposal B) | [HTML](diseno/disenar-apps/referencias/toma/ejemplo.html) |
+| [luces](diseno/disenar-apps/referencias/luces/guia.md) | Dark platform, three judging lights, huge condensed type | Sport, events, live status | Monad (brand proposal A) | [HTML](diseno/disenar-apps/referencias/luces/ejemplo.html) |
+| [discos](diseno/disenar-apps/referencias/discos/guia.md) | Red, blue and yellow with a fixed value, wide Archivo, one bar | Quantities, gyms, stock | Monad (brand proposal B) | [HTML](diseno/disenar-apps/referencias/discos/ejemplo.html) |
+| [arcos](diseno/disenar-apps/referencias/arcos/guia.md) | Forest green, pink, Bitter, arches that grow from the ground | Progress, health, habits | Monad (brand proposal C) | [HTML](diseno/disenar-apps/referencias/arcos/ejemplo.html) |
+| [barra](diseno/disenar-apps/referencias/barra/guia.md) | Burgundy and coral, wide letters cut by a bending bar | Wordmark brands, sport, posters | Monad (brand proposal D) | [HTML](diseno/disenar-apps/referencias/barra/ejemplo.html) |
+| [cerradura](diseno/disenar-apps/referencias/cerradura/guia.md) | Graphite and one amber light, a plate with a person cut out | Access, front desks, security without blue | Rostra Pro (before its Llave brand) | [HTML](diseno/disenar-apps/referencias/cerradura/ejemplo.html) |
+| [paso](diseno/disenar-apps/referencias/paso/guia.md) | Volt yellow surfaces, ink, condensed capitals, square corners | Gyms, turnstiles, posters | Rostra Pro (brand proposal B) | [HTML](diseno/disenar-apps/referencias/paso/ejemplo.html) |
+| [renglon](diseno/disenar-apps/referencias/renglon/guia.md) | Light paper, Azeret Mono, a highlighter behind the text | Documents, transcripts, notes | YouTube2MD (brand proposal A) | [HTML](diseno/disenar-apps/referencias/renglon/ejemplo.html) |
+| [almohadilla](diseno/disenar-apps/referencias/almohadilla/guia.md) | Night and fuchsia, the # as heading and hashtag | Social to text, extensions, creators | YouTube2MD | [HTML](diseno/disenar-apps/referencias/almohadilla/ejemplo.html) |
+| [llave](diseno/disenar-apps/referencias/llave/guia.md) | Black, steel and white light with no colour of its own; the photo brings it | Access, identity, serious products with faces | Rostra Pro | [HTML](diseno/disenar-apps/referencias/llave/ejemplo.html) |
+| [brazo](diseno/disenar-apps/referencias/brazo/guia.md) | Night green, one part lit in green, very wide Anybody | Entrances, live status, logistics | Rostra Pro (2026 brand proposal B) | [HTML](diseno/disenar-apps/referencias/brazo/ejemplo.html) |
+| [caucho](diseno/disenar-apps/referencias/caucho/guia.md) | Flat pink, plum, lowercase Gabarito, everything round | Local gyms, friendly apps, community | Rostra Pro (2026 brand proposal C) | [HTML](diseno/disenar-apps/referencias/caucho/ejemplo.html) |
+| [cursor](diseno/disenar-apps/referencias/cursor/guia.md) | Aubergine and one concave mint shape on a vertical axis | Voice, writing, night-time tools | Alvuelo (brand proposal A) | [HTML](diseno/disenar-apps/referencias/cursor/ejemplo.html) |
+| [comillas](diseno/disenar-apps/referencias/comillas/guia.md) | Red cover, two quote marks that are wings, Gabarito and a white card that rises | Voice, messaging, desktop apps | Alvuelo | [HTML](diseno/disenar-apps/referencias/comillas/ejemplo.html) |
+| [tecla](diseno/disenar-apps/referencias/tecla/guia.md) | Paper, charcoal and yellow; everything is a key that sinks | Shortcuts, utilities, panels with few actions | Alvuelo (brand proposal C) | [HTML](diseno/disenar-apps/referencias/tecla/ejemplo.html) |
 
 ### Video
 
@@ -73,7 +76,6 @@ The twenty-two styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has 
 | [`voces`](voces/SKILL.md) | Voiceover or dialogue with ElevenLabs from a single script file: checks timings, generates takes, confirms they say what was written and delivers the track with subtitles. Spends no credits without `--gasta` |
 | [`reanimate`](reanimate/SKILL.md) | Measures and rebuilds animations from a website or a video of any length, then compares the clone frame by frame. Reads the code with REA and writes down what it [learns](reanimate/aprendido.md). Verifies native-window recordings with measured frame timing. |
 | [`real-sfx`](real-sfx/SKILL.md) | Places real recorded sound effects on the exact frame of a video (HyperFrames, screen recordings, any MP4), mixes them and scores the result |
-| [`liquid-glass`](liquid-glass/SKILL.md) | Glass that bends what is behind it, for navigation bars, buttons and cards on the web |
 | [`earshot`](earshot/SKILL.md) | Listens to a render and says whether the sounds land in sync and what to fix; it can also make missing sounds in code |
 | [`sonidos`](sonidos/README.md) | Sound effects for those two, with the license and credit line of every file |
 
@@ -116,6 +118,10 @@ The twenty-two styles live in [`disenar-apps`](disenar-apps/SKILL.md). Each has 
 | Skill | What it does |
 |---|---|
 | [`memoria`](memoria/SKILL.md) | Keeps errors, decisions and patterns in an Obsidian vault, as linked 3-line notes. Each note records which AI last edited it, and [AGENTS.md](memoria/AGENTS.md) tells Codex, Antigravity, Gemini and others how to read and change the vault and use these skills |
+| [`ingenieria`](ingenieria/SKILL.md) | Debugging, tests first, plans, review, handoff and Rust. It sums up the best of superpowers and Matt Pocock's skills |
+| [`seguridad`](seguridad/SKILL.md) | A security pass over your own code and which tool to open for each case, evaluating an AI included |
+| [`biblioteca`](biblioteca/SKILL.md) | An index of about 640 third-party skills that take no context: Claude searches the topic and opens just one. `bajar.py` downloads them, each repository pinned to a commit |
+| [`Explore`](agents/Explore.md) | A subagent that searches many files with Haiku and returns only the conclusion. It goes in `~/.claude/agents/`; with `"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"` in `env` of `settings.json`, the others use Sonnet |
 | [`tareas`](tareas/SKILL.md) | Prepares coursework in Word, Excel or PDF from the instructions in a folder |
 | [`descargar`](descargar/SKILL.md) | Downloads videos, audio, photos or files from one or several links |
 | [`organizar-favoritos`](organizar-favoritos/SKILL.md) | Sorts your GitHub stars into five lists by what they are for; when a new category shows up, it merges two similar lists and creates it |
@@ -139,7 +145,9 @@ mkdir -p ~/.claude/skills && cp -R claude-skills/*/ ~/.claude/skills/ && rm -rf 
 
 This replaces skills with the same name. For just one, copy its folder into `~/.claude/skills/`. Then:
 
-- **`diseno-apple`**: download Apple's pages with `node ~/.claude/skills/diseno-apple/scripts/pull-hig.mjs`. They are not here because the text belongs to Apple. The skill works without them, but cites from memory and says so.
+- **If you already had them**: delete `disenar-apps`, `diseno-apple` and `liquid-glass` from `~/.claude/skills/`; they now live inside `diseno`.
+- **`biblioteca`**: `python -I ~/.claude/skills/biblioteca/bajar.py` (about 24 MB). `ingenieria` and `seguridad` link to it; without it, their summaries still work.
+- **`diseno-apple`**: download Apple's pages with `node ~/.claude/skills/diseno/diseno-apple/scripts/pull-hig.mjs`. They are not here because the text belongs to Apple. The skill works without them, but cites from memory and says so.
 - **`memoria`**: replace `<RUTA DE TU BÓVEDA>` in its `SKILL.md` with your vault path. To load the index at the start of every session, add this to `~/.claude/settings.json`: `"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": "cat \"<VAULT>/_indice.md\""}]}]}`.
 - **[`CLAUDE.md`](CLAUDE.md)**: my global rules. Copy the parts you want into `~/.claude/CLAUDE.md`.
 - **`descargar`**: needs `python -m pip install --user yt-dlp gallery-dl` and ffmpeg.
@@ -149,7 +157,7 @@ This replaces skills with the same name. For just one, copy its folder into `~/.
 - **`voces`**: needs Node 22+, ffmpeg and your key in the `ELEVENLABS_API_KEY` variable. Never write it in a file.
 - **`reanimate`**: needs Node 24.2+, Chrome and ffmpeg. Once: `cd ~/.claude/skills/reanimate/scripts && npm run preparar`.
 
-Some skills point to others I use but did not write. They are optional and not copied here: [impeccable](https://github.com/pbakaus/impeccable), [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [Emil Kowalski](https://github.com/emilkowalski/skills), [Meng To](https://github.com/MengTo/Skills).
+`diseno` links three guides by others that are not copied here: [impeccable](https://github.com/pbakaus/impeccable), [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) and [Meng To](https://github.com/MengTo/Skills) (in a `mengto` folder). They are optional: copy each into `~/.claude/skills/diseno/` and rename its `SKILL.md` to `GUIA.md`.
 
 ## How to use them
 
@@ -157,10 +165,13 @@ Claude picks them up from what you ask. You can also call one by name with `/`.
 
 | If you write | It uses |
 |---|---|
-| "Build an app to book courts" | `disenar-apps`, plus the style that fits best |
+| "Build an app to book courts" | `diseno`, plus the style that fits best |
 | "Make this desktop app and publish it" | `lanzar-app`, which calls the others |
-| "Redesign it like Jano" | `disenar-apps`, obsidiana |
-| "Review this screen against Apple's guidelines" | `diseno-apple` |
+| "Redesign it like Jano" | `diseno`, obsidiana |
+| "Review this screen against Apple's guidelines" | `diseno/diseno-apple` |
+| "This animation jumps when I click fast" | `animaciones` |
+| "I don't know why it fails" | `ingenieria` |
+| "Is this safe to publish?" | `seguridad` |
 | "Make a video of my app" | `videos` |
 | "Make a loop of the theme switch" | `videos`, monitor style |
 | "Make a video like this one", with the MP4 attached | `videos`: measures it, saves the style and applies it |
@@ -186,14 +197,18 @@ node videos/render.mjs video.html final.mp4 --lang en --poster final.webp --at 2
 
 | Folder | Author | License |
 |---|---|---|
-| `diseno-apple` | [Peilin Wu](https://github.com/dickwu/apple-design-skill), with `web-motion.md` by eyvercv | MIT, see [LICENSE](diseno-apple/LICENSE) and [NOTICE](diseno-apple/NOTICE.md) |
+| `diseno/diseno-apple` | [Peilin Wu](https://github.com/dickwu/apple-design-skill), with `web-motion.md` by eyvercv | MIT, see [LICENSE](diseno/diseno-apple/LICENSE) and [NOTICE](diseno/diseno-apple/NOTICE.md) |
+| `animaciones` and several `diseno` guides | [Emil Kowalski](https://github.com/emilkowalski/skills); only names and links change. The entry page is by eyvercv | MIT, in each folder |
+| `diseno/scroll-craft` | [Nate Herk](https://github.com/nateherkai/scroll-craft) | MIT, see [LICENSE](diseno/scroll-craft/LICENSE) |
+| `ingenieria` | Summary by eyvercv of [superpowers](https://github.com/obra/superpowers) and [Matt Pocock](https://github.com/mattpocock/skills); `write-swift` by Emil Kowalski | MIT |
+| `biblioteca/INDICE.md` | Each author's descriptions, see [sources](biblioteca/PROCEDENCIA.md) | Each repository's own |
 | `marca` | Fatih Aydost, with `creative-direction.md`, `perception.md`, `fuentes.md`, `proyecto-completo.md` and `icon_audit.py` by eyvercv, and cards adapted from [Skill Me](https://github.com/SkillMedev/brand-visual-identity) | MIT, see [LICENSE](marca/LICENSE) and [notices](marca/THIRD_PARTY_NOTICES.md) |
 | `reanimate` | [Niaz Morshed](https://github.com/NiazMorshed2007/reanimate), adapted and extended by eyvercv | MIT, see [LICENSE](reanimate/LICENSE) and [NOTICE](reanimate/NOTICE.md) |
 | `real-sfx` | [Clipwing](https://github.com/Clipwing/skills) | Scripts MIT, as stated in its [README](real-sfx/README.md); bundled uisfx: code MIT, sounds CC0 |
 | `videos/edicion/limpieza` | [Nate Herk](https://github.com/nateherkai/herk-edit-kit) | MIT, see [LICENSE](videos/licencias/herk-edit-kit-MIT.txt) |
 | `videos/continuidad.md` | eyvercv, with ideas adapted from [hyperframes](https://github.com/heygen-com/hyperframes), video-shotcraft and herk-edit-kit | Apache 2.0 and MIT, see [licences](videos/licencias) |
-| `disenar-apps/scroll.md` | Adapted by eyvercv from scroll-craft | MIT, see [LICENSE](disenar-apps/licencias/scroll-craft-MIT.txt) |
-| `liquid-glass` | [tombanaszek1-sketch](https://github.com/tombanaszek1-sketch/liquid-glass-skill) | MIT, see [LICENSE](liquid-glass/LICENSE) |
+| `diseno/disenar-apps/scroll.md` | Adapted by eyvercv from scroll-craft | MIT, see [LICENSE](diseno/disenar-apps/licencias/scroll-craft-MIT.txt) |
+| `diseno/liquid-glass` | [tombanaszek1-sketch](https://github.com/tombanaszek1-sketch/liquid-glass-skill) | MIT, see [LICENSE](diseno/liquid-glass/LICENSE) |
 | `earshot` | [Leon Lin](https://github.com/Leonxlnx/earshot) | MIT, see [LICENSE](earshot/LICENSE) |
 | `sonidos` | Kenney, Openverse authors, earshot | Per file: CC0, CC BY, CC BY-NC or CC BY-SA, see [sonidos](sonidos/README.md). Not covered by the MIT license |
 | `videos/avanzado` | Adapted from the `saas-animation` v2 skill by eyvercv | Published with the author's permission. Not covered by the MIT license |

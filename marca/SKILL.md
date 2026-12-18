@@ -178,4 +178,4 @@ For complete brand documentation (all logo forms, icons, illustrations, patterns
 
 ## See also
 
-If installed: `disenar-apps` applies the chosen set to a whole app; `ui-ux-pro-max` (third-party) has searchable palettes and font pairings by product type, as starting points only: the measurements here still decide.
+If installed: `diseno` applies the chosen set to a whole app; its `ui-ux-pro-max` guide (third-party) has searchable palettes and font pairings by product type, as starting points only: the measurements here still decide.

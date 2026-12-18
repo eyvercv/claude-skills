@@ -20,7 +20,7 @@ Skill `videos`. Una película de 20-25 s por idioma y tres bucles de 4-6 s (uso,
 
 ## Web
 
-Una página en `docs/`, GitHub Pages desde `main`. Barra de navegación con `liquid-glass`, claro y oscuro, móvil, dirección limpia, `og.png` de 1200×630 y botón que baja siempre la última versión (`releases/latest/download/<archivo>`).
+Una página en `docs/`, GitHub Pages desde `main`. Barra de navegación con `liquid-glass` (en la skill `diseno`), claro y oscuro, móvil, dirección limpia, `og.png` de 1200×630 y botón que baja siempre la última versión (`releases/latest/download/<archivo>`).
 Si el portfolio está en un dominio propio, la web del proyecto tapa esa ruta: el estudio del portfolio va en `/proyectos/<app>/`.
 
 ## Portfolio y perfil

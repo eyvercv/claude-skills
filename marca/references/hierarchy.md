@@ -2,7 +2,7 @@
 
 Reading order of one view: hero, card, poster, slide, app screen. Read when a layout "feels flat" or "everything competes",
 and before showing a board, kit page or site preview. Adapted from Skill Me (MIT, `THIRD_PARTY_NOTICES.md`). `[practice]`
-A whole app's redesign belongs to `disenar-apps`; the type scale is in `type.md`.
+A whole app's redesign belongs to `diseno`; the type scale is in `type.md`.
 
 1. **One focal point per view.** Ask "if they see one thing, which?" If the user cannot say, that is the problem to fix
    first. Two equally important things = two views.

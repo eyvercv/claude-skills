@@ -92,4 +92,4 @@ Nivel y qué se clonó, archivos y cómo disparar el movimiento, tabla corta de 
 
 ## Ver también
 
-Si están instaladas (son de terceros), para llevar lo medido a producción: `animate` y `choreograph` (código), `animation-performance` (si pierde cuadros), `interrupt-ui` (si se corta a mitad), `mengto` (shaders y 3D).
+Para llevar lo medido a producción: `animaciones` (código, cuadros perdidos, cortes a mitad) y `diseno` → `mengto` (shaders y 3D).

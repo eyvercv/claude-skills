@@ -48,13 +48,14 @@ Todo vive en archivos de texto que cualquier herramienta puede leer:
 |---|---|---|
 | Instrucciones globales | `~/.claude/CLAUDE.md` | `github.com/eyvercv/claude-skills` (`CLAUDE.md`) |
 | Skills | `~/.claude/skills/<nombre>/SKILL.md`, con sus `references/` y `scripts/` | la misma, una carpeta por skill |
-| Agentes | `~/.claude/agents/*.md` (si existen) | — |
+| Agentes | `~/.claude/agents/*.md` | la misma, en `agents/` |
 | Ajustes y hooks | `~/.claude/settings.json` | solo la parte sin secretos |
 
 **Cómo usar una skill:**
 1. Mira la línea `description:` de cada `SKILL.md` para saber cuál toca a tu tarea. Nadie debería tener que nombrártela.
 2. Lee ese `SKILL.md` entero y síguelo. Abre sus `references/` solo cuando el propio archivo lo indique.
 3. Ejecuta sus scripts con las rutas de la propia skill.
+4. `diseno`, `animaciones`, `ingenieria` y `seguridad` son páginas cortas con una tabla: abre solo la `GUIA.md` que toque, no todas. `biblioteca` se busca con Grep en su `INDICE.md`.
 
 **Por herramienta:**
 - **Codex (CLI o app):** lee `AGENTS.md`. Usa las skills en formato `SKILL.md` desde `~/.codex/skills/`. Para compartirlas sin copiarlas, enlaza cada carpeta:

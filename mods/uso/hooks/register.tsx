@@ -1,10 +1,12 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { Usage } from '../types'
+import type { Session, Usage } from '../types'
 
 const EMPTY: Usage = { fiveHour: null, week: null, month: null, fiveHourAt: null, weekAt: null, monthAt: null }
 const usage = atom({ plugin: 'uso', key: 'usage' } as const, EMPTY)
+const NONE: Session = { model: '', effort: '', total: 0, cached: 0, context: 0, compactAt: null, isCompactSet: false, cacheExpiresAt: null }
+const session = atom({ plugin: 'uso', key: 'session' } as const, NONE)
 const URL = 'https://api.anthropic.com/api/oauth/usage'
 const MONTH_EVERY_MS = 5 * 60_000
 // A bit wider than ponytail's "Review Audit Board Details [-]" (33 columns).
@@ -61,6 +63,40 @@ export const bar = (p: number, width: number) => {
 export const label = (p: number) => `${Math.round(p)}%`.padStart(4)
 const tone = (p: number) => (p >= 90 ? 'error' : p >= 70 ? 'warning' : 'success')
 
+// 950, 12k, 1,4M.
+export const short = (n: number) =>
+  n < 1000 ? String(n) : n < 999_500 ? `${Math.round(n / 1000)}k` : `${(n / 1e6).toFixed(1).replace('.', ',')}M`
+
+// One line of advice: the first thing that would save the most tokens right now.
+export function advice(s: Session, fiveHour: number | null, now: number): { text: string; tone?: 'warning' | 'error' } {
+  const full = s.compactAt ? (100 * s.context) / s.compactAt : 0
+  if (full >= 85) return { text: 'contexto casi lleno: /compact, o /clear si cambias de tema', tone: 'error' }
+  if (fiveHour !== null && fiveHour >= 90) return { text: 'límite de 5 h casi agotado: deja lo pesado para después', tone: 'error' }
+  if (/^(high|xhigh|max)$/.test(s.effort)) return { text: 'esfuerzo alto: /effort medium basta para casi todo', tone: 'warning' }
+  if (full >= 60) return { text: 'si cambias de tema, /clear', tone: 'warning' }
+  if (s.cacheExpiresAt !== null && s.cacheExpiresAt < now && s.context > 50_000)
+    return { text: 'caché vencida: si es otro tema, /clear antes de seguir', tone: 'warning' }
+  return { text: 'todo en orden' }
+}
+
+// Model, context and the configured auto-compaction window; a local estimate, no request is sent.
+async function measure($: EngineInterface) {
+  const [model, u] = await Promise.all([$.session.model(), $.session.usage({ breakdown: 'summary' })])
+  const b = u.context.breakdown
+  await update($, session, s => ({
+    ...NONE,
+    ...s,
+    model: b?.modelLabel ?? model,
+    context: u.context.tokens ?? 0,
+    compactAt: b?.isAutoCompactEnabled ? b.rawMaxTokens : null,
+    isCompactSet: b?.autocompactSource === 'settings' || b?.autocompactSource === 'env',
+    cacheExpiresAt: u.promptCache?.expiresAt ?? null,
+  }))
+}
+
+// shortcut: one small entry per session is never deleted; prune by date if the store grows.
+const tokensKey = async ($: EngineInterface) => `tokens:${await $.session.id()}`
+
 let lastFetch = 0
 
 async function refresh($: EngineInterface) {
@@ -78,6 +114,10 @@ export const register: Register = on => {
     // Last known values first, so a new session shows bars right away.
     const saved = (await $.store.get('usage')) as Usage | undefined
     if (saved) await update($, usage, () => ({ ...EMPTY, ...saved }))
+    // A resumed session goes on from its own count; a new one (or /clear) starts at zero.
+    const past = (await $.store.get(await tokensKey($))) as Pick<Session, 'total' | 'cached'> | undefined
+    await update($, session, s => ({ ...NONE, ...s, total: past?.total ?? 0, cached: past?.cached ?? 0 }))
+    void measure($).catch(() => undefined)
     void refresh($)
     // The countdowns move with the clock alone: one redraw a minute, nothing fetched.
     $.clock.every(60_000, () => $.ui.invalidate('ui.render'))
@@ -98,9 +138,56 @@ export const register: Register = on => {
       }))
       await $.store.set('usage', { ...(await read($, usage)) })
     }
+    void measure($).catch(() => undefined)
     void refresh($)
     return next(e)
   })
+
+  // Every model request, the subagents' too. Counting never breaks the answer.
+  on('turn.step', async function* ($, e, next) {
+    const r = yield* next(e)
+    const t = r.usage
+    if (t) {
+      try {
+        const cached = t.cache_read_input_tokens
+        const all = cached + t.input_tokens + t.output_tokens + t.cache_creation_input_tokens
+        const s = await update($, session, s => ({
+          ...NONE,
+          ...s,
+          total: (s.total ?? 0) + all,
+          cached: (s.cached ?? 0) + cached,
+          effort: e.agentId === undefined ? String(e.effort ?? '') : s.effort,
+        }))
+        await $.store.set(await tokensKey($), { total: s.total, cached: s.cached })
+      } catch {}
+    }
+    return r
+  })
+
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.props.hasSurvey) return next(e)
+    const below = await next(e).catch(() => undefined)
+    const s = { ...NONE, ...(await read($, session)) }
+    if (s.model === '') return below ?? next(e)
+    const tip = advice(s, (await read($, usage)).fiveHour, await $.clock.now())
+    const full = s.compactAt ? (100 * s.context) / s.compactAt : null
+    const { Box, Text } = $.ui.resolve(e)
+    const row = (
+      <Text key="uso-session" wrap="truncate-end">
+        <Text bold>{s.model}</Text>
+        {s.effort ? <Text dimColor> {s.effort}</Text> : null}
+        <Text dimColor>{'  ctx '}</Text>
+        <Text color={full === null ? undefined : tone(full)}>{short(s.context)}</Text>
+        {full === null ? <Text dimColor> · autocompact no</Text> : <Text dimColor> de {short(s.compactAt!)} ({Math.round(full)}%) · autocompact {s.isCompactSet ? short(s.compactAt!) : 'auto'}</Text>}
+        <Text dimColor>{'  sesión '}</Text>
+        <Text>{short(s.total)}</Text>
+        {s.total > 0 ? <Text dimColor> ({Math.round((100 * s.cached) / s.total)}% caché)</Text> : null}
+        <Text color={tip.tone} dimColor={!tip.tone}>{'  → '}{tip.text}</Text>
+      </Text>
+    )
+    // ponytail's row shares this slot: keep it, under ours.
+    return <Box flexDirection="column">{row}{below}</Box>
+  }).catch(($, e, next) => next(e))
 
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
     const u = await read($, usage)

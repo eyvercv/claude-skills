@@ -46,6 +46,14 @@ export function when(iso: string): string {
   return `${two(d.getDate())}/${two(d.getMonth() + 1)} ${two(d.getHours())}:${two(d.getMinutes())}`
 }
 
+// Time left until `iso`: minutes under an hour, hours under a day, else days.
+export function left(iso: string, now: number): string {
+  const m = Math.max(0, Math.ceil((Date.parse(iso) - now) / 60_000))
+  if (m < 60) return `${m}m`
+  const h = Math.floor(m / 60)
+  return h < 24 ? `${h}h` : `${Math.floor(h / 24)}d`
+}
+
 export const bar = (p: number, width: number) => {
   const n = Math.max(0, Math.min(width, Math.round((p / 100) * width)))
   return '█'.repeat(n) + '░'.repeat(width - n)
@@ -71,6 +79,8 @@ export const register: Register = on => {
     const saved = (await $.store.get('usage')) as Usage | undefined
     if (saved) await update($, usage, () => ({ ...EMPTY, ...saved }))
     void refresh($)
+    // The countdowns move with the clock alone: one redraw a minute, nothing fetched.
+    $.clock.every(60_000, () => $.ui.invalidate('ui.render'))
     return next(e)
   })
 
@@ -94,9 +104,11 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'BesidePrompt' }, async ($, e, next) => {
     const u = await read($, usage)
+    const now = await $.clock.now()
+    const tag = (at: string | null | undefined, fallback: string) => (at ? left(at, now) : fallback).padStart(3)
     const rows: [string, number, string | null | undefined][] = []
-    if (u.fiveHour !== null) rows.push(['5h', u.fiveHour, u.fiveHourAt])
-    if (u.week !== null) rows.push(['sem', u.week, u.weekAt])
+    if (u.fiveHour !== null) rows.push([tag(u.fiveHourAt, '5h'), u.fiveHour, u.fiveHourAt])
+    if (u.week !== null) rows.push([tag(u.weekAt, 'sem'), u.week, u.weekAt])
     if (u.month !== null) rows.push(['mes', u.month, u.monthAt])
     const cols = e.props.floatColumns
     void $.store.set('cols', cols)

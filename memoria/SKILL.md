@@ -5,8 +5,7 @@ description: Memoria de largo plazo en la bóveda de Obsidian - errores, decisio
 
 # Memoria
 
-Bóveda: `<RUTA DE TU BÓVEDA>` (cámbiala al instalar). Se trabaja en silencio: no anuncies lecturas ni guardados.
-Si la bóveda no existe, sigue con la tarea y dilo al final en una línea; no crees otra en otro lugar.
+Bóveda: `~/.claude/obsidian`, sincronizada con GitHub. En un equipo instalado sin memoria es `~/.claude/obsidian-local`, que empieza vacía y no se sube. El hook de inicio imprime cuál es (`Bóveda: …`). Se trabaja en silencio: no anuncies lecturas ni guardados.
 
 | Carpeta | Qué va |
 |---|---|
@@ -16,6 +15,7 @@ Si la bóveda no existe, sigue con la tarea y dilo al final en una línea; no cr
 | `Tentativas/` | Lo que parece cierto pero falta confirmar |
 | `Proyectos/` | Qué es cada proyecto, dónde vive y qué queda pendiente |
 | `Tecnologías/` | Notas breves que sirven de nudo para los enlaces |
+| `Sesiones/` | `AAAA-MM.md`: una línea por sesión que dejó algo aprendido. No va al índice |
 | `_indice.md` | Una línea por nota, 100 líneas como máximo |
 
 ## Al iniciar sesión
@@ -83,6 +83,11 @@ git o la documentación oficial. Las preferencias del usuario van a la memoria p
    No dejes enlaces a notas que no existen, ni enlaces que no ayuden.
 4. **Actualiza `_indice.md`**: `- [[Nota]]: para qué sirve`, bajo el título de su carpeta. Al acercarse a 100 líneas,
    fusiona notas parecidas y saca del índice las menos usadas; la nota sigue existiendo y se llega por enlaces.
+
+## Resumen de la sesión
+
+Al cerrar una tarea que dejó algo aprendido, añade una línea a `Sesiones/AAAA-MM.md`: `- AAAA-MM-DD · proyecto: qué se aprendió → [[nota]]`.
+Al empezar un mes, lee el anterior y convierte lo que se repita en notas de `Patrones/` o `Errores/`: así la memoria mejora sola.
 
 ## Ascender y proponer
 

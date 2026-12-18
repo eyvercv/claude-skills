@@ -1,6 +1,6 @@
 # Memoria en Obsidian
 
-- El índice `<RUTA DE TU BÓVEDA>\_indice.md` se carga solo al iniciar (hook `SessionStart`); si no aparece, léelo. Sin que te lo pidan, abre las notas que toquen la tarea y mantén al día las de `Proyectos/`.
+- La bóveda vive en `~/.claude/obsidian` (en un equipo instalado sin memoria, `~/.claude/obsidian-local`, que no se sube). Su índice se carga solo al iniciar (hook `SessionStart`); si no aparece, léelo. Sin que te lo pidan, abre las notas que toquen la tarea y mantén al día las de `Proyectos/`.
 - Al resolver algo no obvio, reutilizable y verificado, guárdalo con el skill `memoria`, sin avisar. Nunca secretos ni conversaciones.
 - Si hay duda, va a `Tentativas/`; con 2 o más observaciones pasa a `Patrones/` o `Errores/`.
 - Si algo se repite 3 veces o más, propón un skill o subagente, sin crearlo.
@@ -9,7 +9,8 @@
 
 - Cada vez que se cree o cambie una skill o una configuración global de Claude (este archivo, agentes, comandos), súbela a `github.com/eyvercv/claude-skills` sin volver a preguntar: copia a `tu copia del repositorio`, actualiza su fila en `README.md` y `README-ES.md`, commit y push como `eyvercv`.
 - Antes de subir, revisa la copia: sin claves, tokens, correos, nombre real ni rutas personales; sin `synced/` ni los textos de Apple (`diseno/diseno-apple/references/hig/`). De `settings.json` sube solo lo que no tenga secretos.
-- `~/.claude` se respalda solo en el repositorio **privado** `eyvercv/.claude`: los hooks `Stop` y `SessionEnd` ejecutan `hooks/sincronizar.sh`. Todo cambio en `.claude` llega ahí sin hacer nada; si el hook avisa de un fallo, arréglalo. Lo que no deba subir se deja fuera en su `.gitignore`.
+- `~/.claude`, bóveda incluida, se sincroniza en ambos sentidos con el repositorio **privado** `eyvercv/.claude` mediante `hooks/sincronizar.sh`: baja al iniciar (`SessionStart`) y sube al terminar (`Stop`, `SessionEnd`). Cada commit empieza por el modelo del equipo, guardado en `~/.claude/dispositivo`. Si dos equipos chocan, gana el local y la otra versión queda en `~/.claude/conflictos/`: únela y bórrala. Si el hook avisa de un fallo, arréglalo. Lo que no deba subir se deja fuera en su `.gitignore`.
+- En otro equipo, una línea de `instalar/` en `eyvercv/claude-skills` instala Claude Code y esta configuración (`basico`, `completo` o `todo`). Lo que quede por hacer a mano va a `~/.claude/pendiente.txt` y sale al iniciar: díselo al usuario.
 - El repositorio es público. El material ajeno se sube solo si su licencia lo permite, con su licencia y crédito; si no, se queda fuera y se avisa.
 
 # Control de versiones

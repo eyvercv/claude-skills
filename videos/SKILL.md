@@ -1,6 +1,6 @@
 ---
 name: videos
-description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de veintisiete estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar también para el banner animado del inicio de un README (PNG animado por idioma). Usar con "start motion design", "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, loop de interfaz, "haz un video como este", rehacer uno tras un cambio de marca, animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música, ritmo ("se siente lento"), transiciones entre escenas, tipografía cinética, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
+description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de treinta y un estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar también para el banner animado del inicio de un README (PNG animado por idioma). Usar con "start motion design", "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, loop de interfaz, "haz un video como este", rehacer uno tras un cambio de marca, animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música, ritmo ("se siente lento"), transiciones entre escenas, tipografía cinética, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
 ---
 
 # Videos
@@ -79,6 +79,10 @@ Anuncios para redes, de 10 a 60 s, con su ejemplo:
 | [aura](estilos/aura.md) | Fondo casi blanco, palabras que se enfocan una a una y la interfaz con un halo de color que gira | Función de IA o SaaS, lanzamiento con tono de keynote, video de README |
 | [encargo](estilos/encargo.md) | Una mascota que va de encargo en encargo, cada uno un mundo con su color, unidos por latigazos de cámara | Agente o asistente de IA que hace cosas por el usuario |
 | [pedestal](estilos/pedestal.md) | Cada forma se vuelve la siguiente y el producto acaba en un pedestal negro, una cualidad por ángulo | Hardware o producto de gama alta con cifras cortas |
+| [punto](estilos/punto.md) | Anuncio tipo Apple: un punto de color sobre negro que es el punto final, el símbolo y el logo | Marca con un símbolo simple, tono keynote |
+| [forma](estilos/forma.md) | Escultura 3D de láminas sobre gris de estudio y un prompt que se escribe y la transforma | IA, sonido o herramienta creativa que convierte una entrada en algo |
+| [corchete](estilos/corchete.md) | Frases finas «{ entre llaves }», degradados borrosos, cielo en trama y fotos en abanico 3D | IA creativa, moda, fotografía |
+| [escritorio](estilos/escritorio.md) | Reel vertical: portátil en un escritorio a oscuras, la interfaz es la única luz, titular fijo arriba | Demo rápida o «hecho con IA» en redes |
 
 Piezas cortas, en bucle y sin guion, para redes, portfolio o cabecera:
 
@@ -96,7 +100,10 @@ Para estos diecinueve, copia su archivo de `ejemplos/` en lugar de la plantilla 
 | Contexto | Primero | También | Formato | Voz |
 |---|---|---|---|---|
 | Anuncio pagado en redes, que enganche en 1 s | cápsula | bloque, estela | 9:16 o 4:5, 10-20 s | Sin voz o una frase |
-| Lanzamiento de una app | eclipse | aura, foco | 16:9 y 9:16, 15-30 s | Sin voz |
+| Lanzamiento de una app | eclipse | aura, foco, punto | 16:9 y 9:16, 15-30 s | Sin voz |
+| Anuncio de marca tipo Apple, «comercial con motion por código» | punto | forma, pedestal | 16:9, 20-30 s | Música |
+| Producto de IA o de voz que transforma una entrada | forma | aura, corchete | 16:9, 20-30 s | Música |
+| Reel de demo «hecho con IA» | escritorio | muestra | 9:16, 10-15 s | Música |
 | Agente de IA que compra, paga o actúa solo | encargo | estela, aura | 16:9, 25-40 s | Sin voz |
 | Función nueva de IA o SaaS | aura | estela, macro | 16:9 y 9:16, 15-30 s | Sin voz |
 | Demo de SaaS o panel | monolito | macro, aura | 16:9, 25-40 s | Opcional |
@@ -115,6 +122,10 @@ Para estos diecinueve, copia su archivo de `ejemplos/` en lugar de la plantilla 
 | Conocimiento, lectura | abisal | relato | 16:9, 20-40 s | Opcional |
 
 **Si el usuario no elige** en el catálogo, vale lo que devuelve `elegir.mjs`; sin catálogo, escoge con esta tabla y dilo en una línea, sin preguntar; después ajusta a la marca que ya tiene.
+
+**Variedad, siempre.** Nunca el mismo estilo, el mismo formato ni la misma canción para todos los proyectos. Antes de elegir,
+mira [estilos/USADOS.md](estilos/USADOS.md): si el estilo ya lo usa otro proyecto del mismo portfolio, toma el de la columna «También» o
+crea una variante, y anota ahí el nuevo. Cambia también la estructura (orden de escenas, claro u oscuro, duración), no solo los colores.
 Los colores, la letra y el objeto son siempre los del proyecto; del estilo se toman el ritmo y los gestos. Con solo un tema,
 sin proyecto, busca qué tiene de propio ese mundo y saca de ahí el objeto, la paleta y las palabras.
 
@@ -167,9 +178,26 @@ con `PYTHONUTF8=1`. Si falta algo, dilo antes de empezar.
 8. **Revisa el MP4 final** con `analizar.mjs`, que muestra lo que de verdad quedó, y con
    `python cinetic/scripts/tempo.py out.mp4 --out ritmo.json --tail 1.2`: mira los tramos que marca y, si ya se entendieron, córtalos o
    mete otra consecuencia; si son una pausa a propósito, déjalos. Di qué comprobaste: los cuadros no son la reproducción.
-9. **Sonido, con la imagen ya aprobada.** Guarda el master silencioso. Si hay mezcla, usa eventos con nombres estables para que un cambio de ritmo desplace también las señales. La página expone `window.EVENTS` (`[{ name, t }]`) hecho con los mismos tiempos;
+9. **Música por mood.** Todo video lleva al menos una canción, o una mezcla de varias si la emoción cambia (por ejemplo tensión → hype
+   en el giro). Las canciones están en `~\Sonidos\canciones`, con el mood en el nombre (`[Hype] Título.mp3`):
+   `node edicion/canciones.mjs elegir <Mood> <proyecto>` da la menos usada de ese mood y la anota, para no repetir; `moods` y `listar` muestran
+   el catálogo (⚠ = sin mood: escúchala con earshot `describe` y ponle uno con `mood <archivo> <Mood>`); `agregar <ruta> <Mood>` suma una nueva
+   y `actualizar` relee la carpeta si se copian canciones a mano. El catálogo guarda la energía por segundo: busca el salto más grande para que
+   caiga en el giro del video. Moods: Chill, Cinematic, Dark - Intense, Epic, Hype, Motivational, Mysterious - Ambient, Playful, Sad, Suspense.
+   `node edicion/banda.mjs banda.json` arma los tramos con fundido cruzado y los efectos en su segundo, normaliza a -14 LUFS en dos pasadas y lo une
+   al video (ejemplos: `banda-es.json` junto a los videos de Tamiz y Talvoz). Efectos listos: `~\Sonidos\gumroad-harrisonniap\sfx-essentials`
+   (Woosh, Cinematic Impact, Metallic Riser, Reverse Crash, Mac Typing, Mouse Click, Ding, clics de cámara) y las bibliotecas de `real-sfx`.
+   Revisa con earshot `timeline` que el cambio de emoción y los cortes coincidan, y que ningún tramo quede más de 6 LU por debajo del resto.
+   Son canciones comerciales: solo para los videos propios del usuario; nunca se suben al repositorio público de skills.
+10. **Sonido, con la imagen ya aprobada.** Guarda el master silencioso. Si hay mezcla, usa eventos con nombres estables para que un cambio de ritmo desplace también las señales. La página expone `window.EVENTS` (`[{ name, t }]`) hecho con los mismos tiempos;
    `node render.mjs video.html eventos.json --eventos` lo saca y `mix.py` coloca cada efecto en su momento. Con voz o música, la mezcla final es de `edicion/mezclar.mjs`, que comprueba niveles. No puedes oírla: dilo.
-10. **Notas**: copia la página antes de cada ronda, aplica todas y guarda una versión nueva sin borrar las del usuario.
+11. **Notas**: copia la página antes de cada ronda, aplica todas y guarda una versión nueva sin borrar las del usuario.
+
+## Recursos de encuadre (Gumroad, @harrisonniap, gratis)
+
+En `~\Sonidos\gumroad-harrisonniap\`: `frame-overlays` (30 marcos: película dañada, negro, binoculares, cerradura, polaroid),
+`safe-zone` (zonas seguras de Instagram y TikTok para 9:16), `composition-guides` (tercios, proporción áurea, líneas guía, simetría),
+`cinematic-fonts.pdf` (fuentes y el truco: tracking -1 y sombra suave) y `sfx-essentials`. Uso personal; no se suben al repositorio público.
 
 ## Banner animado de README
 

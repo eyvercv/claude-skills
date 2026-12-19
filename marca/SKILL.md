@@ -42,6 +42,10 @@ being asked:
 4. **Save every set as a style**, chosen or not: one folder per set in `disenar-apps/referencias/<name>/` following that
    skill's §4 (guide, example, capture), so later projects can reuse it. Mark in its `guia.md` which project it came
    from and whether it was the one picked.
+5. **Update the catalogue**: `node catalogo/generar.mjs` rebuilds `catalogo/datos.js` (Muestrario, `catalogo/index.html`)
+   from every saved style. A brand shown only in an artifact goes into `catalogo/extra.json` (same fields, `url` = the
+   artifact link). Before drawing, filter the catalogue by sector to avoid repeating an idea; for SaaS components read
+   `diseno/sistemas-saas/GUIA.md` instead of reopening AgenticUI or fish.audio.
 
 ## 0c. One part, or the parts around the logo
 

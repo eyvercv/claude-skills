@@ -23,6 +23,7 @@ Esta página decide; el detalle está en la guía de cada fila. **Abre solo la g
 | Todos los estados de un botón o control (cargando, error, confirmar, mantener…) | [estados](estados/GUIA.md) |
 | Escribir el gusto antes de diseñar (nunca, números, referencias), paletas de 3 colores y 1 letra | [gusto](gusto/GUIA.md) |
 | Detalles de un componente: estados, foco, origen de un menú, arrastre | [emil-design-eng](emil-design-eng/GUIA.md) |
+| Medidas de un sistema SaaS de referencia (AgenticUI, fish.audio): búsqueda, tarjetas, modales, tablas, chats con IA | [sistemas-saas](sistemas-saas/GUIA.md) |
 | Elegir librería para un diálogo, menú, hoja, tabla o gráfica | [pick-ui-library](pick-ui-library/GUIA.md) |
 | Avisos (toasts) con Sonner | [ask-sonner](ask-sonner/GUIA.md) |
 | Ver varias versiones distintas antes de decidir | [prototype](prototype/GUIA.md) |

@@ -45,10 +45,12 @@ Basta con esto para un cambio pequeño, sin abrir nada más.
 8. Móvil (390) y escritorio (1280) son dos composiciones. Nada se sale del ancho.
 9. Evita lo que delata a una IA: degradado morado, todo centrado, tres tarjetas iguales con icono, una etiqueta encima de cada título, emojis como iconos.
 10. Rutas limpias, sin `.html` ni `#`.
+11. **Ningún control con el aspecto del navegador**: ni `<select>` abierto, ni `confirm()`, `alert()` o `prompt()`. El `<select>` queda oculto como dato y encima va un botón `combobox` con su `listbox` de la marca; las confirmaciones, en `<dialog>`. Búscalos con grep antes de entregar.
+12. La pantalla de trabajo de una app (estudio, editor, panel) cabe entera sin desplazar la página: columnas en escritorio, pestañas en móvil. Solo se desplazan por dentro los textos largos y las listas.
 
 ## Antes de entregar
 
-Mira capturas reales en móvil y escritorio, en claro y oscuro. Prueba un texto muy largo y una lista vacía, recorre con el teclado y revisa la consola. Di qué comprobaste y qué no.
+Mira capturas reales en móvil y escritorio, en claro y oscuro. Prueba un texto muy largo y una lista vacía, recorre con el teclado y revisa la consola. Abre cada menú y cada confirmación y míralos en captura. Mide el alto a 1280×600 y 390×664 con todos los estados llenos. Di qué comprobaste y qué no.
 
 ## Procedencia
 

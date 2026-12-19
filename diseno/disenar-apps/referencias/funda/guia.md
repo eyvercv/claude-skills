@@ -1,6 +1,6 @@
 # Funda
 
-**Referencia:** propuesta de marca A («Funda») para la app de música de descargas (diciembre de 2026). Pendiente de elección.
+**Referencia:** propuesta de marca A («Funda») para la app de música de descargas (diciembre de 2026). Elegida: es la marca de Funda (funda-musica.web.app).
 
 **Idea:** Cada canción sale de la app como un archivo propio dentro de su funda: la funda cuadrada con una esquina doblada de archivo y el disco que asoma hacen el símbolo, la letra Onest y un solo azul cobalto sobre papel.
 

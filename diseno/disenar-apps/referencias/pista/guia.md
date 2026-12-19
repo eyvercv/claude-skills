@@ -1,6 +1,6 @@
 # Pista
 
-**Referencia:** propuesta de marca C («Pista») para la app de música de descargas (diciembre de 2026). Pendiente de elección.
+**Referencia:** propuesta de marca C («Pista») para la app de música de descargas (diciembre de 2026). No elegida: ganó Funda.
 
 **Idea:** Rapidez de herramienta: solo el nombre en una grotesca condensada y pesada, en mayúsculas, con lima sobre negro, como la etiqueta de un archivo que ya está listo.
 

@@ -1,6 +1,6 @@
 # Coro
 
-**Referencia:** propuesta de marca B («Coro») para la app de música de descargas (diciembre de 2026). Pendiente de elección.
+**Referencia:** propuesta de marca B («Coro») para la app de música de descargas (diciembre de 2026). No elegida: ganó Funda.
 
 **Idea:** La letra sincronizada es la pantalla propia de la app: tres renglones redondeados y el del medio encendido en coral, el verso que se canta ahora, hacen el símbolo; la letra Funnel y el coral sobre noche salen del mismo karaoke.
 

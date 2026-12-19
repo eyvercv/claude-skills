@@ -12,6 +12,7 @@ Esta página decide; el detalle está en la guía de cada fila. **Abre solo la g
 | Tarea | Guía |
 |---|---|
 | Crear o rediseñar una app, web, panel o landing; elegir o guardar un estilo propio | [disenar-apps](disenar-apps/GUIA.md) (**por defecto**) |
+| Decidir qué mostrar y cómo ordenarlo, o revisar una pantalla con los 52 principios (Fitts, Hick, Gestalt, Tesler…) | [principios](principios/GUIA.md): lee la sección que toque o la revisión del final |
 | Criticar, auditar o dar el último pulido; hacerlo más atrevido o más sobrio; textos de interfaz; crear `DESIGN.md` | [impeccable](impeccable/GUIA.md): lee solo la referencia de su tabla de órdenes |
 | Interfaz iOS o macOS, revisión contra las guías de Apple, «estilo Apple» | [diseno-apple](diseno-apple/GUIA.md) |
 | Principios de Apple llevados a la web: materiales, profundidad, letra | [apple-design](apple-design/GUIA.md) |
@@ -47,11 +48,12 @@ Basta con esto para un cambio pequeño, sin abrir nada más.
 10. Rutas limpias, sin `.html` ni `#`.
 11. **Ningún control con el aspecto del navegador**: ni `<select>` abierto, ni `confirm()`, `alert()` o `prompt()`. El `<select>` queda oculto como dato y encima va un botón `combobox` con su `listbox` de la marca; las confirmaciones, en `<dialog>`. Búscalos con grep antes de entregar.
 12. La pantalla de trabajo de una app (estudio, editor, panel) cabe entera sin desplazar la página: columnas en escritorio, pestañas en móvil. Solo se desplazan por dentro los textos largos y las listas.
+13. **Principios antes que gusto**: lo principal, más grande, cerca y contrastado (Pareto, Fitts); pocas opciones a la vista y el resto a un paso (Hick, divulgación progresiva); respuesta en menos de 400 ms o señal inmediata (Doherty); todo se deshace (tolerancia); la complejidad la carga el sistema (Tesler). Revisión completa en [principios](principios/GUIA.md).
 
 ## Antes de entregar
 
-Mira capturas reales en móvil y escritorio, en claro y oscuro. Prueba un texto muy largo y una lista vacía, recorre con el teclado y revisa la consola. Abre cada menú y cada confirmación y míralos en captura. Mide el alto a 1280×600 y 390×664 con todos los estados llenos. Di qué comprobaste y qué no.
+Mira capturas reales en móvil y escritorio, en claro y oscuro. Prueba un texto muy largo y una lista vacía, recorre con el teclado y revisa la consola. Pasa la revisión rápida de [principios](principios/GUIA.md). Abre cada menú y cada confirmación y míralos en captura. Mide el alto a 1280×600 y 390×664 con todos los estados llenos. Di qué comprobaste y qué no.
 
 ## Procedencia
 
-`disenar-apps` es propio. Las demás guías conservan su autor y su licencia en su carpeta: Emil Kowalski (MIT), Meng To (MIT), impeccable (Apache 2.0), ui-ux-pro-max (MIT), apple-design-skill (MIT), scroll-craft (MIT) y liquid-glass (MIT). Cuando una guía nombre otra como `/animate` o `pick-ui-library`, búscala aquí o en `animaciones`.
+`disenar-apps` es propio. `principios` es un resumen propio de [52 Design Principles](https://rpdc.xiaohongshu.com/52-design-principles) de RPDC, sin copiar su texto. Las demás guías conservan su autor y su licencia en su carpeta: Emil Kowalski (MIT), Meng To (MIT), impeccable (Apache 2.0), ui-ux-pro-max (MIT), apple-design-skill (MIT), scroll-craft (MIT) y liquid-glass (MIT). Cuando una guía nombre otra como `/animate` o `pick-ui-library`, búscala aquí o en `animaciones`.

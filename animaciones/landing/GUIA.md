@@ -17,6 +17,6 @@ Doce piezas que una landing suele necesitar, con valores de partida. Cada una en
 | Nosotros contra ellos | Filas que aparecen cada ~450 ms, marca y cruz |
 | Llamada final | Botón que confirma con éxito y confeti con semilla fija (reproducible) |
 
-Animaciones sueltas en canvas (para un portfolio o un video): un solo HTML, `draw(ctx, t)` en un espacio fijo, 2 s de movimiento y 1 s quieto para que el bucle respire. Si va a video, usa el `render(t)` de `videos`.
+Animaciones sueltas en canvas (portfolio, redes, plano de un video): plantilla y catálogo de 50 en [canvas](canvas.md).
 
 Fuente: «Landing Page Motion Pack» y «50 Claude animations» de [Upscale Creative Club](https://upscalecreativeclub.com/guides), resumidos con palabras propias. Nunca cifras ni reseñas inventadas: si faltan, se dice que son de ejemplo.

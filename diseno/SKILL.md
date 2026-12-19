@@ -20,6 +20,8 @@ Esta página decide; el detalle está en la guía de cada fila. **Abre solo la g
 | Paleta, pareja de letras, tipo de gráfica o reglas para un sector o framework | [ui-ux-pro-max](ui-ux-pro-max/GUIA.md): consulta con su buscador, no lo leas entero |
 | Página que se cuenta al bajar | Resumen en [scroll.md](disenar-apps/scroll.md); producción completa en [scroll-craft](scroll-craft/GUIA.md) |
 | Efecto 3D, shader, partículas, ilustración o juego en el navegador | [mengto](mengto/GUIA.md): busca con Grep en `mengto/INDICE.md` (301 recetas) |
+| Todos los estados de un botón o control (cargando, error, confirmar, mantener…) | [estados](estados/GUIA.md) |
+| Escribir el gusto antes de diseñar (nunca, números, referencias), paletas de 3 colores y 1 letra | [gusto](gusto/GUIA.md) |
 | Detalles de un componente: estados, foco, origen de un menú, arrastre | [emil-design-eng](emil-design-eng/GUIA.md) |
 | Elegir librería para un diálogo, menú, hoja, tabla o gráfica | [pick-ui-library](pick-ui-library/GUIA.md) |
 | Avisos (toasts) con Sonner | [ask-sonner](ask-sonner/GUIA.md) |
@@ -56,4 +58,4 @@ Mira capturas reales en móvil y escritorio, en claro y oscuro. Prueba un texto 
 
 ## Procedencia
 
-`disenar-apps` es propio. `principios` es un resumen propio de [52 Design Principles](https://rpdc.xiaohongshu.com/52-design-principles) de RPDC, sin copiar su texto. Las demás guías conservan su autor y su licencia en su carpeta: Emil Kowalski (MIT), Meng To (MIT), impeccable (Apache 2.0), ui-ux-pro-max (MIT), apple-design-skill (MIT), scroll-craft (MIT) y liquid-glass (MIT). Cuando una guía nombre otra como `/animate` o `pick-ui-library`, búscala aquí o en `animaciones`.
+`disenar-apps` es propio. `estados` y `gusto` resumen con palabras propias guías de Upscale Creative Club. `principios` es un resumen propio de [52 Design Principles](https://rpdc.xiaohongshu.com/52-design-principles) de RPDC, sin copiar su texto. Las demás guías conservan su autor y su licencia en su carpeta: Emil Kowalski (MIT), Meng To (MIT), impeccable (Apache 2.0), ui-ux-pro-max (MIT), apple-design-skill (MIT), scroll-craft (MIT) y liquid-glass (MIT). Cuando una guía nombre otra como `/animate` o `pick-ui-library`, búscala aquí o en `animaciones`.

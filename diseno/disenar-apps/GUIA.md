@@ -66,6 +66,7 @@ Los ejemplos resuelven el mismo encargo (una app para reservar canchas) para pod
 1. **La idea en una frase**: qué objeto o gesto del mundo del producto será la firma (un recibo que se imprime, un aro, un arco). Una sola.
 2. **Tokens**: 4-6 colores con contraste medido en claro y oscuro, una familia tipográfica servida con la app, la escala de espacio.
 3. **Pantallas reales**: móvil y escritorio son dos composiciones, no una estirada.
+4. **App entera, en este orden**: brief (pregunta antes de suponer; 3 objetivos medibles) → flujo en esquemas numerados (el valor antes del registro, los permisos al final) → tres aspectos distintos con su lista de siempre y nunca → sistema (tokens, escala, rejilla de 4, piezas con sus [estados](../estados/GUIA.md)) → un flujo a la vez, con sus estados difíciles, y un solo botón principal por pantalla.
 
 ### Direcciones
 

@@ -22,6 +22,7 @@ Resumen de las guías de Emil Kowalski, con el detalle en cada carpeta. Para una
 | Dónde falta movimiento | [find-animation-opportunities](find-animation-opportunities/GUIA.md) |
 | Sobra movimiento | [remove-animations](remove-animations/GUIA.md) |
 | Cómo se llama un efecto | [animation-vocabulary](animation-vocabulary/GUIA.md): búscalo con Grep |
+| Movimiento de una landing: hero, cifras, bento, precios, antes y después | [landing](landing/GUIA.md) |
 | Efecto con scroll, 3D o shader | `diseno` → `mengto` o `scroll-craft` |
 
 ## Las decisiones, en orden

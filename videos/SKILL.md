@@ -32,7 +32,7 @@ Si ya existe un HTML de Motion Design, reutilízalo. El render también acepta `
 | `analizar.mjs` | Mide un video de referencia: duración, cortes, ritmo (segundos por escena y duración de cada transición), paleta, hojas de contactos |
 | `navegador.mjs` | Chrome sin ventana; sirve también para capturar la app |
 | `avanzado/` | 3D, personajes, Blender, sonido y video grabado. Se abre solo si el video lo pide. Adaptado de la skill `saas-animation` v2, publicado con permiso de su autor; no entra en la licencia MIT |
-| `edicion/` | Montaje de planos ([montaje](edicion/montaje.md)), limpieza de silencios y errores al hablar ([limpieza](edicion/limpieza.md)), música por bloques ([musica](edicion/musica.md)), y mezcla, control y métricas ([entrega](edicion/entrega.md)) con `mezclar.mjs` |
+| `edicion/` | Montaje de planos ([montaje](edicion/montaje.md)), limpieza de silencios y errores al hablar ([limpieza](edicion/limpieza.md)), música por bloques ([musica](edicion/musica.md)), y mezcla, control y métricas ([entrega](edicion/entrega.md)) con `mezclar.mjs`; ganchos, reel a cámara y lanzamiento en cinco tiempos ([reel](edicion/reel.md)), efectos sobre una persona grabada y gradación ([efectos](edicion/efectos.md)), y cómo pedir planos a un modelo de video ([video-ia](edicion/video-ia.md)) |
 | `cinetic/` | Dirección de lanzamientos, ocho efectos entre escenas, medidor de ritmo, música con licencia y revisión del MP4 ([LEEME](cinetic/LEEME.md)), y [42 películas de ejemplo](cinetic/peliculas.md) por lo que enseñan. De Leonxlnx, MIT |
 | `continuidad.md` | Cómo se unen las escenas: dirección, velocidad en el corte, cursor, ritmo, un solo mundo para explicar |
 | `estilos/` | Un archivo por estilo: cuándo usarlo, valores, tiempos y cómo lograrlo |
@@ -222,7 +222,7 @@ al video. GitHub no reproduce MP4 dentro de un README: enlaza el póster al arch
 | 125 fichas de planos de producto, plantilla Remotion | `../biblioteca/video-shotcraft/references/shots/` |
 | Uniones entre escenas con la velocidad igualada, subtítulos encima, cursor grande | `../biblioteca/hyperframes/internas/` (`cut-the-curve`, `seam-craft`, `captions-overlay`, `oversized-cursor`) |
 | Proyecto hecho con HyperFrames o Remotion, diapositivas en vivo | `../biblioteca/hyperframes/skills/` |
-| Persona hablando a cámara: cortar silencios y errores, reel con ritmo | `edicion/limpieza.md`; más en `../biblioteca/herk-edit-kit/skills/` |
+| Persona hablando a cámara: cortar silencios y errores, reel con ritmo | `edicion/limpieza.md`, `edicion/reel.md`, `edicion/efectos.md`; más en `../biblioteca/herk-edit-kit/skills/` |
 | Dirigir una película con planos generados por IA | `../biblioteca/openfilm/skills/film` (programa: `npx openfilm`) |
 | Ideas y prompts de videos hechos con Opus 5.5 | `../biblioteca/videos-opus/README.md` |
 

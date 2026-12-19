@@ -56,6 +56,7 @@ skip §1–§5. §6 always applies.
 | Icons | `icons.md` | after the pick: the stroke comes from the mark and the type |
 | "It looks flat", reading order | `hierarchy.md` | on any page before showing it |
 | Brief for a designer or studio | `discovery-brief.md`, Route B | instead of the sets |
+| Human truth, big idea, pitch deck, LinkedIn kit, AI product photos | `piezas.md` | any time; the deck after the identity |
 
 In a whole brand, offer voice and icons in one line after the kit; do not add them unasked.
 

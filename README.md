@@ -41,7 +41,7 @@ A skill is a folder with a `SKILL.md`: instructions Claude reads only when the t
 
 ### Styles
 
-The twenty-five styles live in [`disenar-apps`](diseno/disenar-apps/GUIA.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
+The twenty-nine styles live in [`disenar-apps`](diseno/disenar-apps/GUIA.md). Each has a guide (colors, type, layout, motion, what to avoid), an example that opens in the browser and a screenshot of the real project.
 
 | Style | You know it by | For | Reference | Example |
 |---|---|---|---|---|
@@ -67,6 +67,10 @@ The twenty-five styles live in [`disenar-apps`](diseno/disenar-apps/GUIA.md). Ea
 | [cursor](diseno/disenar-apps/referencias/cursor/guia.md) | Aubergine and one concave mint shape on a vertical axis | Voice, writing, night-time tools | Alvuelo (brand proposal A) | [HTML](diseno/disenar-apps/referencias/cursor/ejemplo.html) |
 | [comillas](diseno/disenar-apps/referencias/comillas/guia.md) | Red cover, two quote marks that are wings, Gabarito and a white card that rises | Voice, messaging, desktop apps | Alvuelo | [HTML](diseno/disenar-apps/referencias/comillas/ejemplo.html) |
 | [tecla](diseno/disenar-apps/referencias/tecla/guia.md) | Paper, charcoal and yellow; everything is a key that sinks | Shortcuts, utilities, panels with few actions | Alvuelo (brand proposal C) | [HTML](diseno/disenar-apps/referencias/tecla/ejemplo.html) |
+| [vocales](diseno/disenar-apps/referencias/vocales/guia.md) | Cobalt and pink, a mouth that shapes each vowel, Bowlby One | Voice, creators, posters | Talvoz (redesign proposal) | [Capture](diseno/disenar-apps/referencias/vocales/ejemplo.webp) |
+| [timbre](diseno/disenar-apps/referencias/timbre/guia.md) | Salmon and petrol, stamps with rosettes drawn from the sound, Gloock | Narration, archives, certificates | Talvoz (redesign proposal) | [Capture](diseno/disenar-apps/referencias/timbre/ejemplo.webp) |
+| [silabas](diseno/disenar-apps/referencias/silabas/guia.md) | White and five meaningful colors, one block per syllable | Text and audio, languages, education | Talvoz (redesign proposal) | [Capture](diseno/disenar-apps/referencias/silabas/ejemplo.webp) |
+| [cabina](diseno/disenar-apps/referencias/cabina/guia.md) | Red acoustic foam that lights up, an “Al aire” sign | Audio, podcasts, night work | Talvoz (redesign proposal) | [Capture](diseno/disenar-apps/referencias/cabina/ejemplo.webp) |
 
 ### Video
 

@@ -1,6 +1,6 @@
 ---
 name: disenar-apps
-description: Crea y rediseña apps y webs con acabado premium (espaciado, jerarquía, movimiento, portada comercial, acceso) en uno de veinticinco estilos - tira (claro tipo Apple), monolito (negro y cobalto, como Monad), obsidiana (negro y dorado), editorial (turquesa), abisal (azul y vidrio), suizo (blanco y rojo, como el portfolio), grabo (blanco y naranja), toma (oscuro y lima), luces, discos, arcos (verde y rosa), barra (borgoña), cerradura (grafito y ámbar), paso (voltio), renglón (papel y resaltador), almohadilla (noche y fucsia, como YouTube2MD), llave (acero, como Rostra Pro), brazo (noche y verde), caucho (rosa), cursor (berenjena y menta), comillas (rojo, como Alvuelo) y tecla (amarillo). Usar SIEMPRE que se cree una app, web, panel o landing nueva, se pida que algo se vea más premium, profesional, comercial o animado, una página que se cuente al hacer scroll, el usuario nombre un estilo o diga "como Monad" o "como mi portfolio", y para guardar un estilo nuevo.
+description: Crea y rediseña apps y webs con acabado premium (espaciado, jerarquía, movimiento, portada comercial, acceso) en uno de veintinueve estilos - tira (claro tipo Apple), monolito (negro y cobalto, como Monad), obsidiana (negro y dorado), editorial (turquesa), abisal (azul y vidrio), suizo (blanco y rojo, como el portfolio), grabo (blanco y naranja), toma (oscuro y lima), luces, discos, arcos (verde y rosa), barra (borgoña), cerradura (grafito y ámbar), paso (voltio), renglón (papel y resaltador), almohadilla (noche y fucsia, como YouTube2MD), llave (acero, como Rostra Pro), brazo (noche y verde), caucho (rosa), cursor (berenjena y menta), comillas (rojo, como Alvuelo), tecla (amarillo), vocales (cobalto y rosa), timbre (salmón, sellos), silabas (bloques de color) y cabina (espuma roja). Usar SIEMPRE que se cree una app, web, panel o landing nueva, se pida que algo se vea más premium, profesional, comercial o animado, una página que se cuente al hacer scroll, el usuario nombre un estilo o diga "como Monad" o "como mi portfolio", y para guardar un estilo nuevo.
 ---
 
 # Diseñar apps
@@ -46,6 +46,10 @@ Elige **uno**. Si el usuario lo nombró, es ese; si no, decide por el producto y
 | aspa | Amarillo `#FFC61A` y una tinta `#1B1608`, Krona One ancha; tres barras que giran | Gimnasio, acceso, carteles que se ven de lejos | [guía](referencias/aspa/guia.md) |
 | ronda | Verde campo `#0C3B34`, un punto menta `#5BE3A8`, Geologica; anillo en tramos | Reconocimiento, progreso, acceso tranquilo | [guía](referencias/ronda/guia.md) |
 | hoja | Lila `#CDBBFA` y ciruela `#28124F`, Outfit; una puerta entreabierta | Acceso amable fuera del gimnasio: oficinas, clubes | [guía](referencias/hoja/guia.md) |
+| vocales | Cobalto `#2B3BF0` y rosa `#FF9EC4`, Bowlby One; una boca que dice las vocales | Voz, creadores, carteles | [guía](referencias/vocales/guia.md) |
+| timbre | Salmón `#F9C9B6` y petróleo `#043F45`, Gloock; sellos con rosetas hechas con datos | Narración, archivo, privacidad, certificados | [guía](referencias/timbre/guia.md) |
+| silabas | Blanco, tinta y cinco colores con significado, Familjen Grotesk; bloques de sílabas | Edición de texto y audio, idiomas, educación | [guía](referencias/silabas/guia.md) |
+| cabina | Oscuro `#16070A` y piloto `#FF5546`, Red Hat Display; pared de espuma que se enciende | Audio, pódcast, trabajo nocturno | [guía](referencias/cabina/guia.md) |
 
 1. Lee `referencias/<estilo>/guia.md` entera: colores, letra, composición, movimiento y lo que no se hace.
 2. Parte de `referencias/<estilo>/ejemplo.html`: copia sus variables y sus piezas, no su contenido.

@@ -41,7 +41,7 @@ Una skill es una carpeta con un `SKILL.md`: instrucciones que Claude lee solo cu
 
 ### Estilos
 
-Los veinticinco estilos viven en [`disenar-apps`](diseno/disenar-apps/GUIA.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
+Los veintinueve estilos viven en [`disenar-apps`](diseno/disenar-apps/GUIA.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
 
 | Estilo | Se reconoce por | Para | Referencia | Ejemplo |
 |---|---|---|---|---|
@@ -67,6 +67,10 @@ Los veinticinco estilos viven en [`disenar-apps`](diseno/disenar-apps/GUIA.md). 
 | [cursor](diseno/disenar-apps/referencias/cursor/guia.md) | Berenjena y una forma cóncava en menta sobre un eje vertical | Voz, escritura, herramientas nocturnas | Alvuelo (propuesta de marca A) | [HTML](diseno/disenar-apps/referencias/cursor/ejemplo.html) |
 | [comillas](diseno/disenar-apps/referencias/comillas/guia.md) | Portada roja, dos comillas que son alas, Gabarito y una tarjeta blanca que sube | Voz, mensajes, apps de escritorio | Alvuelo | [HTML](diseno/disenar-apps/referencias/comillas/ejemplo.html) |
 | [tecla](diseno/disenar-apps/referencias/tecla/guia.md) | Papel, carbón y amarillo; todo es una tecla que se hunde | Atajos, utilidades, paneles con pocas acciones | Alvuelo (propuesta de marca C) | [HTML](diseno/disenar-apps/referencias/tecla/ejemplo.html) |
+| [vocales](diseno/disenar-apps/referencias/vocales/guia.md) | Cobalto y rosa, una boca que dice cada vocal, Bowlby One | Voz, creadores, carteles | Talvoz (propuesta de rediseño) | [Captura](diseno/disenar-apps/referencias/vocales/ejemplo.webp) |
+| [timbre](diseno/disenar-apps/referencias/timbre/guia.md) | Salmón y petróleo, sellos con rosetas hechas con el sonido, Gloock | Narración, archivo, certificados | Talvoz (propuesta de rediseño) | [Captura](diseno/disenar-apps/referencias/timbre/ejemplo.webp) |
+| [silabas](diseno/disenar-apps/referencias/silabas/guia.md) | Blanco y cinco colores con significado, un bloque por sílaba | Texto y audio, idiomas, educación | Talvoz (propuesta de rediseño) | [Captura](diseno/disenar-apps/referencias/silabas/ejemplo.webp) |
+| [cabina](diseno/disenar-apps/referencias/cabina/guia.md) | Espuma acústica roja que se enciende, letrero «Al aire» | Audio, pódcast, trabajo nocturno | Talvoz (propuesta de rediseño) | [Captura](diseno/disenar-apps/referencias/cabina/ejemplo.webp) |
 
 ### Video
 

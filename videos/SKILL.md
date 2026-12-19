@@ -16,7 +16,15 @@ detente y pregunta solo eso, en una frase; mientras tanto puedes adelantar conce
 - Si pidió el video sin voz, o es un bucle sin guion (monitor, galería, cambio de tema), no preguntes: declara «sin voz» en una línea.
 - Con voz, sigue con la skill `voces`: las dos llenan el mismo `guion.json`, y ella hace casting, tomas y subtítulos.
 
-**3. Límites.** El porqué de la campaña, la oferta y la identidad son de `marca`; quién habla y cómo, de `voces`. Aquí, todo lo que
+**3. Estilo: lo elige el usuario en el catálogo.** Si va a editar o crear un video y no nombró estilo, abre el catálogo (si existe `catalogo/`) y sigue
+con el guion mientras elige: `node catalogo/elegir.mjs --tarea "<qué video>" --tipo <anuncio|lanzamiento|voz|tutorial|explicar|demo|camara|historia|marca|producto|portfolio> [--emocion <calma|energia|humor|lujo|confianza|asombro|cercania|nostalgia|urgencia>]`
+en segundo plano, y dile en una línea que el catálogo está abierto. Imprime una línea JSON al elegir o a los 5 minutos (`--minutos`):
+`tipo` `estilo` (un id) o `mezcla` (tres ids: ritmo y cortes, transiciones, letra y color, de la misma emoción); `origen`
+`usuario`, `azar` (pulsó «Elige tú») o `ninguno` (no eligió: sale un estilo al azar que encaja con el tipo, o una mezcla).
+Usa `guias` y di en una línea qué salió. Sin navegador o si el usuario dice que elijas tú: `node catalogo/elegir.mjs --azar --tipo X`.
+Cada estilo nuevo entra también en `catalogo/datos.js` con su clip de 6 s en `catalogo/pv/` (480 px, CRF 31, sin audio) y se pasa `node catalogo/elegir.mjs --prueba`.
+
+**4. Límites.** El porqué de la campaña, la oferta y la identidad son de `marca`; quién habla y cómo, de `voces`. Aquí, todo lo que
 se ve, la música y la mezcla. Un proyecto que necesita las tres sigue [proyecto-completo](../marca/references/proyecto-completo.md).
 
 ## Motion
@@ -36,6 +44,7 @@ Si ya existe un HTML de Motion Design, reutilízalo. El render también acepta `
 | `cinetic/` | Dirección de lanzamientos, ocho efectos entre escenas, medidor de ritmo, música con licencia y revisión del MP4 ([LEEME](cinetic/LEEME.md)), y [42 películas de ejemplo](cinetic/peliculas.md) por lo que enseñan. De Leonxlnx, MIT |
 | `continuidad.md` | Cómo se unen las escenas: dirección, velocidad en el corte, cursor, ritmo, un solo mundo para explicar |
 | `estilos/` | Un archivo por estilo: cuándo usarlo, valores, tiempos y cómo lograrlo |
+| `catalogo/` | El catálogo de estilos con preview, filtros por tipo y emoción, mezclas y el selector `elegir.mjs` (privado: no se sube a claude-skills) |
 | `ejemplos/` | Videos completos y listos para adaptar: diecinueve HTML, cada uno con su MP4 y su captura |
 
 ## Elegir estilo
@@ -105,7 +114,7 @@ Para estos diecinueve, copia su archivo de `ejemplos/` en lugar de la plantilla 
 | Utilidad, extensión, código abierto | editorial | muestra | 16:9, 15-30 s | Sin voz |
 | Conocimiento, lectura | abisal | relato | 16:9, 20-40 s | Opcional |
 
-**Si el usuario no elige**, escoge tú con esta tabla y dilo en una línea, sin preguntar; después ajusta a la marca que ya tiene.
+**Si el usuario no elige** en el catálogo, vale lo que devuelve `elegir.mjs`; sin catálogo, escoge con esta tabla y dilo en una línea, sin preguntar; después ajusta a la marca que ya tiene.
 Los colores, la letra y el objeto son siempre los del proyecto; del estilo se toman el ritmo y los gestos. Con solo un tema,
 sin proyecto, busca qué tiene de propio ese mundo y saca de ahí el objeto, la paleta y las palabras.
 

@@ -185,9 +185,15 @@ con `PYTHONUTF8=1`. Si falta algo, dilo antes de empezar.
    y `actualizar` relee la carpeta si se copian canciones a mano. El catálogo guarda la energía por segundo: busca el salto más grande para que
    caiga en el giro del video. Moods: Chill, Cinematic, Dark - Intense, Epic, Hype, Motivational, Mysterious - Ambient, Playful, Sad, Suspense.
    `node edicion/banda.mjs banda.json` arma los tramos con fundido cruzado y los efectos en su segundo, normaliza a -14 LUFS en dos pasadas y lo une
-   al video (ejemplos: `banda-es.json` junto a los videos de Tamiz y Talvoz). Efectos listos: `~\Sonidos\gumroad-harrisonniap\sfx-essentials`
+   al video (ejemplos: `banda-es.json` junto a los videos de Tamiz y Talvoz). **Sincronía, sola y obligatoria:** antes de mezclar llama a
+   `edicion/sincronizar.py`, que lee los golpes visuales del video (picos de cambio entre cuadros), pone el *ataque* de cada efecto en el golpe
+   más cercano (±0,45 s), elige el `desde` de cada canción que deja más golpes con un ataque a ≤40 ms (sin tramos con huecos; si no hay, busca
+   en toda la canción) y rellena con woosh o clic los golpes fuertes que se quedan sin sonido. Después mide la mezcla final; si falta alguno,
+   lo rellena y vuelve a mezclar una vez, y falla (código 3) por debajo del 80 %. Unos 10-20 s por video. No pongas los tiempos a ojo con las
+   escenas del HTML: la escena empieza antes de que el elemento aterrice. Usa rutas `~/` en el JSON. Texturas (tecleo, latido, riser) no se mueven;
+   `"fijo": true` deja un efecto donde está y `"sincronizar": false` o `--sin-sincronizar` saltan todo. Efectos listos: `~\Sonidos\gumroad-harrisonniap\sfx-essentials`
    (Woosh, Cinematic Impact, Metallic Riser, Reverse Crash, Mac Typing, Mouse Click, Ding, clics de cámara) y las bibliotecas de `real-sfx`.
-   Revisa con earshot `timeline` que el cambio de emoción y los cortes coincidan, y que ningún tramo quede más de 6 LU por debajo del resto.
+   Revisa con earshot `timeline` (con `cues` = los golpes que imprime) que el cambio de emoción y los cortes coincidan, y que ningún tramo quede más de 6 LU por debajo del resto.
    Son canciones comerciales: solo para los videos propios del usuario; nunca se suben al repositorio público de skills.
 10. **Sonido, con la imagen ya aprobada.** Guarda el master silencioso. Si hay mezcla, usa eventos con nombres estables para que un cambio de ritmo desplace también las señales. La página expone `window.EVENTS` (`[{ name, t }]`) hecho con los mismos tiempos;
    `node render.mjs video.html eventos.json --eventos` lo saca y `mix.py` coloca cada efecto en su momento. Con voz o música, la mezcla final es de `edicion/mezclar.mjs`, que comprueba niveles. No puedes oírla: dilo.

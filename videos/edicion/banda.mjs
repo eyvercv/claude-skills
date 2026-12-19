@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Banda sonora de un video sin voz: una o varias canciones (cambio de emoción con fundido cruzado) + efectos en su segundo.
-//   node banda.mjs banda.json
+//   node banda.mjs banda.json [--sin-sincronizar]
 // banda.json:
 // { "video": "silencioso.mp4", "salida": "final.mp4", "dura": 24, "lufs": -14,
 //   "musica":  [{ "archivo": "~/Sonidos/canciones/a.mp3", "desde": 32, "en": 0, "hasta": 8, "fundido": 0.8, "db": 0 }, ...],   // tramos en la línea de tiempo
@@ -13,6 +13,10 @@ import path from 'node:path';
 
 const cfgPath = process.argv[2];
 if (!cfgPath) { console.error('uso: node banda.mjs banda.json'); process.exit(1); }
+// antes de mezclar, sincronizar.py pone los picos de los efectos y los ataques de la música sobre los golpes del video
+const py = (args) => spawnSync('python', ['-X', 'utf8', path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), 'sincronizar.py'), ...args], { stdio: 'inherit' }).status;
+const pre = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+if (pre.video && pre.sincronizar !== false && !process.argv.includes('--sin-sincronizar') && py([cfgPath]) !== 0) { console.error('sincronizar.py falló'); process.exit(1); }
 const c = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
 const base = path.dirname(path.resolve(cfgPath)), R = (f) => f.startsWith('~/') ? path.join(os.homedir(), f.slice(2)) : path.resolve(base, f); // ~/ = carpeta personal, para que el JSON no lleve rutas propias
 const dura = c.dura, lufs = c.lufs ?? -14;
@@ -54,3 +58,10 @@ fs.rmSync(crudo);
 const { I, TP } = mide(out);
 console.log(`ok ${out} · ${I} LUFS · pico ${TP} dBTP`);
 if (Math.abs(I - lufs) > 2 || TP > -0.5) { console.error('fuera de nivel'); process.exit(2); }
+// después, se mide la mezcla final: menos del 80 % de golpes visuales con sonido a ≤40 ms es un fallo
+if (c.video && c.sincronizar !== false) {
+  const otra = !process.argv.includes('--remezcla');
+  const st = py([otra ? '--comprobar-y-rellenar' : '--comprobar', cfgPath]);
+  if (st === 4) process.exit(spawnSync(process.execPath, [process.argv[1], cfgPath, '--sin-sincronizar', '--remezcla'], { stdio: 'inherit' }).status);
+  if (st === 3) { console.error('fuera de sincronía: revisa los golpes sin sonido'); process.exit(3); }
+}

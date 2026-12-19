@@ -42,7 +42,7 @@ Una skill es una carpeta con un `SKILL.md`: instrucciones que Claude lee solo cu
 
 ### Estilos
 
-Los veintinueve estilos viven en [`disenar-apps`](diseno/disenar-apps/GUIA.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
+Los treinta estilos viven en [`disenar-apps`](diseno/disenar-apps/GUIA.md). Cada uno tiene guía (colores, tipo, composición, movimiento, lo que no se hace), ejemplo que abre en el navegador y captura del proyecto real.
 
 | Estilo | Se reconoce por | Para | Referencia | Ejemplo |
 |---|---|---|---|---|
@@ -72,6 +72,7 @@ Los veintinueve estilos viven en [`disenar-apps`](diseno/disenar-apps/GUIA.md). 
 | [timbre](diseno/disenar-apps/referencias/timbre/guia.md) | Salmón y petróleo, sellos con rosetas hechas con el sonido, Gloock | Narración, archivo, certificados | Talvoz (propuesta de rediseño) | [Captura](diseno/disenar-apps/referencias/timbre/ejemplo.webp) |
 | [silabas](diseno/disenar-apps/referencias/silabas/guia.md) | Blanco y cinco colores con significado, un bloque por sílaba | Texto y audio, idiomas, educación | Talvoz | [Captura](diseno/disenar-apps/referencias/silabas/ejemplo.webp) |
 | [cabina](diseno/disenar-apps/referencias/cabina/guia.md) | Espuma acústica roja que se enciende, letrero «Al aire» | Audio, pódcast, trabajo nocturno | Talvoz (propuesta de rediseño) | [Captura](diseno/disenar-apps/referencias/cabina/ejemplo.webp) |
+| [tamiz](diseno/disenar-apps/referencias/tamiz/guia.md) | Papel y salvia, puntos e interruptores con Hanken Grotesk | Extensiones y herramientas de uso diario | Tamiz | [HTML](diseno/disenar-apps/referencias/tamiz/ejemplo.html) |
 
 ### Video
 

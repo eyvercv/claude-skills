@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cancha · Reservas</title>
+<style>
+@font-face{font-family:Hanken;src:url(../../../../videos/banner-readme/fuentes/hanken.woff2);font-weight:100 900}
+:root{--papel:#f6f7f4;--tinta:#0f1513;--salvia:#1c7a50;--gris:#5e6b65;--superficie:#fff;--linea:#dbe1dc}
+@media(prefers-color-scheme:dark){:root{--papel:#0f1513;--tinta:#f6f7f4;--salvia:#5fd39a;--gris:#93a19a;--superficie:#18231c;--linea:#37473c}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 6%;max-width:1350px;background:var(--papel);color:var(--tinta);font:500 18px Hanken,system-ui,sans-serif}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:28px 0;border-bottom:1px solid var(--linea)}
+header b{font-size:28px;letter-spacing:-.05em}
+main{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:9%;margin:9vh 0}
+h1{font-size:clamp(56px,7vw,105px);line-height:.95;letter-spacing:-.06em;margin:0}
+em{font-style:normal;color:var(--salvia)}
+p,small{color:var(--gris)}
+.field{position:relative;max-width:396px;aspect-ratio:2.1;background:radial-gradient(circle,var(--salvia) 3px,transparent 3.6px) center/18px 18px;margin-top:44px;border:2px solid var(--salvia);border-radius:20px}
+.field:before,.field:after{position:absolute;content:"";inset:12% 19%;border:2px solid var(--salvia);border-radius:6px}
+.field:after{inset:0 50%;border-width:0 1px}
+.row{padding:20px 0}
+button{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:99px;min-height:48px;padding:0 22px;background:var(--salvia);color:var(--papel);transition:transform .15s}
+button:focus-visible{outline:3px solid var(--salvia);outline-offset:4px}
+button:active{transform:scale(.97)}
+[role=switch]{background:transparent;color:var(--salvia);padding:0;display:flex;align-items:center;gap:12px}
+[role=switch] i{width:46px;padding:3px;border-radius:20px;background:var(--gris)}
+[role=switch] i:after{content:"";display:block;width:20px;height:20px;border-radius:50%;background:var(--papel);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+[aria-checked=true] i{background:var(--salvia)}
+[aria-checked=true] i:after{transform:translateX(20px)}
+#slots{background:var(--superficie);border-radius:24px;padding:0 24px}
+#slots button{display:flex;justify-content:space-between;align-items:center;width:100%;border-radius:0;height:72px;padding:0;background:transparent;color:inherit;border-bottom:1px solid var(--linea)}
+#slots button:last-child{border:0}
+#slots button[aria-pressed=true]{color:var(--salvia)}
+#slots button[aria-pressed=true]:after{content:"✓"}
+#slots button:disabled{color:var(--gris);cursor:default}
+button span{font-weight:500}
+footer{padding-top:24px}
+@media(max-width:780px){main{grid-template-columns:1fr;gap:24px;margin:36px 0}.field{margin-top:24px;max-width:250px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>cancha<em>.</em></b><small>Club Central · Pádel</small></header>
+<main>
+<section><h1>Tu pista,<br><em>a tu hora.</em></h1><p>Viernes 18 de junio · 60 minutos</p><div class="field" aria-hidden="true"></div></section>
+<section>
+<div class="row"><b>Horarios</b><button role="switch" aria-checked="false">Solo libres<i></i></button></div>
+<div id="slots">
+<button aria-pressed="true">17:00 <span>Pista 1</span></button>
+<button disabled>18:00 <span>Ocupada</span></button>
+<button aria-pressed="false">19:00 <span>Pista 2</span></button>
+<button aria-pressed="false">20:00 <span>Pista 1</span></button>
+</div>
+<footer><small aria-live="polite">Reserva de ejemplo</small><button>Reservar 17:00</button></footer>
+</section>
+</main>
+<script>
+const filter=document.querySelector('[role=switch]'),submit=document.querySelector('footer button')
+const times=document.querySelectorAll('#slots button:not(:disabled)')
+filter.onclick=()=>{
+ const on=filter.getAttribute('aria-checked')!=='true'
+ filter.setAttribute('aria-checked',on)
+ document.querySelector('#slots button:disabled').style.display=on?'none':''
+}
+for(const time of times)time.onclick=()=>{
+ for(const item of times)item.setAttribute('aria-pressed',item===time)
+ submit.textContent='Reservar '+time.firstChild.textContent.trim()
+ document.querySelector('footer small').textContent='Reserva de ejemplo'
+}
+submit.onclick=()=>document.querySelector('footer small').textContent='Simulación · '+submit.textContent.slice(-5)+' reservada'
+</script>
+</body></html>

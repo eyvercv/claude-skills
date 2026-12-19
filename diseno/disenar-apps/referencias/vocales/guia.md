@@ -1,6 +1,6 @@
 # Vocales
 
-**Referencia:** propuesta de rediseño para Talvoz, estudio de voz (diciembre de 2026). Pendiente de elección.
+**Referencia:** propuesta de rediseño para Talvoz, estudio de voz (diciembre de 2026). Publicada unos minutos como 1.4.0 y cambiada por `silabas`. Libre para otro proyecto.
 
 **Idea:** Una boca enorme adopta la forma de cada vocal que suena.
 

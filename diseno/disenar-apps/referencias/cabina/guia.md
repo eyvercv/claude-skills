@@ -1,6 +1,6 @@
 # Cabina
 
-**Referencia:** propuesta de rediseño para Talvoz, estudio de voz (diciembre de 2026). Pendiente de elección.
+**Referencia:** propuesta de rediseño para Talvoz, estudio de voz (diciembre de 2026). No elegida, libre para otro proyecto.
 
 **Idea:** Una cabina de grabación: la espuma acústica de la pared se ilumina con el sonido.
 

@@ -1,6 +1,6 @@
 # Sílabas
 
-**Referencia:** propuesta de rediseño para Talvoz, estudio de voz (diciembre de 2026). Pendiente de elección.
+**Referencia:** propuesta de rediseño para Talvoz, estudio de voz (diciembre de 2026). **Elegida**, en uso desde la 1.5.0 en https://talvoz.web.app.
 
 **Idea:** El texto y la voz son la misma pieza: ancho = duración, altura = tono, color = vocal.
 

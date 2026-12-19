@@ -1,6 +1,6 @@
 # Timbre
 
-**Referencia:** propuesta de rediseño para Talvoz, estudio de voz (diciembre de 2026). Pendiente de elección.
+**Referencia:** propuesta de rediseño para Talvoz, estudio de voz (diciembre de 2026). No elegida, libre para otro proyecto.
 
 **Idea:** Timbre es el color de una voz y también un sello: cada sonido se imprime como una roseta grabada.
 

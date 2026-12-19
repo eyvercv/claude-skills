@@ -10,7 +10,7 @@ const fuentes = {
   bricolage: 'fuentes/bricolage-800.woff2', hanken: 'fuentes/hanken.woff2',
   geologica: F + 'rostra-pro/portico/web/geologica.woff2', brico: F + 'YouTube2MD/fonts/bricolage.woff2',
   bodoni: F + 'monad/dist/fuentes/bodoni-moda-italic.woff2', general: F + 'monad/dist/fuentes/general-sans-600.woff2',
-  gabarito: F + 'alvuelo/app/resources/fonts/titular.ttf', krona: F + 'rostra-pro/portico/web/krona.woff2',
+  gabarito: F + 'alvuelo/app/resources/fonts/titular.ttf', onest: F + 'app-musica/web/onest.woff2', krona: F + 'rostra-pro/portico/web/krona.woff2',
 };
 const E = {
   monolito: { fondo: '#0a0b0d', tinta: '#f5f6f8', gris: '#9aa0ab', acento: '#8ea2ff', letra: 'geist', titulo: 'geist' },
@@ -276,6 +276,19 @@ const escenas = {
       pant.style.opacity = sale(p(t, .8, .9));
       luz.style.left = `${-80 + 340 * io(p(t, 1.6, 1.1))}px`;
       entrarTexto(t, .55);
+    };
+  },
+  funda() { // Funda: la funda sube con muelle y el disco sale por detrás hasta asomar por el hueco
+    const g = el('svg:svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }, decor);
+    const sim = el('svg:g', {}, g);
+    const disco = el('svg:circle', { cx: 40, cy: 50, r: 26, fill: E.acento }, sim);
+    el('svg:rect', { x: -10, y: 0, width: 85, height: 100, fill: E.fondo }, sim); // el hueco entre funda y disco
+    const funda = el('svg:path', { d: 'M12 18L52 18L70 36L70 76C70 79.314 67.314 82 64 82L12 82C8.686 82 6 79.314 6 76L6 24C6 20.686 8.686 18 12 18Z', fill: E.tinta }, sim);
+    return (t) => {
+      const o = fuera(t), k = muelle(p(t, .2, 1.3)), d = sale(p(t, 1.1, 1.1));
+      sim.setAttribute('transform', `translate(905 ${60 + (1 - k) * 60}) scale(2.9)`); sim.style.opacity = sale(p(t, .2, .4)) * o;
+      disco.setAttribute('cx', 40 + 30 * d);
+      entrarTexto(t, .5);
     };
   },
   ondas() { // Sonidos privados: forma de onda en cobalto que sube por bandas

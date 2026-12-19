@@ -217,5 +217,33 @@
     "Windows 私密语音听写，全部在你的电脑上完成。"
    ]
   }
+ },
+ "app-musica": {
+  "estilo": "tira",
+  "colores": {
+   "fondo": "#FAF8F5",
+   "tinta": "#141210",
+   "gris": "#585552",
+   "acento": "#2F5BFF",
+   "letra": "onest",
+   "titulo": "onest"
+  },
+  "logo": "app-musica/brand-identity/app-musica/kit/A/logo/full-color.svg",
+  "textos": {
+   "en": [
+    "Any song, saved with its own cover.",
+    "Search several sources, paste whole playlists and listen offline with synced lyrics."
+   ],
+   "es": [
+    "Cualquier canción, guardada con su portada.",
+    "Busca en varias fuentes, pega listas enteras y escucha sin conexión con la letra al ritmo."
+   ],
+   "zh": [
+    "任何歌曲，连同原版封面保存。",
+    "多个来源同时搜索，粘贴整张歌单，离线播放并同步显示歌词。"
+   ]
+  },
+  "escena": "funda",
+  "alto": 60
  }
 }

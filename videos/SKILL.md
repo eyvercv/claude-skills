@@ -1,6 +1,6 @@
 ---
 name: videos
-description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de veintiséis estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar también para el banner animado del inicio de un README (PNG animado por idioma). Usar con "start motion design", "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, loop de interfaz, "haz un video como este", rehacer uno tras un cambio de marca, animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música, ritmo ("se siente lento"), transiciones entre escenas, tipografía cinética, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
+description: Crea y edita videos de producto y marca - motion graphics (MP4) desde HTML animado por tiempo, en uno de veintisiete estilos, y montaje de material grabado o generado con IA (guion, cortes, raccord, diseño sonoro, música, mezcla, subtítulos). También replica el estilo de un video de referencia y lo guarda como estilo nuevo. Usar también para el banner animado del inicio de un README (PNG animado por idioma). Usar con "start motion design", "crea un video motion de X" (un tema o un proyecto), y para promo, teaser, anuncio, demo, loop o presentación en video de una app o marca, loop de interfaz, "haz un video como este", rehacer uno tras un cambio de marca, animación SaaS en 3D, toma de producto, personaje o ilustración animada, guion gráfico, efectos de sonido o música, ritmo ("se siente lento"), transiciones entre escenas, tipografía cinética, integrar un anuncio en video grabado, o "edita este video", "haz el guion de un reel", "que enganche". La voz se hace con `voces`; el concepto de campaña, con `marca`.
 ---
 
 # Videos
@@ -29,7 +29,7 @@ Si ya existe un HTML de Motion Design, reutilízalo. El render también acepta `
 |---|---|
 | `plantilla.html` + `base.js` | Punto de partida y piezas: `escena`, `palabras`, `aparece`, `traza`, `camara`, `cursor`, `ruta`, `revela`, `carrusel`, `curva`, `muelle`, `trozos` + `reparte`, `dicta`, `veloz`, `borra`, `cuenta`, `teclea`, `pon`, `tinte`, `tine`, `ranura`, `orbita`, `enfoca` |
 | `render.mjs` | HTML → MP4, póster, hoja de contactos o un cuadro |
-| `analizar.mjs` | Mide un video de referencia: duración, cortes, paleta, hojas de contactos |
+| `analizar.mjs` | Mide un video de referencia: duración, cortes, ritmo (segundos por escena y duración de cada transición), paleta, hojas de contactos |
 | `navegador.mjs` | Chrome sin ventana; sirve también para capturar la app |
 | `avanzado/` | 3D, personajes, Blender, sonido y video grabado. Se abre solo si el video lo pide. Adaptado de la skill `saas-animation` v2, publicado con permiso de su autor; no entra en la licencia MIT |
 | `edicion/` | Montaje de planos ([montaje](edicion/montaje.md)), limpieza de silencios y errores al hablar ([limpieza](edicion/limpieza.md)), música por bloques ([musica](edicion/musica.md)), y mezcla, control y métricas ([entrega](edicion/entrega.md)) con `mezclar.mjs` |
@@ -68,6 +68,7 @@ Anuncios para redes, de 10 a 60 s, con su ejemplo:
 | [pulso](estilos/pulso.md) | Alterna oscuro y claro, y un círculo se vuelve cada cosa | Explicar un servicio por pasos, 15-40 s |
 | [crónica](estilos/cronica.md) | Un mundo por frase (madera, papel, neón) y un «NO» que apaga el color | Contar un hecho real, historia de una marca |
 | [aura](estilos/aura.md) | Fondo casi blanco, palabras que se enfocan una a una y la interfaz con un halo de color que gira | Función de IA o SaaS, lanzamiento con tono de keynote, video de README |
+| [encargo](estilos/encargo.md) | Una mascota que va de encargo en encargo, cada uno un mundo con su color, unidos por latigazos de cámara | Agente o asistente de IA que hace cosas por el usuario |
 | [pedestal](estilos/pedestal.md) | Cada forma se vuelve la siguiente y el producto acaba en un pedestal negro, una cualidad por ángulo | Hardware o producto de gama alta con cifras cortas |
 
 Piezas cortas, en bucle y sin guion, para redes, portfolio o cabecera:
@@ -87,6 +88,7 @@ Para estos diecinueve, copia su archivo de `ejemplos/` en lugar de la plantilla 
 |---|---|---|---|---|
 | Anuncio pagado en redes, que enganche en 1 s | cápsula | bloque, estela | 9:16 o 4:5, 10-20 s | Sin voz o una frase |
 | Lanzamiento de una app | eclipse | aura, foco | 16:9 y 9:16, 15-30 s | Sin voz |
+| Agente de IA que compra, paga o actúa solo | encargo | estela, aura | 16:9, 25-40 s | Sin voz |
 | Función nueva de IA o SaaS | aura | estela, macro | 16:9 y 9:16, 15-30 s | Sin voz |
 | Demo de SaaS o panel | monolito | macro, aura | 16:9, 25-40 s | Opcional |
 | Video de README o portfolio | el estilo de la marca (aura en claro, monolito en oscuro, tira con objeto) | muestra | 16:9, 20-30 s | Sin voz |
@@ -150,7 +152,8 @@ con `PYTHONUTF8=1`. Si falta algo, dilo antes de empezar.
 5. **Anima** con el archivo del estilo abierto. Usa sus tiempos, no los inventes. Pon todos los tiempos en un bloque arriba.
 6. **Mira antes de codificar**: `node render.mjs video.html hoja.jpg --hoja`, `--cuadro 12.5` para un instante y
    `--hoja 3.1,3.2,3.3,3.4` para cada transición. Incluye el inicio, dos puntos del movimiento y la llegada. Revisa el centro visual, la dirección de cámara, los cruces de piezas y que el objeto que une los planos siga siendo reconocible.
-7. **Render**: `node render.mjs video.html out.mp4 --lang es --poster out.webp --at 2`. Tarda unas 3 veces la duración.
+7. Para un anuncio con clips derivados usa un solo render. Añade «--rapido --cortes 3,8.5,14» para insertar fotogramas clave en los inicios de plano. Recorta sin volver a dibujar con «ffmpeg -ss 3 -i out.mp4 -t 5.5 -an -c:v copy -movflags +faststart loop.mp4». Alinea los cortes con fotogramas enteros y revisa el primero y el último de cada clip. El modo rápido puede aumentar el tamaño, compara el peso antes de publicar.
+   **Render**: `node render.mjs video.html out.mp4 --lang es --poster out.webp --at 2`. Tarda unas 3 veces la duración.
    Otro formato: `--size 1080x1350 --fps 60` (cambia el lienzo, no escala: la página debe adaptarse; para una copia más pequeña del mismo video, reduce el MP4 con ffmpeg). 4K: `--escala 2`, máximo dos a la vez. Fondo transparente: `salida.mov --alfa`.
 8. **Revisa el MP4 final** con `analizar.mjs`, que muestra lo que de verdad quedó, y con
    `python cinetic/scripts/tempo.py out.mp4 --out ritmo.json --tail 1.2`: mira los tramos que marca y, si ya se entendieron, córtalos o
@@ -165,7 +168,7 @@ Para el inicio de un README (una app nueva o un banner por idioma), usa `banner-
 
 ## Replicar una referencia
 
-1. `node analizar.mjs referencia.mp4 carpeta`. Si es un enlace, bájalo con la skill `descargar`.
+1. `node analizar.mjs referencia.mp4 carpeta --breve`. Reutiliza la misma carpeta. Se comprueban las huellas del vídeo y del analizador antes de repetir el análisis. El resumen limita la paleta y los cortes, y conserva el detalle en datos.json. Usa --forzar si editaste las hojas. El resumen da el ritmo: segundos por escena y cuánto dura cada transición (`ritmo.transiciones` en datos.json); úsalo como tiempos del estilo. Si es un enlace, bájalo con la skill `descargar`; si la ruta tiene corchetes, cópiala antes a una sin ellos.
    Si dura más de un minuto, mídelo por tramos con `video.ts` de la skill `reanimate`.
 2. Abre `hoja.jpg`, `entrada.jpg` (los 3 primeros segundos a 8 fps) y `cortes.jpg`. Los fundidos suaves no salen en
    `cortes`: se leen en la hoja.

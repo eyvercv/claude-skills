@@ -18,6 +18,10 @@ if (!html || !salida) { console.error('uso: node render.mjs video.html salida.mp
 const [ancho, alto] = opt('size', '1920x1080').split('x').map(Number);
 const fps = Number(opt('fps', 30));
 
+// Force keyframes at the planned cuts so web loops can be copied losslessly.
+const cuts = opt('cortes');
+if (cuts !== undefined && !/^\d+(?:\.\d+)?(?:,\d+(?:\.\d+)?)*$/.test(cuts)) throw new Error('--cortes 3,8.5,14');
+const preset = process.argv.includes('--rapido') ? 'veryfast' : 'slow';
 const escala = Number(opt('escala', 1));
 const alfa = process.argv.includes('--alfa');
 // El JPEG entra en rango completo y BT.601; sin convertir ni etiquetar, cada reproductor muestra un color distinto.
@@ -43,7 +47,7 @@ try {
     const n = instantes ? instantes.length : hoja ? 20 : Math.round(dur * fps);
     const audio = opt('audio');
     const fin = hoja ? ['-vf', `scale=480:-1,tile=4x${Math.ceil(n / 4)}:padding=6:color=red`, '-frames:v', '1']
-      : [...(audio ? ['-i', audio, '-c:a', 'aac', '-b:a', '160k', '-shortest'] : []), ...(alfa ? ['-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le'] : ['-c:v', 'libx264', '-preset', 'slow', '-crf', String(opt('crf', 20)), ...COLOR, '-movflags', '+faststart'])];
+      : [...(audio ? ['-i', audio, '-c:a', 'aac', '-b:a', '160k', '-shortest'] : []), ...(alfa ? ['-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le'] : ['-c:v', 'libx264', '-preset', preset, ...(cuts ? ['-force_key_frames', cuts] : []), '-crf', String(opt('crf', 20)), ...COLOR, '-movflags', '+faststart'])];
     ff = spawn(ffmpeg(), ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', alfa ? 'png' : 'mjpeg', '-framerate', String(fps), '-i', '-', ...fin, salida], { stdio: ['pipe', 'inherit', 'inherit'] });
     const termino = once(ff, 'close');
     for (let i = 0; i < n; i++) if (!ff.stdin.write(await cuadro(instantes ? instantes[i] : hoja ? ((i + .5) / n) * dur : i / fps, ...(alfa ? ['png'] : ['jpeg', 94])))) await once(ff.stdin, 'drain');
